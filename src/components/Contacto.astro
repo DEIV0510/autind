@@ -3,13 +3,19 @@ import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import { EMPRESA, MENSAJES, mapaEmbed, mapaHref, telHref, whatsapp } from '../lib/empresa';
 import { SERVICIOS } from '../lib/validacion.js';
+
+interface Props {
+  /** false en /contacto/, donde el título es el h1 del encabezado de la página. */
+  conTitulo?: boolean;
+}
+const { conTitulo = true } = Astro.props;
 ---
-<section id="contacto" class="seccion contacto" aria-labelledby="contacto-titulo">
+<section id="contacto" class:list={['contacto', conTitulo ? 'seccion' : 'contacto--pagina']} aria-labelledby={conTitulo ? 'contacto-titulo' : undefined} aria-label={conTitulo ? undefined : 'Datos de contacto y formulario'}>
   <div class="reticula" aria-hidden="true"></div>
   <div class="contenedor contacto__grilla">
     <div class="contacto__info">
-      <p class="rotulo revelar"><b>06</b> Contacto</p>
-      <h2 id="contacto-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Hablemos de tu proyecto<span class="punto">.</span></h2>
+      {conTitulo && <p class="rotulo revelar"><b>06</b> Contacto</p>}
+      {conTitulo && <h2 id="contacto-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Hablemos de tu proyecto<span class="punto">.</span></h2>}
 
       <dl class="datos revelar" style="--retardo:0.1s">
         <div>
@@ -110,6 +116,8 @@ import { SERVICIOS } from '../lib/validacion.js';
 
 <style>
   .contacto { background: var(--negro); border-top: 1px solid var(--linea); overflow: hidden; }
+  .contacto--pagina { border-top: 0; padding-block: clamp(2rem, 4vw, 3rem) var(--seccion); }
+  .contacto--pagina .datos { margin-top: 0; }
   .contacto > .reticula {
     -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
     mask-image: linear-gradient(to bottom, #000, transparent 70%);

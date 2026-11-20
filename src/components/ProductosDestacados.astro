@@ -1,18 +1,17 @@
 ---
-// Portada: hasta 4 productos destacados y las líneas de producto. Sigue la propuesta del cliente
+// Hasta 4 productos destacados (portada y /productos/). Sigue la propuesta del cliente
 // (tarjetas negras con esquinas en triángulo amarillo, número grande, nombre y resumen).
 // Solo se publica cuando hay productos destacados en src/data/productos.json.
 import FotoProducto from './FotoProducto.astro';
 import Icono from './Icono.astro';
 import { DESTACADOS, fotosDe, urlProducto } from '../lib/productos';
-import { LINEAS, whatsapp } from '../lib/empresa';
 ---
 {DESTACADOS.length > 0 && (
   <section id="productos" class="seccion destacados" aria-labelledby="destacados-titulo">
     <div class="contenedor">
       <header class="destacados__cabeza">
         <div>
-          <p class="rotulo revelar"><b>04</b> Productos</p>
+          <p class="rotulo revelar">Productos</p>
           <h2 id="destacados-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Productos destacados<span class="punto">.</span></h2>
         </div>
         <a class="enlace-flecha revelar" href="/productos/"><span>Ver todos los productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
@@ -31,16 +30,6 @@ import { LINEAS, whatsapp } from '../lib/empresa';
         ))}
       </ul>
 
-      <ol class="lineas revelar" aria-label="Líneas de producto">
-        {LINEAS.map((l) => (
-          <li>
-            <a href={whatsapp(l.mensaje)} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`linea-${l.numero}`}>
-              <span class="lineas__num">{l.numero}</span>
-              <span class="lineas__texto">{l.titulo}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 )}
@@ -74,18 +63,4 @@ import { LINEAS, whatsapp } from '../lib/empresa';
   }
   @media (max-width: 559px) { .destacado__nombre { font-size: var(--t-sm); } }
 
-  .lineas { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--amarillo); }
-  @media (min-width: 1024px) { .lineas { grid-template-columns: repeat(4, 1fr); } }
-  .lineas li + li { border-left: 1px solid var(--amarillo); }
-  @media (max-width: 1023px) {
-    .lineas li:nth-child(3) { border-left: 0; }
-    .lineas li:nth-child(n + 3) { border-top: 1px solid var(--amarillo); }
-  }
-  .lineas a { display: flex; align-items: center; gap: 0.85rem; height: 100%; padding: 1rem clamp(0.85rem, 1.6vw, 1.25rem); transition: background-color 0.35s var(--curva), color 0.35s; }
-  .lineas__num { font-family: var(--f-titular); font-size: 1.6rem; color: var(--amarillo); line-height: 1; transition: color 0.35s; }
-  .lineas__texto { font-weight: 600; font-size: var(--t-sm); line-height: 1.3; }
-  @media (hover: hover) {
-    .lineas a:hover { background: var(--amarillo); color: var(--negro); }
-    .lineas a:hover .lineas__num { color: var(--negro); }
-  }
 </style>

@@ -56,7 +56,7 @@ import { EMPRESA, MENSAJES, SERVICIOS, whatsapp } from '../lib/empresa';
     <ol class="cajetin intro" style="--d:0.65s" aria-label="Líneas de trabajo">
       {SERVICIOS.map((s) => (
         <li>
-          <a href={`#servicio-${s.id}`}>
+          <a href={`/servicios/#servicio-${s.id}`}>
             <span class="mono">{s.numero}</span>
             <span class="cajetin__texto">{s.titulo}</span>
             <Icono nombre="flecha" class="icono--flecha" />

@@ -1,17 +1,24 @@
 ---
-// Galería de tableros reales. Mosaico con filtros por tipo y un visor a pantalla completa con
-// «Cotizar uno similar» (WhatsApp con el nombre del tablero ya escrito).
+// Galería de tableros reales con visor a pantalla completa y «Cotizar uno similar» (WhatsApp con el
+// nombre del tablero ya escrito).
+//   · modo «resumen» (portada): 6 fotos y enlace a /proyectos/.
+//   · modo «completo» (/proyectos/): las 20, con filtros por tipo (también por ?tipo= en la URL).
 import Foto from './Foto.astro';
 import Icono from './Icono.astro';
 import { FOTOS } from '../lib/fotos';
 import { CATEGORIAS } from '../../scripts/imagenes.config.mjs';
 import { EMPRESA, MENSAJES } from '../lib/empresa';
 
-// Primera vista corta: 6 tableros (dos franjas en escritorio). El resto, con «Ver los 20».
-const INICIALES = 6;
+interface Props {
+  modo: 'resumen' | 'completo';
+}
+const { modo } = Astro.props;
+const resumen = modo === 'resumen';
+// Portada corta: 6 tableros (dos franjas en escritorio).
+const lista = resumen ? FOTOS.slice(0, 6) : FOTOS;
 const nombreCategoria = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.nombre]));
 const forma = (f: (typeof FOTOS)[number]) => (f.ancho / f.alto > 1.02 ? 'ancho' : 'alto');
-const datosVisor = FOTOS.map((f) => ({
+const datosVisor = lista.map((f) => ({
   id: f.id,
   titulo: f.titulo,
   categoria: nombreCategoria[f.categoria],
@@ -23,26 +30,31 @@ const datosVisor = FOTOS.map((f) => ({
 }));
 const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp, plantilla: MENSAJES.similar('{t}') }).replace(/</g, '\\u003c');
 ---
-<section id="proyectos" class="seccion proyectos" aria-labelledby="proyectos-titulo">
+<section id="proyectos" class:list={['proyectos', resumen ? 'seccion' : 'proyectos--completo']} aria-labelledby={resumen ? 'proyectos-titulo' : undefined} aria-label={resumen ? undefined : 'Galería de tableros'}>
   <div class="contenedor">
-    <header class="proyectos__cabeza">
-      <p class="rotulo revelar"><b>03</b> Proyectos y productos</p>
-      <h2 id="proyectos-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Tableros que salen de nuestro taller<span class="punto">.</span></h2>
-    </header>
+    {resumen && (
+      <header class="proyectos__cabeza">
+        <div>
+          <p class="rotulo revelar"><b>04</b> Proyectos</p>
+          <h2 id="proyectos-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Tableros que salen de nuestro taller<span class="punto">.</span></h2>
+        </div>
+        <a class="enlace-flecha revelar" href="/proyectos/"><span>Ver los {FOTOS.length} proyectos</span><Icono nombre="flecha" class="icono--flecha" /></a>
+      </header>
+    )}
 
-    <div class="filtros revelar" role="toolbar" aria-label="Filtrar por tipo de tablero" data-filtros>
+    {!resumen && <div class="filtros" role="toolbar" aria-label="Filtrar por tipo de tablero" data-filtros>
       <button type="button" aria-pressed="true" data-filtro="todos">Todos <span class="mono">{FOTOS.length}</span></button>
       {CATEGORIAS.map((c) => (
         <button type="button" aria-pressed="false" data-filtro={c.id}>
           {c.nombre} <span class="mono">{FOTOS.filter((f) => f.categoria === c.id).length}</span>
         </button>
       ))}
-    </div>
-    <p class="sr" aria-live="polite" data-filtros-estado></p>
+    </div>}
+    {!resumen && <p class="sr" aria-live="polite" data-filtros-estado></p>}
 
     <ul class="mosaico" data-mosaico>
-      {FOTOS.map((f, i) => (
-        <li class:list={['obra', `obra--${forma(f)}`, { 'obra--extra': i >= INICIALES }]} data-categoria={f.categoria}>
+      {lista.map((f, i) => (
+        <li class:list={['obra', `obra--${forma(f)}`]} data-categoria={f.categoria}>
           <button type="button" class="obra__boton revelar-foto" style={`--retardo:${(i % 4) * 0.06}s`} data-abrir={i} aria-haspopup="dialog">
             <Foto id={f.id} sizes={forma(f) === 'ancho' ? '(min-width: 1024px) 48vw, 100vw' : '(min-width: 1024px) 24vw, 50vw'} />
             <span class="obra__info">
@@ -55,11 +67,6 @@ const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp
         </li>
       ))}
     </ul>
-    <div class="mosaico__mas">
-      <button type="button" class="boton boton--linea" aria-expanded="false" data-mosaico-mas>
-        <Icono nombre="mas" /><span data-mosaico-mas-texto>Ver los {FOTOS.length} tableros</span>
-      </button>
-    </div>
   </div>
 
   <dialog class="visor" data-visor aria-labelledby="visor-titulo">
@@ -98,7 +105,8 @@ const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp
 
 <style>
   .proyectos { background: var(--negro-2); border-top: 1px solid var(--linea); }
-  .proyectos__cabeza { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .proyectos__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .proyectos--completo { padding-block: clamp(2rem, 4vw, 3rem) var(--seccion); }
   .proyectos__cabeza .rotulo { margin-bottom: 1.25rem; }
   .proyectos__cabeza h2 { max-width: 18ch; }
 
@@ -114,12 +122,6 @@ const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp
   .obra { position: relative; grid-row: span 2; }
   .obra--ancho { grid-column: span 2; }
   .obra[hidden] { display: none; }
-  /* Con JavaScript la galería arranca corta; sin él se ven todas (el botón no aparece). */
-  :global(html.js) .mosaico:not(.completo):not(.filtrado) .obra--extra { display: none; }
-  .mosaico__mas { display: none; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-  :global(html.js) .mosaico__mas { display: flex; }
-  .mosaico__mas[hidden] { display: none !important; }
-  @media (max-width: 559px) { .mosaico__mas .boton { width: 100%; } }
 
   .obra__boton { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; text-align: left; cursor: zoom-in; }
   .obra__boton :global(.foto) { position: absolute; inset: 0; }

@@ -84,17 +84,10 @@ export const SERVICIOS: {
   },
 ];
 
-// Líneas de producto (de la propuesta del cliente para «Productos destacados»).
-export const LINEAS = [
-  { numero: '01', titulo: 'Material eléctrico industrial', mensaje: 'Hola, AUTIND. Quiero cotizar material eléctrico industrial.' },
-  { numero: '02', titulo: 'Variadores de velocidad', mensaje: 'Hola, AUTIND. Quiero cotizar variadores de velocidad.' },
-  { numero: '03', titulo: 'Cables encauchetados y control', mensaje: 'Hola, AUTIND. Quiero cotizar cable encauchetado y cable de control.' },
-  { numero: '04', titulo: 'Control de motores', mensaje: 'Hola, AUTIND. Quiero cotizar material para control de motores.' },
-];
-
+// Menú principal: una página por sección. «Productos» abre además el submenú de categorías.
 export const NAV = [
-  { href: '/#servicios', seccion: 'servicios', texto: 'Servicios' },
-  { href: '/#proyectos', seccion: 'proyectos', texto: 'Proyectos' },
-  { href: '/#por-que', seccion: 'por-que', texto: 'Por qué AUTIND' },
-  { href: '/#contacto', seccion: 'contacto', texto: 'Contacto' },
+  { href: '/servicios/', texto: 'Servicios' },
+  { href: '/productos/', texto: 'Productos', submenu: true },
+  { href: '/proyectos/', texto: 'Proyectos' },
+  { href: '/contacto/', texto: 'Contacto' },
 ];

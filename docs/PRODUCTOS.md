@@ -1,7 +1,13 @@
-# Cómo agregar productos
+# Productos: categorías y fichas
 
-El catálogo está listo pero vacío. Mientras `src/data/productos.json` sea `[]`, el sitio **no** muestra
-`/productos/`, ni «Productos destacados» en la portada, ni el enlace «Productos» del menú.
+## Cómo está armado
+- **8 categorías** (`src/lib/categorias.ts`): Potencia, Maniobra, Variadores de velocidad, Cables,
+  Gabinetes y accesorios, Automatización, Medición e Iluminación industrial (confirmadas por AUTIND
+  el 2026-11-19). Cada una tiene su página `/productos/<id>/` con lo que incluye y un «Cotizar» por
+  WhatsApp para cada artículo. Para cambiar nombres o artículos se edita ese archivo.
+- **Productos con foto** (`src/data/productos.json`, hoy vacío): cada uno aparece en su categoría,
+  con su ficha en `/productos/<categoría>/<slug>/`, y los marcados `destacado` en la portada y en
+  `/productos/` (máximo 4). Sin precio: «Precio a consultar» y WhatsApp con nombre, referencia y cantidad.
 
 ## 1. Fotos (propias del local)
 Guardar las fotos en `_material-cliente/productos/`, sin espacios ni tildes en el nombre:
@@ -19,7 +25,7 @@ Agregar cada producto a `src/data/productos.json`:
     "nombre": "Breaker CHINT NB1-63 2P C16",
     "marca": "CHINT",
     "referencia": "NB1-63 2P C16",
-    "categoria": "Protección",
+    "categoria": "potencia",
     "resumen": "Breaker 2P C16 6kA",
     "descripcion": ["Párrafo de descripción (opcional)."],
     "ficha": [["Polos", "2"], ["Curva", "C"], ["Corriente", "16 A"], ["Capacidad de ruptura", "6 kA"]],
@@ -29,13 +35,11 @@ Agregar cada producto a `src/data/productos.json`:
 ]
 ```
 
-- `slug`: la dirección de la página (`/productos/chint-nb1-63-2p-c16/`). Minúsculas, números y guiones.
-- `categoria`: crea solo los filtros del catálogo.
-- `destacado: true`: sale en «Productos destacados» de la portada (máximo 4).
-- Sin precio: todas las fichas dicen «Precio a consultar» y cotizan por WhatsApp con el nombre, la
-  referencia y la cantidad ya escritos.
+- `categoria`: uno de `potencia`, `maniobra`, `variadores`, `cables`, `gabinetes`, `automatizacion`,
+  `medicion`, `iluminacion`.
+- `slug`: la última parte de la dirección. Minúsculas, números y guiones.
 
-Si falta un campo o una foto, `npm run build` se detiene y dice qué falta.
+Si falta un campo, la categoría no existe o falta una foto, `npm run build` se detiene y dice qué falta.
 
 ## Revisar el diseño sin publicar nada
     PRODUCTOS_PRUEBA=.cache/qa/productos-prueba.json npm run build

@@ -6,13 +6,15 @@ import FotoProducto from './FotoProducto.astro';
 import Icono from './Icono.astro';
 import TarjetaProducto from './TarjetaProducto.astro';
 import { EMPRESA, whatsapp } from '../lib/empresa';
-import { MENSAJES_PRODUCTO, fotosDe, idCategoria, juego, relacionados, srcFoto, type Producto } from '../lib/productos';
+import { MENSAJES_PRODUCTO, fotosDe, juego, relacionados, srcFoto, type Producto } from '../lib/productos';
+import { categoria, urlCategoria } from '../lib/categorias';
 
 interface Props {
   producto: Producto;
 }
 const { producto: p } = Astro.props;
 const fotos = fotosDe(p);
+const cat = categoria(p.categoria)!;
 const absoluta = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const otros = relacionados(p);
 const plantilla = MENSAJES_PRODUCTO.cotizar(p, '{n}' as unknown as number, absoluta);
@@ -26,15 +28,15 @@ const datosZoom = JSON.stringify(fotos.map((f) => ({ avif: juego(f, 'avif'), web
       <nav class="migas mono" aria-label="Ruta de navegación">
         <a href="/">Inicio</a><span aria-hidden="true">›</span>
         <a href="/productos/">Productos</a><span aria-hidden="true">›</span>
-        <a href={`/productos/?categoria=${idCategoria(p.categoria)}`}>{p.categoria}</a><span aria-hidden="true">›</span>
+        <a href={urlCategoria(cat)}>{cat.nombre}</a><span aria-hidden="true">›</span>
         <span aria-current="page">{p.nombre}</span>
       </nav>
-      <a class="enlace-flecha ficha__volver" href="/productos/" data-volver><Icono nombre="anterior" /><span>Volver</span></a>
+      <a class="enlace-flecha ficha__volver" href={urlCategoria(cat)} data-volver><Icono nombre="anterior" /><span>Volver</span></a>
     </div>
 
     <div class="ficha__grilla">
       <header class="ficha__cabeza">
-        <p class="mono ficha__ref">Ref. {p.referencia} <span aria-hidden="true">·</span> {p.categoria}</p>
+        <p class="mono ficha__ref">Ref. {p.referencia} <span aria-hidden="true">·</span> {cat.nombre}</p>
         <h1 class="ficha__titulo">{p.nombre}</h1>
         <p class="ficha__marca">{p.marca}</p>
         <p class="ficha__precio">Precio a consultar</p>

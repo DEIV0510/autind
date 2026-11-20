@@ -1,0 +1,57 @@
+---
+// Portada: los 4 servicios en tarjetas cortas que llevan a /servicios/.
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { SERVICIOS } from '../lib/empresa';
+---
+<section id="servicios" class="seccion resumen-servicios" aria-labelledby="servicios-titulo">
+  <div class="contenedor">
+    <header class="resumen__cabeza">
+      <div>
+        <p class="rotulo revelar"><b>02</b> Servicios</p>
+        <h2 id="servicios-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Soluciones eléctricas para la industria<span class="punto">.</span></h2>
+      </div>
+      <a class="enlace-flecha revelar" href="/servicios/"><span>Ver servicios</span><Icono nombre="flecha" class="icono--flecha" /></a>
+    </header>
+
+    <ul class="resumen__grilla">
+      {SERVICIOS.map((s, i) => (
+        <li class="revelar" style={`--retardo:${i * 0.06}s`}>
+          <a class="resumen__tarjeta" href={`/servicios/#servicio-${s.id}`}>
+            <span class="resumen__foto">
+              <Foto id={s.foto} sizes="(min-width: 1024px) 24vw, 50vw" />
+              <span class="resumen__num" aria-hidden="true">{s.numero}</span>
+            </span>
+            <span class="resumen__titulo">{s.titulo}</span>
+            <span class="resumen__texto">{s.descripcion}</span>
+            <span class="resumen__mas mono">Ver detalle <Icono nombre="flecha" class="icono--flecha" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .resumen-servicios { background: var(--negro); border-top: 1px solid var(--linea); }
+  .resumen__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .resumen__cabeza .rotulo { margin-bottom: 1.25rem; }
+  .resumen__cabeza h2 { max-width: 16ch; }
+  .resumen__grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1rem); }
+  @media (min-width: 1024px) { .resumen__grilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .resumen__tarjeta { height: 100%; display: flex; flex-direction: column; gap: 0.5rem; background: var(--grafito); border: 1px solid var(--linea); transition: border-color 0.35s var(--curva); }
+  .resumen__foto { position: relative; display: block; overflow: hidden; }
+  .resumen__foto :global(.foto) { aspect-ratio: 4 / 3; }
+  .resumen__foto :global(img) { transition: transform 1s var(--curva); }
+  .resumen__num { position: absolute; left: 0; bottom: 0; padding: 0.4rem 0.65rem; background: var(--amarillo); color: var(--negro); font-family: var(--f-mono); font-size: var(--t-xs); }
+  .resumen__titulo { padding: 0.6rem clamp(0.85rem, 1.6vw, 1.15rem) 0; font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-base); line-height: 1.2; }
+  .resumen__texto { padding: 0 clamp(0.85rem, 1.6vw, 1.15rem); color: var(--gris); font-size: var(--t-sm); line-height: 1.5; }
+  .resumen__mas { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; padding: 0.5rem clamp(0.85rem, 1.6vw, 1.15rem) 1rem; color: var(--amarillo); }
+  .resumen__mas :global(.icono) { width: 1rem; height: 1rem; transition: transform 0.4s var(--curva); }
+  @media (hover: hover) {
+    .resumen__tarjeta:hover { border-color: var(--linea-2); }
+    .resumen__tarjeta:hover .resumen__foto :global(img) { transform: scale(1.05); }
+    .resumen__tarjeta:hover .resumen__mas :global(.icono) { transform: translateX(4px); }
+  }
+  @media (max-width: 559px) { .resumen__texto { display: none; } .resumen__titulo { font-size: var(--t-sm); } }
+</style>

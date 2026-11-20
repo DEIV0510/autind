@@ -1,7 +1,7 @@
 ---
 // Íconos de línea propios (SVG en línea, heredan el color del texto).
 interface Props {
-  nombre: 'whatsapp' | 'telefono' | 'correo' | 'ubicacion' | 'flecha' | 'flecha-abajo' | 'mas' | 'menos' | 'cerrar' | 'menu' | 'anterior' | 'siguiente' | 'mapa' | 'zoom' | 'compartir' | 'chat' | 'check';
+  nombre: 'whatsapp' | 'telefono' | 'correo' | 'ubicacion' | 'flecha' | 'flecha-abajo' | 'mas' | 'menos' | 'cerrar' | 'menu' | 'anterior' | 'siguiente' | 'mapa' | 'zoom' | 'compartir' | 'chat' | 'check' | 'abajo';
   class?: string;
 }
 const { nombre, class: clase } = Astro.props;
@@ -28,5 +28,6 @@ const { nombre, class: clase } = Astro.props;
     {nombre === 'compartir' && <><path d="M12 3v12M7 8l5-5 5 5" /><path d="M5 12v9h14v-9" /></>}
     {nombre === 'chat' && <><path d="M4 4h16v12H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>}
     {nombre === 'check' && <path d="m4 12 5 5L20 6" />}
+    {nombre === 'abajo' && <path d="m6 9 6 6 6-6" />}
   </svg>
 )}

@@ -82,7 +82,12 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && 
 escritorio.addEventListener('change', (e) => { if (e.matches) cerrarMenu(); });
 $$<HTMLAnchorElement>('[data-menu-enlace]').forEach((a) => a.addEventListener('click', (e) => {
   const destino = new URL(a.href);
-  if (destino.pathname !== location.pathname) return; // otra página: navegación normal
+  if (destino.pathname !== location.pathname) {
+    // Otra página: la entrada del menú en el historial se cambia por la página nueva, así «atrás»
+    // vuelve directo a donde estaba la persona (sin un paso extra con el menú).
+    if (menuEnHistorial) { e.preventDefault(); menuEnHistorial = false; location.replace(destino.href); }
+    return;
+  }
   e.preventDefault();
   ocultarMenu({ devolverFoco: false });
   // La entrada del menú en el historial se reemplaza por la sección elegida.
@@ -91,22 +96,31 @@ $$<HTMLAnchorElement>('[data-menu-enlace]').forEach((a) => a.addEventListener('c
   objetivo?.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth' });
 }));
 
-// ----------------------------------------------------------------- sección activa
-const enlacesNav = $$<HTMLAnchorElement>('.cabecera__nav a[data-seccion]');
-if (enlacesNav.length && 'IntersectionObserver' in window) {
-  const porSeccion = new Map(enlacesNav.map((a) => [a.dataset.seccion, a]));
-  const espia = new IntersectionObserver((entradas) => {
-    for (const en of entradas) {
-      const enlace = porSeccion.get(en.target.id);
-      if (en.isIntersecting) {
-        enlacesNav.forEach((a) => a.removeAttribute('aria-current'));
-        enlace?.setAttribute('aria-current', 'true');
-      } else {
-        enlace?.removeAttribute('aria-current');
-      }
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  porSeccion.forEach((_, id) => { const s = id && document.getElementById(id); if (s) espia.observe(s); });
+// ----------------------------------------------------------------- submenú de Productos
+// Se abre solo al pasar el cursor (CSS); la flecha lo abre con clic o teclado y Escape lo cierra.
+const submenu = $('[data-submenu]');
+const botonSubmenu = $<HTMLButtonElement>('[data-submenu-boton]');
+if (submenu && botonSubmenu) {
+  const fijar = (abierto: boolean) => {
+    submenu.classList.toggle('abierto', abierto);
+    botonSubmenu.setAttribute('aria-expanded', String(abierto));
+  };
+  botonSubmenu.addEventListener('click', () => {
+    submenu.classList.remove('forzar-cierre');
+    fijar(!submenu.classList.contains('abierto'));
+  });
+  document.addEventListener('click', (e) => { if (!submenu.contains(e.target as Node)) fijar(false); });
+  submenu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    fijar(false);
+    submenu.classList.add('forzar-cierre');
+    botonSubmenu.focus();
+  });
+  // Tras Escape el foco sigue en la flecha: no se reabre al mover el ratón mientras el foco esté dentro.
+  submenu.addEventListener('mouseleave', () => { if (!submenu.contains(document.activeElement)) submenu.classList.remove('forzar-cierre'); });
+  submenu.addEventListener('focusout', (e) => {
+    if (!submenu.contains(e.relatedTarget as Node)) { fijar(false); submenu.classList.remove('forzar-cierre'); }
+  });
 }
 
 // ----------------------------------------------------------------- entradas al scroll
@@ -149,41 +163,31 @@ interface FotoVisor { id: string; titulo: string; categoria: string; alt: string
 const mosaico = $('[data-mosaico]');
 const obras = mosaico ? $$<HTMLLIElement>('.obra', mosaico) : [];
 const filtros = $('[data-filtros]');
-const botonMas = $<HTMLButtonElement>('[data-mosaico-mas]');
-const textoMas = $('[data-mosaico-mas-texto]');
-const textoMasInicial = textoMas?.textContent ?? '';
-botonMas?.addEventListener('click', () => {
-  if (!mosaico) return;
-  const abrir = !mosaico.classList.contains('completo');
-  mosaico.classList.toggle('completo', abrir);
-  botonMas.setAttribute('aria-expanded', String(abrir));
-  if (textoMas) textoMas.textContent = abrir ? 'Ver menos' : textoMasInicial;
-  if (abrir) {
-    // Las que aparecen entran ya visibles (sin esperar al scroll).
-    obras.forEach((o) => $('.revelar-foto', o)?.classList.add('visible'));
-  } else {
-    const seccion = $('#proyectos');
-    if (seccion && seccion.getBoundingClientRect().top < 0) seccion.scrollIntoView({ behavior: reducido.matches ? 'auto' : 'smooth' });
-  }
-});
 if (filtros && mosaico) {
   const estado = $('[data-filtros-estado]');
-  filtros.addEventListener('click', (e) => {
-    const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
-    if (!boton) return;
-    const f = boton.dataset.filtro!;
-    $$('[data-filtro]', filtros).forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+  const aplicar = (f: string) => {
+    $$('[data-filtro]', filtros).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
     let visibles = 0;
     obras.forEach((o) => {
       const ok = f === 'todos' || o.dataset.categoria === f;
       o.hidden = !ok;
       if (ok) { visibles++; $('.revelar-foto', o)?.classList.add('visible'); }
     });
-    // Con un tipo elegido se ven todas las de ese tipo; el «Ver más» solo aplica a «Todos».
-    mosaico.classList.toggle('filtrado', f !== 'todos');
-    if (botonMas) botonMas.parentElement!.hidden = f !== 'todos';
     if (estado) estado.textContent = `${visibles} ${visibles === 1 ? 'foto' : 'fotos'}`;
+  };
+  filtros.addEventListener('click', (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
+    if (!boton) return;
+    const f = boton.dataset.filtro!;
+    aplicar(f);
+    // La URL guarda el filtro: se puede compartir y «atrás» vuelve al mismo punto.
+    const url = new URL(location.href);
+    if (f === 'todos') url.searchParams.delete('tipo'); else url.searchParams.set('tipo', f);
+    history.replaceState(history.state, '', url);
   });
+  // Los enlaces de la página de servicios llegan con /proyectos/?tipo=…
+  const pedido = new URLSearchParams(location.search).get('tipo');
+  if (pedido && $(`[data-filtro="${CSS.escape(pedido)}"]`, filtros)) aplicar(pedido);
 }
 
 const visor = $<HTMLDialogElement>('[data-visor]');
@@ -297,7 +301,8 @@ if (flotante && 'IntersectionObserver' in window) {
     entradas.forEach((en) => (en.isIntersecting ? tapan.add(en.target) : tapan.delete(en.target)));
     actualizar();
   }, { rootMargin: '0px 0px -15% 0px' });
-  ['[data-formulario]', '.pie'].forEach((s) => { const el = $(s); if (el) vigilarFin.observe(el); });
+  // En /contacto/ la página entera son botones de contacto: el flotante sobraría (y taparía «Llamar»).
+  ['#contacto', '.pie'].forEach((s) => { const el = $(s); if (el) vigilarFin.observe(el); });
   actualizar();
   // Sobre la sección amarilla el botón se invierte (negro) para no perderse.
   const amarilla = $('#por-que');
@@ -382,31 +387,6 @@ if (form) {
     okEnlace.href = url;
     ok.hidden = false;
   });
-}
-
-// ----------------------------------------------------------------- catálogo: filtros
-const filtrosCatalogo = $('[data-catalogo-filtros]');
-const catalogo = $('[data-catalogo]');
-if (filtrosCatalogo && catalogo) {
-  const tarjetas = $$('.tp', catalogo);
-  const estado = $('[data-catalogo-estado]');
-  const aplicar = (f: string) => {
-    let n = 0;
-    $$('[data-filtro]', filtrosCatalogo).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === f)));
-    tarjetas.forEach((t) => { const ok = f === 'todos' || t.dataset.categoria === f; t.hidden = !ok; if (ok) n++; });
-    if (estado) estado.textContent = `${n} ${n === 1 ? 'producto' : 'productos'}`;
-  };
-  filtrosCatalogo.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtro]');
-    if (!b) return;
-    aplicar(b.dataset.filtro!);
-    const url = new URL(location.href);
-    if (b.dataset.filtro === 'todos') url.searchParams.delete('categoria'); else url.searchParams.set('categoria', b.dataset.filtro!);
-    history.replaceState(history.state, '', url);
-  });
-  // La ruta de navegación de una ficha enlaza a /productos/?categoria=…
-  const pedida = new URLSearchParams(location.search).get('categoria');
-  if (pedida && $(`[data-filtro="${CSS.escape(pedida)}"]`, filtrosCatalogo)) aplicar(pedida);
 }
 
 // ----------------------------------------------------------------- ficha de producto

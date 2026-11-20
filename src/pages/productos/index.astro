@@ -1,0 +1,30 @@
+---
+// /productos/ — las 8 categorías del material y, cuando haya, los productos destacados.
+import Base from '../../layouts/Base.astro';
+import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
+import CategoriasRejilla from '../../components/CategoriasRejilla.astro';
+import ProductosDestacados from '../../components/ProductosDestacados.astro';
+import Llamado from '../../components/Llamado.astro';
+import { EMPRESA } from '../../lib/empresa';
+---
+<Base
+  titulo={`Productos: material eléctrico industrial en ${EMPRESA.ciudad} | ${EMPRESA.nombre}`}
+  descripcion={`Material eléctrico industrial por categoría: potencia, maniobra, variadores de velocidad, cables, gabinetes, automatización, medición e iluminación. Cotiza por WhatsApp en ${EMPRESA.ciudad}.`}
+>
+  <EncabezadoPagina
+    titulo="Productos"
+    entrada="Material eléctrico industrial por categoría. Precio y disponibilidad por WhatsApp."
+    migas={[{ texto: 'Productos' }]}
+  />
+  <section class="productos-indice" aria-label="Categorías de productos">
+    <div class="contenedor">
+      <CategoriasRejilla />
+    </div>
+  </section>
+  <ProductosDestacados />
+  <Llamado />
+</Base>
+
+<style>
+  .productos-indice { padding-block: clamp(2rem, 4vw, 3rem) var(--seccion); }
+</style>

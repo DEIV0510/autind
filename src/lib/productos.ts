@@ -1,5 +1,6 @@
-// Catálogo de productos. Hoy está vacío: mientras src/data/productos.json no tenga productos, el
-// sitio no publica /productos/, ni la sección «Productos destacados», ni el enlace del menú.
+// Productos con foto. Hoy está vacío: mientras src/data/productos.json no tenga productos, cada
+// categoría (/productos/<categoría>/) muestra lo que incluye con su «Cotizar», y no hay fichas ni
+// «Productos destacados». Cada producto nuevo se suma a su categoría con su propia ficha.
 //
 // Cómo se agrega un producto: ver docs/PRODUCTOS.md.
 // Sin precios: cada producto se cotiza por WhatsApp («Precio a consultar»).
@@ -7,6 +8,7 @@ import fs from 'node:fs';
 import productosJson from '../data/productos.json';
 import fotosJson from '../data/productos-fotos.json';
 import { EMPRESA } from './empresa';
+import { categoria, type Categoria } from './categorias';
 
 export interface FotoProducto {
   id: string;
@@ -23,7 +25,8 @@ export interface Producto {
   nombre: string;
   marca: string;
   referencia: string;
-  categoria: string;
+  /** Id de una de las categorías de src/lib/categorias.ts (potencia, maniobra…). */
+  categoria: Categoria['id'];
   /** Una línea para la tarjeta (p. ej. «Breaker 2P C16 6kA»). */
   resumen: string;
   descripcion: string[];
@@ -47,6 +50,7 @@ for (const p of PRODUCTOS) {
     if (!p[campo]?.trim()) throw new Error(`Producto «${p.slug ?? p.nombre}»: falta «${campo}» en src/data/productos.json`);
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) throw new Error(`Producto «${p.slug}»: el slug solo admite minúsculas, números y guiones`);
+  if (!categoria(p.categoria)) throw new Error(`Producto «${p.slug}»: la categoría «${p.categoria}» no existe (ver src/lib/categorias.ts)`);
   if (slugs.has(p.slug)) throw new Error(`Producto «${p.slug}» repetido`);
   slugs.add(p.slug);
   if (!p.fotos?.length) throw new Error(`Producto «${p.slug}»: necesita al menos una foto`);
@@ -57,11 +61,10 @@ for (const p of PRODUCTOS) {
 
 export const hayProductos = PRODUCTOS.length > 0;
 export const DESTACADOS = PRODUCTOS.filter((p) => p.destacado).slice(0, 4);
-export const CATEGORIAS_PRODUCTO = [...new Set(PRODUCTOS.map((p) => p.categoria))];
+export const productosDe = (id: Categoria['id']) => PRODUCTOS.filter((p) => p.categoria === id);
 
 export const fotosDe = (p: Producto) => p.fotos.map((id) => fotoPorId.get(id)!);
-export const urlProducto = (p: Producto) => `/productos/${p.slug}/`;
-export const idCategoria = (c: string) => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const urlProducto = (p: Producto) => `/productos/${p.categoria}/${p.slug}/`;
 
 export const juego = (f: FotoProducto, formato: 'avif' | 'webp') => f.anchos.map((w) => `${f.base}-${w}.${formato} ${w}w`).join(', ');
 export const srcFoto = (f: FotoProducto, ancho = 800) => `${f.base}-${f.anchos.find((a) => a >= ancho) ?? f.anchos.at(-1)}.webp`;

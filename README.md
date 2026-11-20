@@ -4,6 +4,11 @@ Material eléctrico industrial y ensamble de tableros eléctricos · Calle 18 # 
 
 Astro estático + una función de servidor (`api/cotizacion.js`) para el formulario. Pensado para Vercel.
 
+## Páginas
+`/` (portada corta) · `/servicios/` · `/productos/` y una página por categoría (`/productos/potencia/`,
+`/productos/maniobra/`…) · `/proyectos/` (galería completa) · `/contacto/` (datos, mapa y formulario) ·
+aviso de privacidad y política de datos.
+
 ## Comandos
 | Comando | Qué hace |
 |---|---|
@@ -16,7 +21,8 @@ Astro estático + una función de servidor (`api/cotizacion.js`) para el formula
 | `npm run check` | Revisa tipos y compila |
 
 ## Dónde cambiar cosas
-- Datos de la empresa, servicios y mensajes de WhatsApp: `src/lib/empresa.ts`.
+- Datos de la empresa, servicios, menú y mensajes de WhatsApp: `src/lib/empresa.ts`.
+- Categorías de productos y sus artículos: `src/lib/categorias.ts`; productos con foto: `docs/PRODUCTOS.md`.
 - Fotos: agregar el JPG a `_material-cliente/fotos/`, describirlo en `scripts/imagenes.config.mjs` y correr `npm run imagenes`.
 - Validación del formulario (navegador y servidor): `src/lib/validacion.js`.
 

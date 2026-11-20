@@ -1,0 +1,18 @@
+---
+// /contacto/ — datos, mapa a pedido y formulario de cotización.
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Contacto from '../components/Contacto.astro';
+import { EMPRESA } from '../lib/empresa';
+---
+<Base
+  titulo={`Contacto: ${EMPRESA.direccion}, ${EMPRESA.ciudad} | ${EMPRESA.nombre}`}
+  descripcion={`Escríbenos por WhatsApp al ${EMPRESA.telefonoVisible} o visítanos en ${EMPRESA.direccion}, ${EMPRESA.ciudad}. Solicita tu cotización de material eléctrico o tableros.`}
+>
+  <EncabezadoPagina
+    titulo="Hablemos de tu proyecto"
+    entrada="Escríbenos por WhatsApp, llámanos o envía la solicitud de cotización. Te respondemos con precio y disponibilidad."
+    migas={[{ texto: 'Contacto' }]}
+  />
+  <Contacto conTitulo={false} />
+</Base>

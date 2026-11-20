@@ -1,0 +1,139 @@
+---
+// /servicios/ — los 4 servicios en detalle. «Incluye» solo nombra lo que el encargo dice o lo que se
+// ve en las fotos reales de los tableros (rótulos de las puertas y componentes a la vista).
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Foto from '../components/Foto.astro';
+import Icono from '../components/Icono.astro';
+import Unifilar from '../components/Unifilar.astro';
+import Llamado from '../components/Llamado.astro';
+import { EMPRESA, MENSAJES, SERVICIOS, whatsapp, type IdServicio } from '../lib/empresa';
+import { CATEGORIAS, urlCategoria } from '../lib/categorias';
+
+const DETALLE: Record<IdServicio, { fotoExtra: string; incluye: { texto: string; href?: string }[]; enlace: { texto: string; href: string } }> = {
+  material: {
+    fotoExtra: 'tablero-220-interior',
+    incluye: CATEGORIAS.map((c) => ({ texto: c.nombre, href: urlCategoria(c) })),
+    enlace: { texto: 'Ver productos por categoría', href: '/productos/' },
+  },
+  ensamble: {
+    fotoExtra: 'transferencia-autosoportada',
+    incluye: [
+      { texto: 'Tableros de transferencia automática' },
+      { texto: 'Alternadores de bombas' },
+      { texto: 'Tableros de control de motores' },
+      { texto: 'Tableros de distribución' },
+      { texto: 'Tableros contra incendio' },
+    ],
+    enlace: { texto: 'Ver tableros ensamblados', href: '/proyectos/' },
+  },
+  distribucion: {
+    fotoExtra: 'distribucion-contratapa',
+    incluye: [
+      { texto: 'Totalizador e interruptores derivados' },
+      { texto: 'Barrajes de fase, neutro y tierra' },
+      { texto: 'Gabinete con contratapa' },
+      { texto: 'Rotulado y señalización de riesgo eléctrico' },
+    ],
+    enlace: { texto: 'Ver tableros de distribución', href: '/proyectos/?tipo=distribucion' },
+  },
+  motores: {
+    fotoExtra: 'alternadores-apilados',
+    incluye: [
+      { texto: 'Pilotos de falla por motor' },
+      { texto: 'Selectores y pulsadores de arranque y parada' },
+      { texto: 'Parada de emergencia' },
+      { texto: 'Alternadores para bombas' },
+    ],
+    enlace: { texto: 'Ver tableros de control', href: '/proyectos/?tipo=control' },
+  },
+};
+---
+<Base
+  titulo={`Servicios: ensamble de tableros eléctricos y material eléctrico | ${EMPRESA.nombre}`}
+  descripcion="Material eléctrico industrial, ensamble de tableros eléctricos, tableros de distribución y tableros de control de motores en Bogotá. Cotiza por WhatsApp."
+>
+  <EncabezadoPagina
+    titulo="Servicios"
+    entrada="Del componente al tablero terminado: suministro, ensamble e integración para distribución y control eléctrico."
+    migas={[{ texto: 'Servicios' }]}
+  >
+    <nav class="indice" aria-label="Servicios en esta página">
+      {SERVICIOS.map((s) => <a href={`#servicio-${s.id}`}><span class="mono">{s.numero}</span>{s.corto}</a>)}
+    </nav>
+  </EncabezadoPagina>
+
+  <div class="servicios-pagina">
+    {SERVICIOS.map((s, i) => {
+      const d = DETALLE[s.id];
+      return (
+        <section id={`servicio-${s.id}`} class:list={['bloque', { 'bloque--invertido': i % 2 === 1 }]} aria-labelledby={`servicio-${s.id}-titulo`}>
+          <div class="contenedor bloque__grilla">
+            <div class="bloque__fotos revelar">
+              <div class="bloque__foto-principal registro"><Foto id={s.foto} sizes="(min-width: 1024px) 34vw, 100vw" /></div>
+              <div class="bloque__foto-extra"><Foto id={d.fotoExtra} sizes="(min-width: 1024px) 16vw, 45vw" /></div>
+            </div>
+            <div class="bloque__texto">
+              <p class="rotulo revelar"><b>{s.numero}</b> Servicio</p>
+              <h2 id={`servicio-${s.id}-titulo`} class="titular titular--xl revelar">{s.titulo}</h2>
+              <p class="parrafo revelar">{s.descripcion}</p>
+              <ul class="incluye revelar">
+                {d.incluye.map((x) => (
+                  <li>
+                    <Icono nombre="check" />
+                    {x.href ? <a href={x.href}>{x.texto}</a> : <span>{x.texto}</span>}
+                  </li>
+                ))}
+              </ul>
+              <Unifilar tipo={s.id} class="bloque__unifilar" />
+              <div class="bloque__acciones revelar">
+                <a class="boton" href={whatsapp(MENSAJES[s.id])} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`servicios-${s.id}`}>
+                  <Icono nombre="whatsapp" /><span>Cotizar</span>
+                </a>
+                <a class="enlace-flecha" href={d.enlace.href}><span>{d.enlace.texto}</span><Icono nombre="flecha" class="icono--flecha" /></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+  <Llamado />
+</Base>
+
+<style>
+  .indice { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .indice a {
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1rem;
+    border: 1px solid var(--linea-2); color: var(--gris); font-size: var(--t-sm); font-weight: 500;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .indice a .mono { color: var(--amarillo); }
+  .indice a:hover { color: var(--blanco); border-color: var(--amarillo); }
+
+  .bloque { padding-block: clamp(3.5rem, 7vw, 6rem); border-bottom: 1px solid var(--linea); }
+  .bloque:nth-child(even) { background: var(--negro-2); }
+  .bloque__grilla { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  @media (min-width: 1024px) {
+    .bloque__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .bloque--invertido .bloque__fotos { order: 2; }
+  }
+
+  .bloque__fotos { position: relative; padding-bottom: 14%; }
+  .bloque__foto-principal { width: 78%; }
+  .bloque__foto-principal :global(.foto) { aspect-ratio: 4 / 3; }
+  .bloque__foto-extra { position: absolute; right: 0; bottom: 0; width: 40%; outline: 8px solid var(--negro); }
+  .bloque:nth-child(even) .bloque__foto-extra { outline-color: var(--negro-2); }
+  .bloque__foto-extra :global(.foto) { aspect-ratio: 3 / 4; }
+
+  .bloque__texto { display: grid; gap: 1.1rem; align-content: start; }
+  .bloque__texto h2 { max-width: 18ch; }
+  .incluye { display: grid; gap: 0; border-top: 1px solid var(--linea); max-width: 34rem; }
+  @media (min-width: 560px) { .incluye { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; } }
+  .incluye li { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0; border-bottom: 1px solid var(--linea); font-size: var(--t-sm); }
+  .incluye :global(.icono) { width: 1.05rem; height: 1.05rem; color: var(--amarillo); flex: none; }
+  .incluye a { text-decoration: underline; text-decoration-color: var(--linea-2); text-underline-offset: 4px; transition: color 0.3s, text-decoration-color 0.3s; }
+  .incluye a:hover { color: var(--amarillo); text-decoration-color: var(--amarillo); }
+  .bloque__texto :global(.bloque__unifilar) { max-width: 18rem; margin-top: 0.25rem; }
+  .bloque__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.25rem; }
+</style>

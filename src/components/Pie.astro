@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { EMPRESA, SERVICIOS, telHref, whatsapp, MENSAJES } from '../lib/empresa';
+import { CATEGORIAS, urlCategoria } from '../lib/categorias';
 const ano = new Date().getFullYear();
 ---
 <footer class="pie">
@@ -15,7 +16,15 @@ const ano = new Date().getFullYear();
     <nav class="pie__col" aria-label="Servicios">
       <p class="mono">Servicios</p>
       <ul>
-        {SERVICIOS.map((s) => <li><a href={`/#servicio-${s.id}`}>{s.titulo}</a></li>)}
+        {SERVICIOS.map((s) => <li><a href={`/servicios/#servicio-${s.id}`}>{s.titulo}</a></li>)}
+        <li><a href="/proyectos/">Proyectos</a></li>
+      </ul>
+    </nav>
+
+    <nav class="pie__col" aria-label="Productos">
+      <p class="mono">Productos</p>
+      <ul>
+        {CATEGORIAS.map((c) => <li><a href={urlCategoria(c)}>{c.nombre}</a></li>)}
       </ul>
     </nav>
 
@@ -26,6 +35,7 @@ const ano = new Date().getFullYear();
         <li>Teléfono: <a href={telHref}>{EMPRESA.telefonoVisible}</a></li>
         <li>WhatsApp: <a href={whatsapp(MENSAJES.general)} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="pie">{EMPRESA.telefonoVisible}</a></li>
         <li><a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a></li>
+        <li><a href="/contacto/">Formulario de cotización</a></li>
       </ul>
     </div>
 
@@ -47,7 +57,7 @@ const ano = new Date().getFullYear();
   .pie { background: var(--negro); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
   .pie__grilla { display: grid; gap: 2.5rem; padding-block: clamp(3.5rem, 7vw, 5.5rem) 3rem; }
   @media (min-width: 768px) { .pie__grilla { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .pie__grilla { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; } }
+  @media (min-width: 1100px) { .pie__grilla { grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 2.5rem; } }
   .pie__marca :global(img) { width: 200px; height: auto; }
   .pie__nombre { margin-top: 1.25rem; font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-md); }
   .pie__desc { margin-top: 0.6rem; color: var(--gris); font-size: var(--t-sm); max-width: 22rem; }

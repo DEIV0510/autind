@@ -1,13 +1,15 @@
 ---
+// Cabecera fija y menú de celular. Cada sección del sitio es una página; «Productos» despliega
+// además las categorías del material (al pasar el cursor o con su flecha en escritorio, abiertas
+// en el menú del celular). La página actual queda marcada con aria-current.
 import Icono from './Icono.astro';
 import Logo from './Logo.astro';
-import { EMPRESA, MENSAJES, NAV as NAV_BASE, telHref, whatsapp } from '../lib/empresa';
-import { hayProductos } from '../lib/productos';
+import SimboloCategoria from './SimboloCategoria.astro';
+import { EMPRESA, MENSAJES, NAV, telHref, whatsapp } from '../lib/empresa';
+import { CATEGORIAS, urlCategoria } from '../lib/categorias';
 
-// «Productos» aparece en el menú solo cuando el catálogo tiene productos.
-const NAV = hayProductos
-  ? [NAV_BASE[0], { href: '/productos/', seccion: undefined, texto: 'Productos' }, ...NAV_BASE.slice(1)]
-  : NAV_BASE;
+const ruta = Astro.url.pathname;
+const actual = (href: string) => (ruta === href || ruta.startsWith(href) ? 'page' : undefined);
 ---
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera__barra">
@@ -16,7 +18,34 @@ const NAV = hayProductos
     </a>
 
     <nav class="cabecera__nav" aria-label="Principal">
-      {NAV.map((n) => <a href={n.href} data-seccion={n.seccion}>{n.texto}</a>)}
+      {NAV.map((n) =>
+        n.submenu ? (
+          <div class="nav__sub" data-submenu>
+            <a href={n.href} aria-current={actual(n.href)}>{n.texto}</a>
+            <button type="button" class="nav__flecha" aria-expanded="false" aria-controls="submenu-productos" data-submenu-boton>
+              <Icono nombre="abajo" /><span class="sr">Ver categorías de productos</span>
+            </button>
+            <div class="submenu" id="submenu-productos">
+              <ul class="submenu__lista">
+                {CATEGORIAS.map((c) => (
+                  <li>
+                    <a href={urlCategoria(c)} aria-current={actual(urlCategoria(c))}>
+                      <SimboloCategoria id={c.id} class="submenu__simbolo" />
+                      <span class="submenu__texto">
+                        <span class="submenu__nombre">{c.nombre}</span>
+                        <span class="submenu__items">{c.items.slice(0, 3).join(' · ')}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="enlace-flecha submenu__todo" href="/productos/"><span>Todas las categorías</span><Icono nombre="flecha" class="icono--flecha" /></a>
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} aria-current={actual(n.href)}>{n.texto}</a>
+        ),
+      )}
     </nav>
 
     <div class="cabecera__acciones">
@@ -49,10 +78,17 @@ const NAV = hayProductos
   </div>
   <nav class="contenedor menu__nav" aria-label="Menú">
     {NAV.map((n, i) => (
-      <a href={n.href} data-menu-enlace>
-        <span class="mono">0{i + 1}</span>
-        <span class="menu__texto">{n.texto}</span>
-      </a>
+      <div class="menu__item">
+        <a href={n.href} aria-current={actual(n.href)} data-menu-enlace>
+          <span class="mono">0{i + 1}</span>
+          <span class="menu__texto">{n.texto}</span>
+        </a>
+        {n.submenu && (
+          <ul class="menu__categorias">
+            {CATEGORIAS.map((c) => <li><a href={urlCategoria(c)} aria-current={actual(urlCategoria(c))} data-menu-enlace>{c.nombre}</a></li>)}
+          </ul>
+        )}
+      </div>
     ))}
   </nav>
   <div class="contenedor menu__acciones">
@@ -91,19 +127,49 @@ const NAV = hayProductos
 
   .cabecera__nav { display: none; }
   @media (min-width: 1024px) {
-    .cabecera__nav { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
-    .cabecera__nav a {
+    .cabecera__nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.4vw, 2.5rem); height: 100%; }
+    .cabecera__nav > a, .nav__sub > a {
       position: relative; padding-block: 0.5rem;
       font-size: var(--t-sm); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
       color: var(--gris); transition: color 0.3s;
     }
-    .cabecera__nav a::after {
+    .cabecera__nav > a::after, .nav__sub > a::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
       background: var(--amarillo); transform: scaleX(0); transform-origin: 0 50%;
       transition: transform 0.45s var(--curva);
     }
-    .cabecera__nav a:hover, .cabecera__nav a[aria-current] { color: var(--blanco); }
-    .cabecera__nav a:hover::after, .cabecera__nav a[aria-current]::after { transform: scaleX(1); }
+    .cabecera__nav > a:hover, .cabecera__nav > a[aria-current], .nav__sub > a:hover, .nav__sub > a[aria-current] { color: var(--blanco); }
+    .cabecera__nav > a:hover::after, .cabecera__nav > a[aria-current]::after,
+    .nav__sub > a:hover::after, .nav__sub > a[aria-current]::after { transform: scaleX(1); }
+
+    /* Submenú de categorías: se abre al pasar el cursor, con el teclado o con la flecha. */
+    .nav__sub { position: relative; display: flex; align-items: center; gap: 0.15rem; height: 100%; }
+    .nav__flecha { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; color: var(--gris); transition: color 0.3s, transform 0.35s var(--curva); }
+    .nav__flecha :global(.icono) { width: 1rem; height: 1rem; }
+    .nav__sub:hover .nav__flecha, .nav__sub.abierto .nav__flecha { color: var(--amarillo); }
+    .nav__sub.abierto .nav__flecha { transform: rotate(180deg); }
+    .submenu {
+      position: absolute; top: 100%; left: 50%; z-index: 5;
+      width: min(40rem, 90vw); padding: 1.25rem;
+      background: var(--negro-2); border: 1px solid var(--linea-2); border-top: 2px solid var(--amarillo);
+      box-shadow: 0 24px 48px rgb(0 0 0 / 0.5);
+      opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+      transition: opacity 0.25s var(--curva), transform 0.3s var(--curva), visibility 0s linear 0.3s;
+    }
+    .nav__sub:hover .submenu, .nav__sub:focus-within .submenu, .nav__sub.abierto .submenu {
+      opacity: 1; visibility: visible; transform: translate(-50%, 0);
+      transition: opacity 0.25s var(--curva), transform 0.3s var(--curva), visibility 0s;
+    }
+    /* Escape lo cierra aunque el foco siga dentro. */
+    .nav__sub.forzar-cierre .submenu { opacity: 0; visibility: hidden; }
+    .submenu__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+    .submenu__lista a { display: flex; align-items: center; gap: 0.85rem; padding: 0.7rem; transition: background-color 0.25s; }
+    .submenu__lista a:hover, .submenu__lista a[aria-current] { background: var(--grafito); }
+    .submenu__lista :global(.submenu__simbolo) { width: 2rem; flex: none; color: var(--gris); }
+    .submenu__texto { display: grid; gap: 0.1rem; }
+    .submenu__nombre { font-size: var(--t-sm); font-weight: 600; color: var(--blanco); }
+    .submenu__items { font-size: 0.75rem; color: var(--gris); }
+    .submenu__todo { margin: 0.75rem 0.7rem 0; }
   }
 
   .cabecera__acciones { display: flex; align-items: center; gap: 0.75rem; }
@@ -133,20 +199,24 @@ const NAV = hayProductos
     opacity: 0; transition: opacity 0.35s var(--curva);
   }
   .menu.abierto { opacity: 1; }
-  .menu__nav { display: grid; margin-top: 2rem; border-top: 1px solid var(--linea); }
-  .menu__nav a {
-    display: flex; align-items: baseline; gap: 1rem;
-    padding: 1.15rem 0; border-bottom: 1px solid var(--linea);
+  .menu__nav { display: grid; margin-top: 1.5rem; border-top: 1px solid var(--linea); }
+  .menu__item {
+    border-bottom: 1px solid var(--linea);
     transform: translateY(12px); opacity: 0;
     transition: transform 0.5s var(--curva), opacity 0.5s var(--curva);
   }
-  .menu.abierto .menu__nav a { transform: none; opacity: 1; }
-  .menu.abierto .menu__nav a:nth-child(2) { transition-delay: 0.04s; }
-  .menu.abierto .menu__nav a:nth-child(3) { transition-delay: 0.08s; }
-  .menu.abierto .menu__nav a:nth-child(4) { transition-delay: 0.12s; }
-  .menu__nav .mono { color: var(--amarillo); }
-  .menu__texto { font-family: var(--f-titular); font-size: clamp(1.5rem, 6vw, 2.25rem); text-transform: uppercase; line-height: 1.1; }
-  .menu__acciones { display: grid; gap: 0.75rem; margin-top: auto; padding-block: 2rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  .menu__item > a { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0; }
+  .menu.abierto .menu__item { transform: none; opacity: 1; }
+  .menu.abierto .menu__item:nth-child(2) { transition-delay: 0.04s; }
+  .menu.abierto .menu__item:nth-child(3) { transition-delay: 0.08s; }
+  .menu.abierto .menu__item:nth-child(4) { transition-delay: 0.12s; }
+  .menu__item .mono { color: var(--amarillo); }
+  .menu__item > a[aria-current] .menu__texto { color: var(--amarillo); }
+  .menu__texto { font-family: var(--f-titular); font-size: clamp(1.4rem, 6vw, 2.1rem); text-transform: uppercase; line-height: 1.1; }
+  .menu__categorias { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 1rem; padding: 0 0 1rem 2.6rem; }
+  .menu__categorias a { display: block; padding: 0.5rem 0; font-size: var(--t-sm); color: var(--gris); }
+  .menu__categorias a[aria-current] { color: var(--amarillo); }
+  .menu__acciones { display: grid; gap: 0.75rem; margin-top: auto; padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); }
   .menu__dir { color: var(--gris); margin-top: 0.5rem; }
   @media (min-width: 1024px) { .menu { display: none !important; } }
 </style>

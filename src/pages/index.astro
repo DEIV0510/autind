@@ -1,12 +1,14 @@
 ---
+// Portada corta: un resumen de cada sección con su enlace a la página completa.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Servicios from '../components/Servicios.astro';
-import Proyectos from '../components/Proyectos.astro';
+import ServiciosResumen from '../components/ServiciosResumen.astro';
+import CategoriasRejilla from '../components/CategoriasRejilla.astro';
 import ProductosDestacados from '../components/ProductosDestacados.astro';
+import Proyectos from '../components/Proyectos.astro';
 import PorQue from '../components/PorQue.astro';
 import Llamado from '../components/Llamado.astro';
-import Contacto from '../components/Contacto.astro';
+import Icono from '../components/Icono.astro';
 import { foto, srcset } from '../lib/fotos';
 
 const portada = foto('transferencia-automatica');
@@ -16,12 +18,30 @@ const portada = foto('transferencia-automatica');
   descripcion="Ensamble de tableros eléctricos de distribución, transferencia y control de motores, y venta de material eléctrico industrial en Bogotá. Cotiza por WhatsApp."
   conCargador
 >
-  <link slot="precarga" rel="preload" as="image" type="image/avif" imagesrcset={srcset(portada, 'avif')} imagesizes="(min-width: 1024px) 30vw, 62vw" fetchpriority="high" />
+  <link slot="precarga" rel="preload" as="image" type="image/avif" imagesrcset={srcset(portada, 'avif')} imagesizes="(min-width: 1024px) 26vw, 58vw" fetchpriority="high" />
   <Hero />
-  <Servicios />
-  <Proyectos />
+  <ServiciosResumen />
+  <section id="productos" class="seccion inicio-productos" aria-labelledby="productos-titulo">
+    <div class="contenedor">
+      <header class="inicio-productos__cabeza">
+        <div>
+          <p class="rotulo revelar"><b>03</b> Productos</p>
+          <h2 id="productos-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Material eléctrico por categoría<span class="punto">.</span></h2>
+        </div>
+        <a class="enlace-flecha revelar" href="/productos/"><span>Ver productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
+      </header>
+      <CategoriasRejilla />
+    </div>
+  </section>
   <ProductosDestacados />
+  <Proyectos modo="resumen" />
   <PorQue />
   <Llamado />
-  <Contacto />
 </Base>
+
+<style>
+  .inicio-productos { background: var(--negro); border-top: 1px solid var(--linea); }
+  .inicio-productos__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .inicio-productos__cabeza .rotulo { margin-bottom: 1.25rem; }
+  .inicio-productos__cabeza h2 { max-width: 16ch; }
+</style>

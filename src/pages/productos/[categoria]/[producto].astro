@@ -1,0 +1,49 @@
+---
+// /productos/<categoría>/<producto>/ — ficha de cada producto con foto. Sin productos en
+// src/data/productos.json no se genera ninguna.
+import Base from '../../../layouts/Base.astro';
+import FichaProducto from '../../../components/FichaProducto.astro';
+import { EMPRESA } from '../../../lib/empresa';
+import { PRODUCTOS, fotosDe, srcFoto, type Producto } from '../../../lib/productos';
+import { categoria } from '../../../lib/categorias';
+
+export function getStaticPaths() {
+  return PRODUCTOS.map((p) => ({ params: { categoria: p.categoria, producto: p.slug }, props: { producto: p } }));
+}
+
+const { producto } = Astro.props as { producto: Producto };
+const cat = categoria(producto.categoria)!;
+const absoluta = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).toString() : undefined);
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+const datos = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: producto.nombre,
+    sku: producto.referencia,
+    mpn: producto.referencia,
+    brand: { '@type': 'Brand', name: producto.marca },
+    category: cat.nombre,
+    description: producto.descripcion[0] ?? producto.resumen,
+    image: fotosDe(producto).map((f) => absoluta(srcFoto(f, 1200)) ?? srcFoto(f, 1200)),
+    url: absoluta(Astro.url.pathname),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta('/') },
+      { '@type': 'ListItem', position: 2, name: 'Productos', item: absoluta('/productos/') },
+      { '@type': 'ListItem', position: 3, name: cat.nombre, item: absoluta(`/productos/${cat.id}/`) },
+      { '@type': 'ListItem', position: 4, name: producto.nombre, item: absoluta(Astro.url.pathname) },
+    ],
+  },
+];
+---
+<Base
+  titulo={`${producto.nombre} (${producto.referencia}) | ${EMPRESA.nombre}`}
+  descripcion={`${producto.nombre}, ref. ${producto.referencia}. ${producto.resumen}. Cotiza precio y disponibilidad por WhatsApp con ${EMPRESA.nombreCorto} en ${EMPRESA.ciudad}.`}
+>
+  {datos.map((o) => <script type="application/ld+json" slot="precarga" set:html={ld(o)} />)}
+  <FichaProducto producto={producto} />
+</Base>

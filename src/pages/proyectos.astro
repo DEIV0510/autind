@@ -1,0 +1,20 @@
+---
+// /proyectos/ — la galería completa de tableros con filtros por tipo.
+import Base from '../layouts/Base.astro';
+import EncabezadoPagina from '../components/EncabezadoPagina.astro';
+import Proyectos from '../components/Proyectos.astro';
+import Llamado from '../components/Llamado.astro';
+import { EMPRESA } from '../lib/empresa';
+---
+<Base
+  titulo={`Proyectos: tableros eléctricos ensamblados | ${EMPRESA.nombre}`}
+  descripcion="Tableros de transferencia automática, alternadores de bombas, control de motores y distribución ensamblados por AUTIND en Bogotá. Fotos reales."
+>
+  <EncabezadoPagina
+    titulo="Proyectos"
+    entrada="Tableros que salen de nuestro taller. Toca una foto para verla completa o cotizar uno similar."
+    migas={[{ texto: 'Proyectos' }]}
+  />
+  <Proyectos modo="completo" />
+  <Llamado />
+</Base>

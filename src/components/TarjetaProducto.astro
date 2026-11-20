@@ -3,7 +3,7 @@
 // todo el ancho (la misma lectura de una tienda de herramientas, con la identidad de AUTIND).
 import FotoProducto from './FotoProducto.astro';
 import Icono from './Icono.astro';
-import { MENSAJES_PRODUCTO, fotosDe, idCategoria, urlProducto, type Producto } from '../lib/productos';
+import { MENSAJES_PRODUCTO, fotosDe, urlProducto, type Producto } from '../lib/productos';
 import { whatsapp } from '../lib/empresa';
 
 interface Props {
@@ -15,7 +15,7 @@ const [portada] = fotosDe(p);
 const url = urlProducto(p);
 const absoluta = Astro.site ? new URL(url, Astro.site).toString() : undefined;
 ---
-<article class="tp" data-categoria={idCategoria(p.categoria)}>
+<article class="tp" data-categoria={p.categoria}>
   <a class="tp__foto" href={url} tabindex="-1" aria-hidden="true">
     <FotoProducto foto={portada} alt="" sizes={sizes} />
   </a>
