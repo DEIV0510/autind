@@ -10,6 +10,7 @@ import PorQue from '../components/PorQue.astro';
 import Llamado from '../components/Llamado.astro';
 import Icono from '../components/Icono.astro';
 import { foto, srcset } from '../lib/fotos';
+import { DESTACADOS } from '../lib/productos';
 
 const portada = foto('transferencia-automatica');
 ---
@@ -26,14 +27,15 @@ const portada = foto('transferencia-automatica');
       <header class="inicio-productos__cabeza">
         <div>
           <p class="rotulo revelar"><b>03</b> Productos</p>
-          <h2 id="productos-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Material eléctrico por categoría<span class="punto">.</span></h2>
+          <h2 id="productos-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">{DESTACADOS.length > 0 ? 'Productos destacados' : 'Material eléctrico por categoría'}<span class="punto">.</span></h2>
         </div>
         <a class="enlace-flecha revelar" href="/productos/"><span>Ver productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
       </header>
-      <CategoriasRejilla />
+      <!-- Como en la propuesta del cliente: los destacados arriba y las categorías debajo. -->
+      <ProductosDestacados embebido />
+      <CategoriasRejilla compacta />
     </div>
   </section>
-  <ProductosDestacados />
   <Proyectos modo="resumen" />
   <PorQue />
   <Llamado />

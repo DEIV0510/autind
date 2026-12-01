@@ -25,7 +25,8 @@ const datos = [
     brand: { '@type': 'Brand', name: producto.marca },
     category: cat.nombre,
     description: producto.descripcion[0] ?? producto.resumen,
-    image: fotosDe(producto).map((f) => absoluta(srcFoto(f, 1200)) ?? srcFoto(f, 1200)),
+    // Sin foto propia no se declara imagen (el logo no es la foto del producto).
+    ...(producto.fotos.length ? { image: fotosDe(producto).map((f) => absoluta(srcFoto(f, 1200)) ?? srcFoto(f, 1200)) } : {}),
     url: absoluta(Astro.url.pathname),
   },
   {

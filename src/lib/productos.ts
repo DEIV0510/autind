@@ -31,6 +31,7 @@ export interface Producto {
   resumen: string;
   descripcion: string[];
   ficha: [string, string][];
+  /** Ids de src/data/productos-fotos.json. Vacío = se muestra el logo hasta que llegue la foto. */
   fotos: string[];
   destacado?: boolean;
 }
@@ -53,7 +54,9 @@ for (const p of PRODUCTOS) {
   if (!categoria(p.categoria)) throw new Error(`Producto «${p.slug}»: la categoría «${p.categoria}» no existe (ver src/lib/categorias.ts)`);
   if (slugs.has(p.slug)) throw new Error(`Producto «${p.slug}» repetido`);
   slugs.add(p.slug);
-  if (!p.fotos?.length) throw new Error(`Producto «${p.slug}»: necesita al menos una foto`);
+  p.fotos ??= [];
+  p.descripcion ??= [];
+  p.ficha ??= [];
   for (const id of p.fotos) {
     if (!fotoPorId.has(id)) throw new Error(`Producto «${p.slug}»: no existe la foto «${id}» (¿corriste npm run productos?)`);
   }

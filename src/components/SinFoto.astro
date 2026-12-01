@@ -1,0 +1,21 @@
+---
+// Mientras un producto no tenga foto propia se muestra el logo de AUTIND en su lugar (pedido del
+// cliente el 2026-12-01). Mismo cuadro 1:1 que una foto: al llegar las fotos la rejilla no cambia.
+import Logo from './Logo.astro';
+
+interface Props {
+  sizes?: string;
+  class?: string;
+}
+const { sizes = '(min-width: 1100px) 180px, 30vw', class: clase } = Astro.props;
+---
+<div class:list={['sin-foto', clase]}>
+  <Logo ancho={320} sizes={sizes} alt="" />
+</div>
+
+<style>
+  .sin-foto { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #efefef; }
+  /* El ancho va en el <picture> (si fuera en la imagen, el porcentaje se calcularía contra sí mismo). */
+  .sin-foto :global(.logo) { width: 58%; }
+  .sin-foto :global(img) { width: 100%; height: auto; }
+</style>

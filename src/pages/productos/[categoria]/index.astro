@@ -34,26 +34,14 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
 
   <section class="cat" aria-labelledby="cat-items-titulo">
     <div class="contenedor">
-      <h2 id="cat-items-titulo" class="mono cat__titulo">Qué encuentras en {cat.nombre.toLowerCase()}</h2>
-      <ul class="items">
-        {cat.items.map((item, i) => (
-          <li class="revelar" style={`--retardo:${i * 0.04}s`}>
-            <span class="items__num mono">{String(i + 1).padStart(2, '0')}</span>
-            <span class="items__nombre">{item}</span>
-            <a class="enlace-flecha" href={whatsapp(mensajeItem(item))} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`item-${cat.id}`}>
-              <Icono nombre="whatsapp" /><span>Cotizar</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h2 id="cat-items-titulo" class="mono cat__titulo">Productos de {cat.nombre.toLowerCase()}</h2>
+      <!-- Tarjetas tipo catálogo: primero los productos con ficha, luego los artículos de la categoría.
+           Sin foto propia, cada tarjeta lleva el logo de AUTIND. -->
+      <div class="rejilla-productos">
+        {productos.map((p) => <TarjetaProducto producto={p} />)}
+        {cat.items.map((item) => <TarjetaProducto item={{ nombre: item, etiqueta: cat.nombre, mensaje: mensajeItem(item) }} />)}
+      </div>
       <p class="cat__nota">Precio, marca y disponibilidad se confirman por WhatsApp. Si buscas una referencia exacta, envíanos el código o una foto de la placa.</p>
-
-      {productos.length > 0 && (
-        <section class="cat__productos" aria-labelledby="cat-productos-titulo">
-          <h2 id="cat-productos-titulo" class="mono cat__titulo">Productos</h2>
-          <div class="rejilla-productos">{productos.map((p) => <TarjetaProducto producto={p} />)}</div>
-        </section>
-      )}
 
       <nav class="otras" aria-labelledby="otras-titulo">
         <h2 id="otras-titulo" class="mono cat__titulo">Otras categorías</h2>
@@ -80,15 +68,8 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
 
   .cat { padding-block: clamp(2.5rem, 5vw, 4rem) var(--seccion); }
   .cat__titulo { color: var(--amarillo); margin-bottom: 1.25rem; }
-  .items { display: grid; border-top: 1px solid var(--linea); }
-  @media (min-width: 900px) { .items { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; } }
-  .items li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--linea); }
-  .items__num { color: var(--gris-2); }
-  .items__nombre { font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-md); line-height: 1.2; }
-  .items .enlace-flecha :global(.icono) { color: var(--amarillo); }
-  .cat__nota { margin-top: 1.25rem; color: var(--gris); font-size: var(--t-sm); max-width: 44rem; }
+  .cat__nota { margin-top: 1.5rem; color: var(--gris); font-size: var(--t-sm); max-width: 44rem; }
 
-  .cat__productos { margin-top: clamp(3rem, 6vw, 4.5rem); }
 
   .otras { margin-top: clamp(3rem, 6vw, 4.5rem); }
   .otras__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }

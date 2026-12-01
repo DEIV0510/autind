@@ -5,7 +5,10 @@
   Gabinetes y accesorios, Automatización, Medición e Iluminación industrial (confirmadas por AUTIND
   el 2026-11-19). Cada una tiene su página `/productos/<id>/` con lo que incluye y un «Cotizar» por
   WhatsApp para cada artículo. Para cambiar nombres o artículos se edita ese archivo.
-- **Productos con foto** (`src/data/productos.json`, hoy vacío): cada uno aparece en su categoría,
+- **Productos** (`src/data/productos.json`): hoy están los 4 de la propuesta del cliente (ComPacT NSX,
+  NB1-63, NR2, TeSys LC1D32), con los datos de su imagen y sin foto. **Sin foto propia, la tarjeta y
+  la ficha muestran el logo de AUTIND** (pedido del cliente el 2026-12-01); al agregar la foto se
+  reemplaza sola. Cada producto aparece en su categoría,
   con su ficha en `/productos/<categoría>/<slug>/`, y los marcados `destacado` en la portada y en
   `/productos/` (máximo 4). Sin precio: «Precio a consultar» y WhatsApp con nombre, referencia y cantidad.
 
@@ -29,7 +32,7 @@ Agregar cada producto a `src/data/productos.json`:
     "resumen": "Breaker 2P C16 6kA",
     "descripcion": ["Párrafo de descripción (opcional)."],
     "ficha": [["Polos", "2"], ["Curva", "C"], ["Corriente", "16 A"], ["Capacidad de ruptura", "6 kA"]],
-    "fotos": ["nb1-63-1", "nb1-63-2"],
+    "fotos": ["nb1-63-1", "nb1-63-2"],          // o [] para mostrar el logo
     "destacado": true
   }
 ]
@@ -39,7 +42,7 @@ Agregar cada producto a `src/data/productos.json`:
   `medicion`, `iluminacion`.
 - `slug`: la última parte de la dirección. Minúsculas, números y guiones.
 
-Si falta un campo, la categoría no existe o falta una foto, `npm run build` se detiene y dice qué falta.
+Si falta un campo, la categoría no existe o una foto nombrada no está, `npm run build` se detiene y dice qué falta.
 
 ## Revisar el diseño sin publicar nada
     PRODUCTOS_PRUEBA=.cache/qa/productos-prueba.json npm run build

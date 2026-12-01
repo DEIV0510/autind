@@ -1,28 +1,33 @@
 ---
 // Las 8 categorías de material, cada una con su símbolo eléctrico y enlace a su página.
-// Se usa en la portada y en /productos/.
+//   · completa (/productos/): símbolo, nombre, artículos y «Ver productos».
+//   · compacta (portada): una franja con número, símbolo y nombre, como en la propuesta del cliente.
 import Icono from './Icono.astro';
 import SimboloCategoria from './SimboloCategoria.astro';
 import { CATEGORIAS, urlCategoria } from '../lib/categorias';
-import { productosDe } from '../lib/productos';
+
+interface Props {
+  compacta?: boolean;
+}
+const { compacta = false } = Astro.props;
 ---
-<ul class="categorias">
-  {CATEGORIAS.map((c, i) => {
-    const n = productosDe(c.id).length;
-    return (
-      <li class="revelar" style={`--retardo:${(i % 4) * 0.05}s`}>
-        <a class="categoria" href={urlCategoria(c)}>
-          <SimboloCategoria id={c.id} class="categoria__simbolo" />
-          <span class="categoria__nombre">{c.nombre}</span>
-          <span class="categoria__items">{c.items.join(' · ')}</span>
+<ul class:list={['categorias', { 'categorias--compacta': compacta }]}>
+  {CATEGORIAS.map((c, i) => (
+    <li class="revelar" style={`--retardo:${(i % 4) * 0.05}s`}>
+      <a class="categoria" href={urlCategoria(c)}>
+        {compacta && <span class="categoria__num">{String(i + 1).padStart(2, '0')}</span>}
+        <SimboloCategoria id={c.id} class="categoria__simbolo" />
+        <span class="categoria__nombre">{c.nombre}</span>
+        {!compacta && <span class="categoria__items">{c.items.join(' · ')}</span>}
+        {!compacta && (
           <span class="categoria__pie">
-            <span class="mono">{n > 0 ? `${n} ${n === 1 ? 'producto' : 'productos'}` : 'Cotizar'}</span>
+            <span class="mono">Ver productos</span>
             <Icono nombre="flecha" class="icono--flecha" />
           </span>
-        </a>
-      </li>
-    );
-  })}
+        )}
+      </a>
+    </li>
+  ))}
 </ul>
 
 <style>
@@ -43,10 +48,36 @@ import { productosDe } from '../lib/productos';
   .categoria__pie { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--linea); }
   .categoria__pie .mono { color: var(--amarillo); }
   .categoria__pie :global(.icono) { width: 1.1rem; height: 1.1rem; transition: transform 0.4s var(--curva); }
+
+  /* Franja compacta de la portada: borde amarillo, número grande, símbolo y nombre en una línea. */
+  .categorias--compacta { gap: 0; border: 1px solid var(--amarillo); }
+  .categorias--compacta li { border-right: 1px solid rgb(245 229 0 / 0.35); border-bottom: 1px solid rgb(245 229 0 / 0.35); }
+  /* Sin filete doble contra el borde exterior: última columna y última fila. */
+  @media (max-width: 1023px) {
+    .categorias--compacta li:nth-child(2n) { border-right: 0; }
+    .categorias--compacta li:nth-last-child(-n + 2) { border-bottom: 0; }
+  }
+  @media (min-width: 1024px) {
+    .categorias--compacta li:nth-child(4n) { border-right: 0; }
+    .categorias--compacta li:nth-last-child(-n + 4) { border-bottom: 0; }
+  }
+  .categorias--compacta .categoria {
+    grid-template-rows: none; grid-template-columns: auto auto 1fr; align-items: center; gap: 0.75rem;
+    padding: 0.85rem clamp(0.75rem, 1.4vw, 1.1rem); background: transparent; border: 0;
+  }
+  .categorias--compacta .categoria::before { display: none; }
+  .categorias--compacta .categoria :global(.categoria__simbolo) { width: 1.75rem; margin: 0; }
+  .categorias--compacta .categoria__num { font-family: var(--f-titular); font-size: 1.35rem; line-height: 1; color: var(--amarillo); }
+  .categorias--compacta .categoria__nombre { font-family: var(--f-texto); font-weight: 600; text-transform: none; font-size: var(--t-sm); line-height: 1.25; }
+  @media (max-width: 559px) { .categorias--compacta .categoria :global(.categoria__simbolo) { display: none; } }
+
   @media (hover: hover) {
     .categoria:hover { border-color: var(--linea-2); background: var(--grafito-2); }
     .categoria:hover :global(.categoria__simbolo) { color: var(--blanco); }
     .categoria:hover .categoria__pie :global(.icono) { transform: translateX(4px); }
+    .categorias--compacta .categoria:hover { background: var(--amarillo); color: var(--negro); }
+    .categorias--compacta .categoria:hover .categoria__num, .categorias--compacta .categoria:hover :global(.categoria__simbolo) { color: var(--negro); }
+    .categorias--compacta .categoria:hover :global(.simbolo__acento) { stroke: var(--negro); }
   }
   @media (max-width: 559px) {
     .categoria__items { font-size: 0.8125rem; }

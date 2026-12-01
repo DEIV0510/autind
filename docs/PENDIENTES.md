@@ -1,6 +1,8 @@
 # Pendientes y datos por confirmar
 
 ## Por confirmar con AUTIND
+- **Fotos de los 4 productos destacados** (ComPacT NSX, NB1-63, NR2, LC1D32): hoy muestran el logo. Ojo: en la imagen de ejemplo del cliente, las fotos del 03 y del 04 no correspondían al producto.
+- **Lista de productos**: para cargar muchos, una hoja de cálculo con nombre, marca, referencia, categoría, resumen y datos técnicos, más las fotos nombradas con la referencia.
 - **Correo `autindnc@gmail.com`**: se tomó del letrero del local (foto del 2026-11-03). Confirmar que siga activo.
 - **Segundo teléfono (320 355 9893)**: aparece en el letrero, pero el encargo solo dio el 324 266 7140. No se publicó.
 - **Horario de atención**: no se suministró; no se muestra.

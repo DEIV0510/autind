@@ -3,6 +3,7 @@
 // «Precio a consultar», cantidad y WhatsApp con el producto y la cantidad ya escritos, ficha
 // técnica, descripción y relacionados.
 import FotoProducto from './FotoProducto.astro';
+import SinFoto from './SinFoto.astro';
 import Icono from './Icono.astro';
 import TarjetaProducto from './TarjetaProducto.astro';
 import { EMPRESA, whatsapp } from '../lib/empresa';
@@ -45,14 +46,17 @@ const datosZoom = JSON.stringify(fotos.map((f) => ({ avif: juego(f, 'avif'), web
 
       <div class="ficha__galeria" data-galeria>
         <div class="galeria__principal">
+          {fotos.length === 0 && <div class="galeria__foto"><SinFoto sizes="(min-width: 1024px) 46vw, 100vw" /></div>}
           {fotos.map((f, i) => (
             <div class="galeria__foto" data-foto={i} hidden={i > 0}>
               <FotoProducto foto={f} alt={i === 0 ? p.nombre : `${p.nombre}, foto ${i + 1}`} sizes="(min-width: 1024px) 46vw, 100vw" prioridad={i === 0} />
             </div>
           ))}
-          <button type="button" class="galeria__control galeria__zoom" data-galeria-zoom>
-            <Icono nombre="zoom" /><span class="sr">Ampliar foto</span>
-          </button>
+          {fotos.length > 0 && (
+            <button type="button" class="galeria__control galeria__zoom" data-galeria-zoom>
+              <Icono nombre="zoom" /><span class="sr">Ampliar foto</span>
+            </button>
+          )}
           {fotos.length > 1 && (
             <>
               <button type="button" class="galeria__control galeria__nav galeria__nav--anterior" data-galeria-anterior>

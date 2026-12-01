@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "slug": "schneider-compact-nsx",
+    "nombre": "Schneider ComPacT NSX",
+    "marca": "Schneider Electric",
+    "referencia": "ComPacT NSX",
+    "categoria": "potencia",
+    "resumen": "Interruptor termomagnético",
+    "descripcion": [],
+    "ficha": [["Tipo", "Interruptor termomagnético"], ["Línea", "ComPacT NSX"]],
+    "fotos": [],
+    "destacado": true
+  },
+  {
+    "slug": "chint-nb1-63-2p-c16",
+    "nombre": "CHINT NB1-63",
+    "marca": "CHINT",
+    "referencia": "NB1-63 2P C16",
+    "categoria": "potencia",
+    "resumen": "Breaker 2P C16 6kA",
+    "descripcion": [],
+    "ficha": [["Tipo", "Breaker"], ["Polos", "2"], ["Curva", "C"], ["Corriente", "16 A"], ["Capacidad de ruptura", "6 kA"]],
+    "fotos": [],
+    "destacado": true
+  },
+  {
+    "slug": "chint-nr2",
+    "nombre": "CHINT NR2",
+    "marca": "CHINT",
+    "referencia": "NR2",
+    "categoria": "maniobra",
+    "resumen": "Relé térmico serie NR2",
+    "descripcion": [],
+    "ficha": [["Tipo", "Relé térmico"], ["Serie", "NR2"]],
+    "fotos": [],
+    "destacado": true
+  },
+  {
+    "slug": "schneider-tesys-lc1d32",
+    "nombre": "Schneider TeSys LC1D32",
+    "marca": "Schneider Electric",
+    "referencia": "LC1D32",
+    "categoria": "maniobra",
+    "resumen": "Contactor 32A 3 polos",
+    "descripcion": [],
+    "ficha": [["Tipo", "Contactor"], ["Corriente", "32 A"], ["Polos", "3"]],
+    "fotos": [],
+    "destacado": true
+  }
+]

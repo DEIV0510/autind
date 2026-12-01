@@ -1,30 +1,37 @@
 ---
 // Tarjeta del catálogo: foto grande, marca, nombre, «Precio a consultar» y el botón de WhatsApp a
 // todo el ancho (la misma lectura de una tienda de herramientas, con la identidad de AUTIND).
+// Sirve para un producto con ficha propia o para un artículo de una categoría (sin ficha). Sin
+// foto propia, muestra el logo en su lugar.
 import FotoProducto from './FotoProducto.astro';
+import SinFoto from './SinFoto.astro';
 import Icono from './Icono.astro';
 import { MENSAJES_PRODUCTO, fotosDe, urlProducto, type Producto } from '../lib/productos';
 import { whatsapp } from '../lib/empresa';
 
-interface Props {
-  producto: Producto;
-  sizes?: string;
-}
-const { producto: p, sizes = '(min-width: 1100px) 300px, (min-width: 640px) 30vw, 50vw' } = Astro.props;
-const [portada] = fotosDe(p);
-const url = urlProducto(p);
-const absoluta = Astro.site ? new URL(url, Astro.site).toString() : undefined;
+type Props =
+  | { producto: Producto; item?: undefined; sizes?: string }
+  | { producto?: undefined; item: { nombre: string; etiqueta: string; mensaje: string }; sizes?: string };
+const { producto: p, item, sizes = '(min-width: 1100px) 300px, (min-width: 640px) 30vw, 50vw' } = Astro.props;
+const portada = p ? fotosDe(p)[0] : undefined;
+const url = p ? urlProducto(p) : undefined;
+const absoluta = url && Astro.site ? new URL(url, Astro.site).toString() : undefined;
+const mensaje = p ? MENSAJES_PRODUCTO.cotizar(p, 1, absoluta) : item!.mensaje;
 ---
-<article class="tp" data-categoria={p.categoria}>
-  <a class="tp__foto" href={url} tabindex="-1" aria-hidden="true">
-    <FotoProducto foto={portada} alt="" sizes={sizes} />
-  </a>
+<article class="tp" data-categoria={p?.categoria}>
+  {url ? (
+    <a class="tp__foto" href={url} tabindex="-1" aria-hidden="true">
+      {portada ? <FotoProducto foto={portada} alt="" sizes={sizes} /> : <SinFoto sizes={sizes} />}
+    </a>
+  ) : (
+    <div class="tp__foto"><SinFoto sizes={sizes} /></div>
+  )}
   <div class="tp__cuerpo">
-    <p class="tp__marca mono">{p.marca}</p>
-    <h3 class="tp__nombre"><a href={url}>{p.nombre}</a></h3>
-    <p class="tp__resumen">{p.resumen}</p>
+    <p class="tp__marca mono">{p ? p.marca : item!.etiqueta}</p>
+    <h3 class="tp__nombre">{url ? <a href={url}>{p!.nombre}</a> : item!.nombre}</h3>
+    {p && <p class="tp__resumen">{p.resumen}</p>}
     <p class="tp__precio">Precio a consultar</p>
-    <a class="boton boton--ancho tp__boton" href={whatsapp(MENSAJES_PRODUCTO.cotizar(p, 1, absoluta))} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`producto-${p.slug}`}>
+    <a class="boton boton--ancho tp__boton" href={whatsapp(mensaje)} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={p ? `producto-${p.slug}` : 'articulo'}>
       <Icono nombre="whatsapp" /><span>Cotizar</span>
     </a>
   </div>

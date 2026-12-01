@@ -8,8 +8,10 @@ interface Props {
   sizes: string;
   prioridad?: boolean;
   class?: string;
+  /** "" cuando el logo es decorativo (p. ej. en lugar de la foto de un producto). */
+  alt?: string;
 }
-const { ancho, sizes, prioridad = false, class: clase } = Astro.props;
+const { ancho, sizes, prioridad = false, class: clase, alt = 'AUTIND NC S.A.S.' } = Astro.props;
 const alto = Math.round((ancho * marca.alto) / marca.ancho);
 const set = (f: string) => marca.anchos.map((w) => `/marca/autind-logo-${w}.${f} ${w}w`).join(', ');
 ---
@@ -21,7 +23,7 @@ const set = (f: string) => marca.anchos.map((w) => `/marca/autind-logo-${w}.${f}
     sizes={sizes}
     width={ancho}
     height={alto}
-    alt="AUTIND NC S.A.S."
+    alt={alt}
     loading={prioridad ? 'eager' : 'lazy'}
     decoding="async"
   />

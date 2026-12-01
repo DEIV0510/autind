@@ -3,25 +3,34 @@
 // (tarjetas negras con esquinas en triángulo amarillo, número grande, nombre y resumen).
 // Solo se publica cuando hay productos destacados en src/data/productos.json.
 import FotoProducto from './FotoProducto.astro';
+import SinFoto from './SinFoto.astro';
 import Icono from './Icono.astro';
 import { DESTACADOS, fotosDe, urlProducto } from '../lib/productos';
+
+interface Props {
+  /** true en la portada: solo las tarjetas, dentro de la sección «Productos» (sin título propio). */
+  embebido?: boolean;
+}
+const { embebido = false } = Astro.props;
 ---
 {DESTACADOS.length > 0 && (
-  <section id="productos" class="seccion destacados" aria-labelledby="destacados-titulo">
-    <div class="contenedor">
-      <header class="destacados__cabeza">
-        <div>
-          <p class="rotulo revelar">Productos</p>
-          <h2 id="destacados-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Productos destacados<span class="punto">.</span></h2>
-        </div>
-        <a class="enlace-flecha revelar" href="/productos/"><span>Ver todos los productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
-      </header>
+  <section id={embebido ? undefined : 'destacados'} class:list={['destacados', { seccion: !embebido, 'destacados--embebido': embebido }]} aria-labelledby={embebido ? undefined : 'destacados-titulo'} aria-label={embebido ? 'Productos destacados' : undefined}>
+    <div class:list={{ contenedor: !embebido }}>
+      {!embebido && (
+        <header class="destacados__cabeza">
+          <div>
+            <p class="rotulo revelar">Productos</p>
+            <h2 id="destacados-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Productos destacados<span class="punto">.</span></h2>
+          </div>
+          <a class="enlace-flecha revelar" href="/productos/"><span>Ver todos los productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
+        </header>
+      )}
 
       <ul class="destacados__grilla">
         {DESTACADOS.map((p, i) => (
           <li class="destacado revelar" style={`--retardo:${i * 0.06}s`}>
             <a href={urlProducto(p)}>
-              <span class="destacado__foto"><FotoProducto foto={fotosDe(p)[0]} alt="" sizes="(min-width: 1024px) 22vw, 45vw" /></span>
+              <span class="destacado__foto">{fotosDe(p)[0] ? <FotoProducto foto={fotosDe(p)[0]} alt="" sizes="(min-width: 1024px) 22vw, 45vw" /> : <SinFoto sizes="(min-width: 1024px) 13rem, 45vw" />}</span>
               <span class="destacado__num">0{i + 1}</span>
               <span class="destacado__nombre">{p.nombre}</span>
               <span class="destacado__resumen">{p.resumen}</span>
@@ -36,6 +45,7 @@ import { DESTACADOS, fotosDe, urlProducto } from '../lib/productos';
 
 <style>
   .destacados { background: var(--negro); border-top: 1px solid var(--linea); }
+  .destacados--embebido { border-top: 0; margin-bottom: clamp(1rem, 2vw, 1.5rem); }
   .destacados__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .destacados__cabeza .rotulo { margin-bottom: 1.25rem; }
 
