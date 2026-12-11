@@ -5,7 +5,6 @@
 import Base from '../../layouts/Base.astro';
 import EncabezadoPagina from '../../components/EncabezadoPagina.astro';
 import BotonesFamilia from '../../components/BotonesFamilia.astro';
-import ProductosDestacados from '../../components/ProductosDestacados.astro';
 import SimboloCategoria from '../../components/SimboloCategoria.astro';
 import Icono from '../../components/Icono.astro';
 import Llamado from '../../components/Llamado.astro';
@@ -30,8 +29,17 @@ import { CATEGORIAS_CON_FAMILIAS, CATEGORIAS_SIN_FAMILIAS, familiasDe, itemsSuel
             <SimboloCategoria id={c.id} class="indice__simbolo" />
             <h2 id={`${c.id}-titulo`} class="indice__titulo"><a href={urlCategoria(c)}>{c.nombre}</a></h2>
           </header>
-          <BotonesFamilia familias={familiasDe(c.id)} densa />
-          {itemsSueltos(c).length > 0 && <p class="indice__otros">También: <a href={urlCategoria(c)}>{itemsSueltos(c).join(', ')}</a></p>}
+          <BotonesFamilia familias={familiasDe(c.id)} densa>
+            {itemsSueltos(c).length > 0 && (
+              <li class="indice__otros" style={`--desde:${(familiasDe(c.id).length % 6) + 1}`}>
+                <a href={urlCategoria(c)}>
+                  <span>También cotizamos</span>
+                  <b>{itemsSueltos(c).join(', ')}</b>
+                  <Icono nombre="flecha" class="icono--flecha" />
+                </a>
+              </li>
+            )}
+          </BotonesFamilia>
         </section>
       ))}
       <ul class="indice__resto">
@@ -47,7 +55,6 @@ import { CATEGORIAS_CON_FAMILIAS, CATEGORIAS_SIN_FAMILIAS, familiasDe, itemsSuel
       </ul>
     </div>
   </section>
-  <ProductosDestacados />
   <Llamado />
 </Base>
 
@@ -59,9 +66,17 @@ import { CATEGORIAS_CON_FAMILIAS, CATEGORIAS_SIN_FAMILIAS, familiasDe, itemsSuel
   .indice :global(.indice__simbolo) { width: 2rem; flex: none; color: var(--gris); }
   .indice__titulo { font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-lg); line-height: 1.15; }
   .indice__titulo a:hover { color: var(--amarillo); }
-  .indice__otros { margin-top: 0.75rem; color: var(--gris); font-size: var(--t-sm); }
-  .indice__otros a { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--linea-2); text-underline-offset: 3px; }
-  .indice__otros a:hover { text-decoration-color: var(--amarillo); }
+  /* Los artículos sin foto llenan lo que queda de la última fila. */
+  .indice__otros { grid-column: 1 / -1; }
+  @media (min-width: 1100px) { .indice__otros { grid-column: var(--desde) / -1; } }
+  .indice__otros a {
+    height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0.2rem 1rem;
+    padding: 0.8rem 1.1rem; background: var(--grafito); border: 1px solid var(--linea); line-height: 1.4; transition: border-color 0.3s;
+  }
+  .indice__otros a:hover { border-color: var(--amarillo); }
+  .indice__otros span { grid-column: 1; color: var(--gris); font-size: var(--t-xs); }
+  .indice__otros b { grid-column: 1; font-size: clamp(0.875rem, 0.6rem + 0.5vw, 1rem); font-weight: 600; text-wrap: balance; }
+  .indice__otros :global(.icono) { grid-column: 2; grid-row: 1 / span 2; width: 1.1rem; height: 1.1rem; color: var(--amarillo); }
   .indice__resto { display: grid; gap: 0.75rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
   @media (min-width: 700px) { .indice__resto { grid-template-columns: 1fr 1fr; } }
   .indice__resto a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1rem 1.1rem; background: var(--grafito); border: 1px solid var(--linea); transition: border-color 0.3s; }

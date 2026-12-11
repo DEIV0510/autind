@@ -21,6 +21,8 @@ const { cat } = Astro.props as { cat: Categoria };
 const familias = familiasDe(cat.id);
 const productos = productosDe(cat.id);
 const items = itemsSueltos(cat);
+const enFilas = familias.length > 0 && items.length > 0;
+const articulo = (nombre: string) => ({ nombre, etiqueta: cat.nombre, mensaje: mensajeItem(nombre) });
 const otras = CATEGORIAS.filter((c) => c.id !== cat.id);
 // «PLC» se queda en mayúsculas; lo demás va en minúscula dentro del título.
 const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1))).join(', ');
@@ -46,10 +48,13 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
       )}
       <h2 id="cat-items-titulo" class="mono cat__titulo">{familias.length > 0 ? 'También cotizamos' : `Productos de ${cat.nombre.toLowerCase()}`}</h2>
       <!-- Tarjetas tipo catálogo: primero los productos con ficha, luego los artículos de la categoría.
-           Sin foto propia, cada tarjeta lleva el logo de AUTIND. -->
-      <div class="rejilla-productos">
+           Sin foto propia, cada tarjeta lleva el logo de AUTIND. Si la categoría ya muestra sus
+           familias con foto, los artículos van en filas cortas. -->
+      <div class:list={enFilas ? 'cat__mezcla' : 'rejilla-productos'}>
         {productos.map((p) => <TarjetaProducto producto={p} />)}
-        {items.map((item) => <TarjetaProducto item={{ nombre: item, etiqueta: cat.nombre, mensaje: mensajeItem(item) }} />)}
+        {enFilas ? (
+          <div class:list={['cat__filas', { 'cat__filas--solas': productos.length === 0 }]}>{items.map((i) => <TarjetaProducto item={articulo(i)} fila />)}</div>
+        ) : items.map((i) => <TarjetaProducto item={articulo(i)} />)}
       </div>
       <p class="cat__nota">Precio, marca y disponibilidad se confirman por WhatsApp. Si buscas una referencia exacta, envíanos el código o una foto de la placa.</p>
 
@@ -79,6 +84,11 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
   .cat { padding-block: clamp(2.5rem, 5vw, 4rem) var(--seccion); }
   .cat__titulo { color: var(--amarillo); margin-bottom: 1.25rem; }
   .cat__familias { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .cat__mezcla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.25rem); }
+  @media (min-width: 1100px) { .cat__mezcla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .cat__filas { grid-column: span 2; display: grid; gap: 0.6rem; align-content: start; }
+  .cat__filas--solas { grid-column: 1 / -1; }
+  @media (min-width: 700px) { .cat__filas--solas { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); } }
   .cat__nota { margin-top: 1.5rem; color: var(--gris); font-size: var(--t-sm); max-width: 44rem; }
 
 

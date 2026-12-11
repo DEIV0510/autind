@@ -839,8 +839,10 @@
         {"id": "3442-ad22-22vm", "codigo": "3442", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm azul", "empaque": "10"},
         {"id": "3443-ad22-22vm", "codigo": "3443", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm amarillo", "empaque": "10"}
       ] },
-      { "nombre": "Voltímetro cuadrado", "refs": [
-        {"id": "3444-ad16-22fsv", "codigo": "3444", "ref": "AD16-22FSV", "nombre": "Voltímetro cuadrado 22 mm verde", "empaque": "10", "foto": "-"}
+      { "nombre": "Potenciómetros", "foto": "potenciometro", "refs": [
+        {"id": "3330-la2dwq-22", "codigo": "3330", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 2K", "empaque": "10"},
+        {"id": "3331-la2dwq-22", "codigo": "3331", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 5K", "empaque": "10"},
+        {"id": "3332-la2dwq-22", "codigo": "3332", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 10K", "empaque": "10"}
       ] },
       { "nombre": "Amperímetros", "foto": "amperimetro-22", "refs": [
         {"id": "3550-ad22-22am", "codigo": "3550", "ref": "AD22-22AM", "nombre": "Amperímetro 22 mm verde", "empaque": "10"},
@@ -850,13 +852,11 @@
         {"id": "3660-ad22-22vam", "codigo": "3660", "ref": "AD22-22VAM", "nombre": "Voltiamperímetro 22 mm verde", "empaque": "10"},
         {"id": "3661-ad22-22vam", "codigo": "3661", "ref": "AD22-22VAM", "nombre": "Voltiamperímetro 22 mm rojo", "empaque": "10"}
       ] },
-      { "nombre": "Potenciómetros", "foto": "potenciometro", "refs": [
-        {"id": "3330-la2dwq-22", "codigo": "3330", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 2K", "empaque": "10"},
-        {"id": "3331-la2dwq-22", "codigo": "3331", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 5K", "empaque": "10"},
-        {"id": "3332-la2dwq-22", "codigo": "3332", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 10K", "empaque": "10"}
-      ] },
       { "nombre": "Indicador 3 en 1", "foto": "indicador-3en1", "refs": [
         {"id": "3990-ad22-22vahs", "codigo": "3990", "ref": "AD22-22VAHS", "nombre": "Indicador 3 en 1 cuadrado 22 mm verde", "empaque": "10"}
+      ] },
+      { "nombre": "Voltímetro cuadrado", "refs": [
+        {"id": "3444-ad16-22fsv", "codigo": "3444", "ref": "AD16-22FSV", "nombre": "Voltímetro cuadrado 22 mm verde", "empaque": "10", "foto": "-"}
       ] }
     ]
   },

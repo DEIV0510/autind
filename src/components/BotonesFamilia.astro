@@ -11,26 +11,35 @@ interface Props {
   densa?: boolean;
 }
 const { familias, densa = false } = Astro.props;
+// Que no quede un producto solo en la última fila: 5 y 9 van de a cinco; 6, en una sola fila.
+const columnas = densa ? 0 : familias.length === 6 ? 6 : familias.length % 4 === 1 ? 5 : 0;
+// Guion opcional: «Transformadores» no cabe entero en la tarjeta del celular.
+const partir = (t: string) => t.replace('Transformadores', 'Transforma\u00ADdores');
 const sizes = densa ? '(min-width: 1100px) 200px, (min-width: 700px) 24vw, 30vw' : '(min-width: 1100px) 300px, (min-width: 700px) 30vw, 46vw';
 ---
-<ul class:list={['familias', { 'familias--densa': densa }]}>
+<ul class:list={['familias', { 'familias--densa': densa, [`familias--${columnas}`]: columnas }]}>
   {familias.map((f) => (
     <li>
       <a class="familia" href={urlFamilia(f)}>
         <FotoCatalogo id={f.foto} alt="" sizes={sizes} class="familia__foto" />
         <span class="familia__texto">
-          <span class="familia__nombre">{f.nombre}</span>
+          <span class="familia__nombre">{partir(f.nombre)}</span>
           <span class="familia__total">{textoRefs(f)}</span>
         </span>
       </a>
     </li>
   ))}
+  <slot />
 </ul>
 
 <style>
   .familias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1rem); }
   @media (min-width: 700px) { .familias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .familias { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) {
+    .familias--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .familias--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
   .familias--densa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 1vw, 0.75rem); }
   @media (min-width: 700px) { .familias--densa { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .familias--densa { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

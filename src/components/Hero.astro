@@ -165,10 +165,8 @@ import { EMPRESA, MENSAJES, SERVICIOS, whatsapp } from '../lib/empresa';
     .cajetin a:hover::before { transform: scaleX(1); }
     .cajetin a:hover :global(.icono) { transform: translateX(4px); color: var(--amarillo); }
   }
-  @media (max-width: 559px) {
-    .cajetin :global(.icono) { display: none; }
-    .cajetin a { grid-template-columns: auto 1fr; }
-  }
+  /* En el celular los servicios vienen justo debajo: el cajetín los repetiría. */
+  @media (max-width: 559px) { .cajetin { display: none; } }
 
   /* ---------------------------------------------------------------- entrada */
   @media (prefers-reduced-motion: no-preference) {

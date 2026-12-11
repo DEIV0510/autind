@@ -18,6 +18,8 @@ const resumen = modo === 'resumen';
 const lista = resumen ? FOTOS.slice(0, 6) : FOTOS;
 const nombreCategoria = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.nombre]));
 const forma = (f: (typeof FOTOS)[number]) => (f.ancho / f.alto > 1.02 ? 'ancho' : 'alto');
+// En escritorio (4 columnas) las últimas fotos se ensanchan para cerrar la fila.
+const faltan = (4 - (lista.reduce((n, f) => n + (forma(f) === 'ancho' ? 2 : 1), 0) % 4)) % 4;
 const datosVisor = lista.map((f) => ({
   id: f.id,
   titulo: f.titulo,
@@ -54,7 +56,7 @@ const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp
 
     <ul class="mosaico" data-mosaico>
       {lista.map((f, i) => (
-        <li class:list={['obra', `obra--${forma(f)}`]} data-categoria={f.categoria}>
+        <li class:list={['obra', `obra--${forma(f)}`, { 'obra--cierre': !resumen && i >= lista.length - faltan }]} data-categoria={f.categoria}>
           <button type="button" class="obra__boton revelar-foto" style={`--retardo:${(i % 4) * 0.06}s`} data-abrir={i} aria-haspopup="dialog">
             <Foto id={f.id} sizes={forma(f) === 'ancho' ? '(min-width: 1024px) 48vw, 100vw' : '(min-width: 1024px) 24vw, 50vw'} />
             <span class="obra__info">
@@ -121,6 +123,7 @@ const visorJson = JSON.stringify({ fotos: datosVisor, whatsapp: EMPRESA.whatsapp
   @media (min-width: 1024px) { .mosaico { --columnas: 4; --hueco: 0.75rem; } }
   .obra { position: relative; grid-row: span 2; }
   .obra--ancho { grid-column: span 2; }
+  @media (min-width: 1024px) { .mosaico:not(:has(.obra[hidden])) .obra--cierre { grid-column: span 2; } }
   .obra[hidden] { display: none; }
 
   .obra__boton { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; text-align: left; cursor: zoom-in; }

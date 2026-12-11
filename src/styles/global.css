@@ -28,7 +28,7 @@
 
   --ancho: 1360px;
   --margen: clamp(1rem, 4vw, 3.5rem);
-  --seccion: clamp(5rem, 9vw, 9rem);
+  --seccion: clamp(3.5rem, 6.5vw, 6.5rem);
   --cabecera: 72px;
 
   --t-xs: 0.75rem;

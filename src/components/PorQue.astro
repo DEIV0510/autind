@@ -34,7 +34,7 @@ const RAZONES = [
 <style>
   .porque { background: var(--amarillo); color: var(--negro); }
   .porque ::selection { background: var(--negro); color: var(--amarillo); }
-  .porque__cabeza { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .porque__cabeza { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
   @media (min-width: 1024px) { .porque__cabeza { grid-template-columns: 1fr 2fr; align-items: end; } }
   .porque__logo :global(img) { width: clamp(180px, 20vw, 260px); height: auto; }
   .porque__cabeza h2 { font-size: clamp(2.4rem, 1rem + 5vw, 5.4rem); }
@@ -46,22 +46,24 @@ const RAZONES = [
     .porque__lista { grid-template-columns: repeat(4, 1fr); border-left: 0; border-top: 4px solid var(--negro); }
   }
 
-  .razon { position: relative; display: grid; gap: 0.75rem; align-content: start; padding: 1.5rem 0 1.75rem 5rem; }
+  .razon { position: relative; display: grid; gap: 0.4rem; align-content: start; padding: 1.1rem 0 1.2rem 4.75rem; }
   .razon + .razon { border-top: 1px solid rgb(8 8 8 / 0.2); }
   @media (min-width: 900px) {
-    .razon { padding: 5.25rem clamp(1rem, 2vw, 2rem) 0 0; }
+    .razon { gap: 0.75rem; padding: 5.25rem clamp(1rem, 2vw, 2rem) 0 0; }
     .razon + .razon { border-top: 0; border-left: 1px solid rgb(8 8 8 / 0.2); padding-left: clamp(1rem, 2vw, 2rem); }
   }
 
   .razon__derivacion { position: absolute; width: 28px; height: 72px; fill: none; stroke: var(--negro); stroke-width: 2; stroke-linecap: square; }
   /* Celular: la derivación sale hacia la derecha del barraje vertical (girada 90°). */
-  .razon__derivacion { left: -4px; top: 1.55rem; transform: rotate(-90deg); transform-origin: 14px 14px; }
+  .razon__derivacion { left: -4px; top: 1.15rem; transform: rotate(-90deg); transform-origin: 14px 14px; }
   @media (min-width: 900px) {
     .razon__derivacion { left: -14px; top: 0; transform: none; }
     .razon + .razon .razon__derivacion { left: calc(clamp(1rem, 2vw, 2rem) - 14px); }
   }
 
   .razon__num { font-size: var(--t-sm); }
-  .razon__titulo { font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-lg); line-height: 1.15; max-width: 16ch; }
+  .razon__titulo { font-family: var(--f-titular); text-transform: uppercase; font-size: var(--t-lg); line-height: 1.15; }
+  @media (max-width: 899px) { .razon__titulo { font-size: var(--t-md); } .razon__texto { font-size: var(--t-sm); } }
+  @media (min-width: 900px) { .razon__titulo { max-width: 16ch; } }
   .razon__texto { color: rgb(8 8 8 / 0.78); line-height: 1.6; max-width: 30ch; }
 </style>

@@ -1,29 +1,13 @@
 ---
-// Hasta 4 productos destacados (portada y /productos/). Sigue la propuesta del cliente
+// Hasta 4 productos destacados (portada, dentro de la sección «Productos»). Sigue la propuesta del cliente
 // (tarjetas negras con esquinas en triángulo amarillo, número grande, nombre y resumen).
 // Solo se publica cuando hay productos destacados en src/data/productos.json.
 import FotoProducto from './FotoProducto.astro';
 import SinFoto from './SinFoto.astro';
 import { DESTACADOS, fotosDe, urlProducto } from '../lib/productos';
-
-interface Props {
-  /** true en la portada: solo las tarjetas, dentro de la sección «Productos» (sin título propio). */
-  embebido?: boolean;
-}
-const { embebido = false } = Astro.props;
 ---
 {DESTACADOS.length > 0 && (
-  <section id={embebido ? undefined : 'destacados'} class:list={['destacados', { seccion: !embebido, 'destacados--embebido': embebido }]} aria-labelledby={embebido ? undefined : 'destacados-titulo'} aria-label={embebido ? 'Productos destacados' : undefined}>
-    <div class:list={{ contenedor: !embebido }}>
-      {!embebido && (
-        <header class="destacados__cabeza">
-          <div>
-            <p class="rotulo revelar">Productos</p>
-            <h2 id="destacados-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Productos destacados<span class="punto">.</span></h2>
-          </div>
-        </header>
-      )}
-
+  <section class="destacados" aria-label="Productos destacados">
       <ul class="destacados__grilla">
         {DESTACADOS.map((p, i) => (
           <li class="destacado revelar" style={`--retardo:${i * 0.06}s`}>
@@ -36,16 +20,11 @@ const { embebido = false } = Astro.props;
           </li>
         ))}
       </ul>
-
-    </div>
   </section>
 )}
 
 <style>
-  .destacados { background: var(--negro); border-top: 1px solid var(--linea); }
-  .destacados--embebido { border-top: 0; margin-bottom: clamp(1rem, 2vw, 1.5rem); }
-  .destacados__cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .destacados__cabeza .rotulo { margin-bottom: 1.25rem; }
+  .destacados { margin-bottom: clamp(1rem, 2vw, 1.5rem); }
 
   .destacados__grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
   @media (min-width: 1024px) { .destacados__grilla { grid-template-columns: repeat(4, 1fr); } }
