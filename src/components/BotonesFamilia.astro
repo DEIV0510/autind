@@ -1,0 +1,58 @@
+---
+// Botones del catálogo: uno por familia de producto (Canaletas, Cajas plásticas, Maniobra IP65…).
+// Cada uno abre la página con solo sus referencias, como lo pidió el cliente.
+//   · densa: tres por fila en el celular y seis en escritorio (/productos/, portada).
+//   · normal: dos por fila en el celular y cuatro en escritorio (página de la categoría).
+import FotoCatalogo from './FotoCatalogo.astro';
+import { textoRefs, urlFamilia, type Familia } from '../lib/catalogo';
+
+interface Props {
+  familias: Familia[];
+  densa?: boolean;
+}
+const { familias, densa = false } = Astro.props;
+const sizes = densa ? '(min-width: 1100px) 200px, (min-width: 700px) 24vw, 30vw' : '(min-width: 1100px) 300px, (min-width: 700px) 30vw, 46vw';
+---
+<ul class:list={['familias', { 'familias--densa': densa }]}>
+  {familias.map((f) => (
+    <li>
+      <a class="familia" href={urlFamilia(f)}>
+        <FotoCatalogo id={f.foto} alt="" sizes={sizes} class="familia__foto" />
+        <span class="familia__texto">
+          <span class="familia__nombre">{f.nombre}</span>
+          <span class="familia__total">{textoRefs(f)}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .familias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.4vw, 1rem); }
+  @media (min-width: 700px) { .familias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .familias { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .familias--densa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 1vw, 0.75rem); }
+  @media (min-width: 700px) { .familias--densa { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .familias--densa { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+  .familia {
+    position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr;
+    background: var(--grafito); border: 1px solid var(--linea); transition: border-color 0.3s var(--curva);
+  }
+  .familia::before { content: ''; position: absolute; z-index: 1; top: -1px; left: -1px; width: 1.2rem; height: 1.2rem; background: var(--amarillo); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .familia :global(.familia__foto img) { aspect-ratio: 5 / 4; transition: transform 0.7s var(--curva); }
+  .familia__texto { display: grid; align-content: space-between; gap: 0.25rem; padding: 0.8rem 0.9rem 0.9rem; border-bottom: 2px solid transparent; transition: border-color 0.3s; }
+  .familia__nombre { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
+  .familia__total { color: var(--gris); font-size: var(--t-xs); }
+  .familias--densa .familia__nombre { font-size: var(--t-sm); }
+  @media (max-width: 699px) {
+    .familias--densa .familia__texto { padding: 0.55rem 0.55rem 0.6rem; }
+    .familias--densa .familia__nombre { font-size: 0.75rem; }
+    .familias--densa .familia__total { font-size: 0.6875rem; }
+  }
+  @media (hover: hover) {
+    .familia:hover { border-color: var(--linea-2); }
+    .familia:hover .familia__texto { border-bottom-color: var(--amarillo); }
+    .familia:hover :global(.familia__foto img) { transform: scale(1.05); }
+  }
+</style>

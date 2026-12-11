@@ -1,21 +1,27 @@
 ---
-// /productos/<categoría>/<producto>/ — ficha de cada producto con foto. Sin productos en
-// src/data/productos.json no se genera ninguna.
+// /productos/<categoría>/<nombre>/ — dos clases de página:
+//   · la ficha de cada producto de src/data/productos.json, y
+//   · cada familia del catálogo (src/data/catalogo.json) con todas sus referencias.
 import Base from '../../../layouts/Base.astro';
 import FichaProducto from '../../../components/FichaProducto.astro';
+import PaginaFamilia from '../../../components/PaginaFamilia.astro';
 import { EMPRESA } from '../../../lib/empresa';
 import { PRODUCTOS, fotosDe, srcFoto, type Producto } from '../../../lib/productos';
 import { categoria } from '../../../lib/categorias';
+import { FAMILIAS, MARCA_CATALOGO, textoRefs, type Familia } from '../../../lib/catalogo';
 
 export function getStaticPaths() {
-  return PRODUCTOS.map((p) => ({ params: { categoria: p.categoria, producto: p.slug }, props: { producto: p } }));
+  return [
+    ...PRODUCTOS.map((p) => ({ params: { categoria: p.categoria, producto: p.slug }, props: { producto: p } })),
+    ...FAMILIAS.map((f) => ({ params: { categoria: f.categoria, producto: f.id }, props: { familia: f } })),
+  ];
 }
 
-const { producto } = Astro.props as { producto: Producto };
-const cat = categoria(producto.categoria)!;
+const { producto, familia } = Astro.props as { producto?: Producto; familia?: Familia };
+const cat = categoria((producto ?? familia!).categoria)!;
 const absoluta = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).toString() : undefined);
 const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
-const datos = [
+const datos = !producto ? [] : [
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -41,10 +47,18 @@ const datos = [
   },
 ];
 ---
-<Base
+{familia && (
+  <Base
+    titulo={`${familia.nombre} ${MARCA_CATALOGO} en ${EMPRESA.ciudad} | ${EMPRESA.nombre}`}
+    descripcion={`${familia.entrada} ${textoRefs(familia)} ${MARCA_CATALOGO}. Arma tu lista y cotiza por WhatsApp con ${EMPRESA.nombreCorto} en ${EMPRESA.ciudad}.`}
+  >
+    <PaginaFamilia familia={familia} />
+  </Base>
+)}
+{producto && <Base
   titulo={`${producto.nombre} (${producto.referencia}) | ${EMPRESA.nombre}`}
   descripcion={`${producto.nombre}, ref. ${producto.referencia}. ${producto.resumen}. Cotiza precio y disponibilidad por WhatsApp con ${EMPRESA.nombreCorto} en ${EMPRESA.ciudad}.`}
 >
   {datos.map((o) => <script type="application/ld+json" slot="precarga" set:html={ld(o)} />)}
   <FichaProducto producto={producto} />
-</Base>
+</Base>}

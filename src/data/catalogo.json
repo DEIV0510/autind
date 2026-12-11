@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "canaletas",
+    "categoria": "gabinetes",
+    "nombre": "Canaletas",
+    "foto": "canaleta",
+    "entrada": "Canaleta ranurada en PVC gris para ordenar el cableado del tablero.",
+    "reemplaza": ["Canaletas"],
+    "datos": [["Material", "PVC gris"], ["Resistencia al calor", "Hasta 85 °C"]],
+    "grupos": [
+      { "nombre": "Canaleta ranurada", "foto": "canaleta", "refs": [
+        {"id": "2111-25x25", "codigo": "2111", "ref": "25X25", "nombre": "Canaleta ranurada 25 x 25", "empaque": "10"},
+        {"id": "2102-25x40", "codigo": "2102", "ref": "25X40", "nombre": "Canaleta ranurada 25 x 40", "empaque": "10"},
+        {"id": "2103-25x60", "codigo": "2103", "ref": "25X60", "nombre": "Canaleta ranurada 25 x 60", "empaque": "10"},
+        {"id": "2104-40x40", "codigo": "2104", "ref": "40X40", "nombre": "Canaleta ranurada 40 x 40", "empaque": "10"},
+        {"id": "2105-40x60", "codigo": "2105", "ref": "40X60", "nombre": "Canaleta ranurada 40 x 60", "empaque": "10"},
+        {"id": "2106-60x60", "codigo": "2106", "ref": "60X60", "nombre": "Canaleta ranurada 60 x 60", "empaque": "5"},
+        {"id": "2107-60x80", "codigo": "2107", "ref": "60X80", "nombre": "Canaleta ranurada 60 x 80", "empaque": "5"},
+        {"id": "2112-80x60", "codigo": "2112", "ref": "80X60", "nombre": "Canaleta ranurada 80 x 60", "empaque": "5"},
+        {"id": "2108-80x80", "codigo": "2108", "ref": "80X80", "nombre": "Canaleta ranurada 80 x 80", "empaque": "5"},
+        {"id": "2109-100x80", "codigo": "2109", "ref": "100X80", "nombre": "Canaleta ranurada 100 x 80", "empaque": "5"},
+        {"id": "2110-100x100", "codigo": "2110", "ref": "100X100", "nombre": "Canaleta ranurada 100 x 100", "empaque": "5"}
+      ] }
+    ]
+  },
+  {
+    "id": "cajas-plasticas",
+    "categoria": "gabinetes",
+    "nombre": "Cajas plásticas",
+    "foto": "caja-media",
+    "entrada": "Cajas para pulsadores, pilotos y selectores de 22 mm.",
+    "datos": [["Material", "PVC"], ["Resistencia al calor", "Hasta 85 °C"], ["Perforación", "22 mm"]],
+    "grupos": [
+      { "nombre": "Gama alta", "foto": "caja-alta", "refs": [
+        {"id": "4780-xal-d01", "codigo": "4780", "ref": "XAL-D01", "nombre": "Caja plástica gama alta, 1 perforación"},
+        {"id": "4781-xal-d02", "codigo": "4781", "ref": "XAL-D02", "nombre": "Caja plástica gama alta, 2 perforaciones"},
+        {"id": "4782-xal-d03", "codigo": "4782", "ref": "XAL-D03", "nombre": "Caja plástica gama alta, 3 perforaciones"}
+      ] },
+      { "nombre": "Gama media", "foto": "caja-media", "refs": [
+        {"id": "4790-xal-b01", "codigo": "4790", "ref": "XAL-B01", "nombre": "Caja plástica gama media, 1 perforación"},
+        {"id": "4791-xal-b02", "codigo": "4791", "ref": "XAL-B02", "nombre": "Caja plástica gama media, 2 perforaciones"},
+        {"id": "4792-xal-b03", "codigo": "4792", "ref": "XAL-B03", "nombre": "Caja plástica gama media, 3 perforaciones"},
+        {"id": "4793-xal-b04", "codigo": "4793", "ref": "XAL-B04", "nombre": "Caja plástica gama media, 4 perforaciones"}
+      ] },
+      { "nombre": "Gama baja", "foto": "caja-baja", "refs": [
+        {"id": "4770-sa-sb1", "codigo": "4770", "ref": "SA-SB1", "nombre": "Caja plástica gama baja, 1 perforación"},
+        {"id": "4771-sa-sb2", "codigo": "4771", "ref": "SA-SB2", "nombre": "Caja plástica gama baja, 2 perforaciones"},
+        {"id": "4772-sa-sb3", "codigo": "4772", "ref": "SA-SB3", "nombre": "Caja plástica gama baja, 3 perforaciones"},
+        {"id": "4773-sa-sb4", "codigo": "4773", "ref": "SA-SB4", "nombre": "Caja plástica gama baja, 4 perforaciones"},
+        {"id": "4774-sa-sb5", "codigo": "4774", "ref": "SA-SB5", "nombre": "Caja plástica gama baja, 5 perforaciones"},
+        {"id": "4775-sa-sb6", "codigo": "4775", "ref": "SA-SB6", "nombre": "Caja plástica gama baja, 6 perforaciones"}
+      ] }
+    ]
+  },
+  {
+    "id": "borneras",
+    "categoria": "gabinetes",
+    "nombre": "Borneras",
+    "foto": "bornera",
+    "entrada": "Borneras de tornillo para riel, frenos y portafusibles.",
+    "reemplaza": ["Borneras"],
+    "grupos": [
+      { "nombre": "Borneras de tornillo", "foto": "bornera", "refs": [
+        {"id": "6601-dk-2-5", "codigo": "6601", "ref": "DK-2.5", "nombre": "Bornera de tornillo gris 2,5 mm", "empaque": "50"},
+        {"id": "6602-dk-4", "codigo": "6602", "ref": "DK-4", "nombre": "Bornera de tornillo gris 4 mm", "empaque": "50"},
+        {"id": "6603-dk-6", "codigo": "6603", "ref": "DK-6", "nombre": "Bornera de tornillo gris 6 mm", "empaque": "50"},
+        {"id": "6604-dk-10", "codigo": "6604", "ref": "DK-10", "nombre": "Bornera de tornillo gris 10 mm", "empaque": "50"},
+        {"id": "6605-dk-16", "codigo": "6605", "ref": "DK-16", "nombre": "Bornera de tornillo gris 16 mm", "empaque": "40"},
+        {"id": "6606-dk-35", "codigo": "6606", "ref": "DK-35", "nombre": "Bornera de tornillo gris 35 mm", "empaque": "20"}
+      ] },
+      { "nombre": "Borneras para tierra", "foto": "bornera-tierra", "refs": [
+        {"id": "6610-uslkg-5", "codigo": "6610", "ref": "USLKG 5", "nombre": "Bornera de tornillo para tierra 4 mm", "empaque": "100"},
+        {"id": "6611-uslkg-16", "codigo": "6611", "ref": "USLKG 16", "nombre": "Bornera de tornillo para tierra 16 mm", "empaque": "40"},
+        {"id": "6612-uslkg-35", "codigo": "6612", "ref": "USLKG 35", "nombre": "Bornera de tornillo para tierra 35 mm", "empaque": "30"}
+      ] },
+      { "nombre": "Doble piso, portafusible y frenos", "refs": [
+        {"id": "6614-dk-4d", "codigo": "6614", "ref": "DK-4D", "nombre": "Bornera de tornillo doble piso gris 2,5 mm", "empaque": "50", "foto": "bornera-doble"},
+        {"id": "6613-udk-5-hesi", "codigo": "6613", "ref": "UDK 5-HESI", "nombre": "Bornera portafusible", "empaque": "45", "foto": "bornera-fusible"},
+        {"id": "6615-jhb1", "codigo": "6615", "ref": "JHB1", "nombre": "Freno porta texto", "empaque": "100", "foto": "freno-texto"},
+        {"id": "6609-e-uk", "codigo": "6609", "ref": "E/UK", "nombre": "Freno eco", "empaque": "100", "foto": "freno-eco"}
+      ] }
+    ]
+  },
+  {
+    "id": "barrajes",
+    "categoria": "gabinetes",
+    "nombre": "Barrajes y regletas",
+    "foto": "barraje-desnudo",
+    "entrada": "Barrajes de tierra y neutro, industriales de 4 fases y regletas.",
+    "reemplaza": ["Barrajes"],
+    "grupos": [
+      { "nombre": "Barrajes aislados para tierra", "foto": "barraje-tierra", "refs": [
+        {"id": "5320-cjh6904e", "codigo": "5320", "ref": "CJH6904E", "nombre": "Barraje aislado para tierra 63 A, 4 vías", "empaque": "10"},
+        {"id": "5322-cjh6906e", "codigo": "5322", "ref": "CJH6906E", "nombre": "Barraje aislado para tierra 63 A, 6 vías", "empaque": "10"},
+        {"id": "5324-cjh6908e", "codigo": "5324", "ref": "CJH6908E", "nombre": "Barraje aislado para tierra 63 A, 8 vías", "empaque": "10"},
+        {"id": "5326-cjh6912e", "codigo": "5326", "ref": "CJH6912E", "nombre": "Barraje aislado para tierra 63 A, 12 vías", "empaque": "10"}
+      ] },
+      { "nombre": "Barrajes aislados para neutro", "foto": "barraje-neutro", "refs": [
+        {"id": "5321-cjh6904n", "codigo": "5321", "ref": "CJH6904N", "nombre": "Barraje aislado para neutro 63 A, 4 vías", "empaque": "10"},
+        {"id": "5323-cjh6906n", "codigo": "5323", "ref": "CJH6906N", "nombre": "Barraje aislado para neutro 63 A, 6 vías", "empaque": "10"},
+        {"id": "5325-cjh6908n", "codigo": "5325", "ref": "CJH6908N", "nombre": "Barraje aislado para neutro 63 A, 8 vías", "empaque": "10"},
+        {"id": "5327-cjh6912n", "codigo": "5327", "ref": "CJH6912N", "nombre": "Barraje aislado para neutro 63 A, 12 vías", "empaque": "10"}
+      ] },
+      { "nombre": "Barrajes desnudos", "foto": "barraje-desnudo", "refs": [
+        {"id": "5328-cjj6906e", "codigo": "5328", "ref": "CJJ6906E", "nombre": "Barraje desnudo para tierra 63 A, 6 vías", "empaque": "10"},
+        {"id": "5329-cjj6906n", "codigo": "5329", "ref": "CJJ6906N", "nombre": "Barraje desnudo para neutro 63 A, 6 vías", "empaque": "10"},
+        {"id": "5330-cjj6912e", "codigo": "5330", "ref": "CJJ6912E", "nombre": "Barraje desnudo para tierra 63 A, 12 vías", "empaque": "10"},
+        {"id": "5331-cjj6912n", "codigo": "5331", "ref": "CJJ6912N", "nombre": "Barraje desnudo para neutro 63 A, 12 vías", "empaque": "10"}
+      ] },
+      { "nombre": "Barrajes industriales", "foto": "barraje-4f", "refs": [
+        {"id": "4550-cj34-200a", "codigo": "4550", "ref": "CJ34-200A", "nombre": "Barraje industrial 4 fases 13X200A"},
+        {"id": "4551-cj34-400a", "codigo": "4551", "ref": "CJ34-400A", "nombre": "Barraje industrial 4 fases 13X400A"}
+      ] },
+      { "nombre": "Regletas plásticas", "foto": "regleta", "refs": [
+        {"id": "6420-tbs-3a", "codigo": "6420", "ref": "TBS-3A", "nombre": "Regleta plástica 3 A x 12P", "empaque": "10"},
+        {"id": "6421-tbs-6a", "codigo": "6421", "ref": "TBS-6A", "nombre": "Regleta plástica 6 A x 12P", "empaque": "10"},
+        {"id": "6422-tbs-10a", "codigo": "6422", "ref": "TBS-10A", "nombre": "Regleta plástica 10 A x 12P", "empaque": "10"},
+        {"id": "6423-tbs-20a", "codigo": "6423", "ref": "TBS-20A", "nombre": "Regleta plástica 20 A x 12P", "empaque": "10"},
+        {"id": "6424-tbs-30a", "codigo": "6424", "ref": "TBS-30A", "nombre": "Regleta plástica 30 A x 12P", "empaque": "10"},
+        {"id": "6425-tbs-60a", "codigo": "6425", "ref": "TBS-60A", "nombre": "Regleta plástica 60 A x 12P", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "riel-omega",
+    "categoria": "gabinetes",
+    "nombre": "Riel omega",
+    "foto": "riel",
+    "entrada": "Riel omega galvanizado de 35 mm.",
+    "reemplaza": ["Riel DIN"],
+    "grupos": [
+      { "nombre": "Riel omega de 35 mm", "foto": "riel", "refs": [
+        {"id": "6201-cjdrs-22", "codigo": "6201", "ref": "CJDRS 22", "nombre": "Riel omega galvanizado blanco x 1 metro", "empaque": "50"},
+        {"id": "6202-cldrs-24", "codigo": "6202", "ref": "CLDRS 24", "nombre": "Riel omega galvanizado blanco x 2 metros", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "peines",
+    "categoria": "gabinetes",
+    "nombre": "Peines y conectores",
+    "foto": "peine",
+    "entrada": "Peines de 63 A y sus conectores.",
+    "grupos": [
+      { "nombre": "Peines", "foto": "peine", "refs": [
+        {"id": "7109-cjbbj1p63", "codigo": "7109", "ref": "CJBBJ1P63", "nombre": "Peine monofásico 63 A x 1 metro"},
+        {"id": "7110-cjbbj2p63", "codigo": "7110", "ref": "CJBBJ2P63", "nombre": "Peine bifásico 63 A x 1 metro"},
+        {"id": "7111-cjbbj3p63", "codigo": "7111", "ref": "CJBBJ3P63", "nombre": "Peine trifásico 63 A x 1 metro"}
+      ] },
+      { "nombre": "Conectores para peine", "foto": "conector-peine", "refs": [
+        {"id": "4990-cks", "codigo": "4990", "ref": "CKS", "nombre": "Conector vertical para peine", "empaque": "10"},
+        {"id": "4991-ckf", "codigo": "4991", "ref": "CKF", "nombre": "Conector horizontal para peine", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "bloques-de-distribucion",
+    "categoria": "gabinetes",
+    "nombre": "Bloques de distribución",
+    "foto": "bloque-dist",
+    "entrada": "Bloques de distribución de 125 A para montaje en riel.",
+    "grupos": [
+      { "nombre": "Bloques de distribución 125 A", "foto": "bloque-dist", "refs": [
+        {"id": "5430-cj207", "codigo": "5430", "ref": "CJ207", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 7"},
+        {"id": "5431-cj1211", "codigo": "5431", "ref": "CJ1211", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 11"},
+        {"id": "5432-cj1215", "codigo": "5432", "ref": "CJ1215", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 15"},
+        {"id": "5433-cj1407", "codigo": "5433", "ref": "CJ1407", "nombre": "Bloque de distribución 125 A, montaje en riel, 4 x 7"},
+        {"id": "5434-cj1411", "codigo": "5434", "ref": "CJ1411", "nombre": "Bloque de distribución 125 A, montaje en riel, 4 x 11"},
+        {"id": "5435-cj1415", "codigo": "5435", "ref": "CJ1415", "nombre": "Bloque de distribución 125 A, montaje en riel, 4 x 15"}
+      ] }
+    ]
+  },
+  {
+    "id": "aisladores",
+    "categoria": "gabinetes",
+    "nombre": "Aisladores",
+    "foto": "aislador",
+    "entrada": "Aisladores para barraje, tipo barril y tipo escalera.",
+    "grupos": [
+      { "nombre": "Aisladores para barraje", "foto": "aislador", "refs": [
+        {"id": "6090-sm-25", "codigo": "6090", "ref": "SM-25", "nombre": "Aislador para barraje con tornillos 25 mm", "empaque": "10"},
+        {"id": "6091-sm-30", "codigo": "6091", "ref": "SM-30", "nombre": "Aislador para barraje con tornillos 30 mm", "empaque": "10"},
+        {"id": "6092-sm-35", "codigo": "6092", "ref": "SM-35", "nombre": "Aislador para barraje con tornillos 35 mm", "empaque": "10"},
+        {"id": "6093-sm-40", "codigo": "6093", "ref": "SM-40", "nombre": "Aislador para barraje con tornillos 40 mm", "empaque": "10"},
+        {"id": "6094-sm-51", "codigo": "6094", "ref": "SM-51", "nombre": "Aislador para barraje con tornillos 51 mm", "empaque": "10"},
+        {"id": "6095-sm-76", "codigo": "6095", "ref": "SM-76", "nombre": "Aislador para barraje con tornillos 76 mm", "empaque": "10"}
+      ] },
+      { "nombre": "Tipo barril", "foto": "aislador-barril", "refs": [
+        {"id": "6096-sm-25m5", "codigo": "6096", "ref": "SM-25M5", "nombre": "Aislador tipo barril SM-25M5", "empaque": "10"},
+        {"id": "6098-sb2040m6", "codigo": "6098", "ref": "SB2040M6", "nombre": "Aislador tipo barril SB2040M6", "empaque": "10"},
+        {"id": "6099-sb2080m6", "codigo": "6099", "ref": "SB2080M6", "nombre": "Aislador tipo barril SB2080M6", "empaque": "10"}
+      ] },
+      { "nombre": "Tipo escalera", "foto": "escalera", "refs": [
+        {"id": "6180-ct4-20", "codigo": "6180", "ref": "CT4-20", "nombre": "Barraje tipo escalera con tornillo 20 x 20 mm", "empaque": "2"},
+        {"id": "6183-ct3-30", "codigo": "6183", "ref": "CT3-30", "nombre": "Barraje tipo escalera con tornillo 30 x 30 mm", "empaque": "2"},
+        {"id": "6181-ct4-30", "codigo": "6181", "ref": "CT4-30", "nombre": "Barraje tipo escalera con tornillo 30 x 30 mm", "empaque": "2"},
+        {"id": "6182-ct4-40", "codigo": "6182", "ref": "CT4-40", "nombre": "Barraje tipo escalera con tornillo 30 x 40 mm", "empaque": "2"},
+        {"id": "6184-ct4-50", "codigo": "6184", "ref": "CT4-50", "nombre": "Barraje tipo escalera con tornillo 40 x 50 mm", "empaque": "2"}
+      ] }
+    ]
+  },
+  {
+    "id": "correas-plasticas",
+    "categoria": "cables",
+    "nombre": "Correas plásticas",
+    "foto": "correa",
+    "entrada": "Correas o amarras plásticas, negras y blancas.",
+    "datos": [["Material", "Poliamida 6,6 94V-2"], ["Temperatura de aplicación", "−50 a 85 °C"], ["Temperatura de instalación", "−40 a 85 °C"]],
+    "grupos": [
+      { "nombre": "Correas negras", "foto": "correa", "refs": [
+        {"id": "3880-chs3x100", "codigo": "3880", "ref": "CHS3X100", "nombre": "Correa plástica negra 10 cm x 2,5 mm", "empaque": "100"},
+        {"id": "3881-chs4x150", "codigo": "3881", "ref": "CHS4X150", "nombre": "Correa plástica negra 15 cm x 3,6 mm", "empaque": "100"},
+        {"id": "3882-chs5x200", "codigo": "3882", "ref": "CHS5X200", "nombre": "Correa plástica negra 20 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3883-chs5x250", "codigo": "3883", "ref": "CHS5X250", "nombre": "Correa plástica negra 25 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3884-chs5x300", "codigo": "3884", "ref": "CHS5X300", "nombre": "Correa plástica negra 30 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3885-chs8x350", "codigo": "3885", "ref": "CHS8X350", "nombre": "Correa plástica negra 35 cm x 7,6 mm", "empaque": "100"},
+        {"id": "3886-chs8x400", "codigo": "3886", "ref": "CHS8X400", "nombre": "Correa plástica negra 40 cm x 7,6 mm", "empaque": "100"}
+      ] },
+      { "nombre": "Correas blancas", "foto": "correa", "refs": [
+        {"id": "3887-chs3x100", "codigo": "3887", "ref": "CHS3X100", "nombre": "Correa plástica blanca 10 cm x 2,5 mm", "empaque": "100"},
+        {"id": "3888-chs4x150", "codigo": "3888", "ref": "CHS4X150", "nombre": "Correa plástica blanca 15 cm x 3,6 mm", "empaque": "100"},
+        {"id": "3889-chs5x200", "codigo": "3889", "ref": "CHS5X200", "nombre": "Correa plástica blanca 20 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3890-chs5x250", "codigo": "3890", "ref": "CHS5X250", "nombre": "Correa plástica blanca 25 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3891-chs5x300", "codigo": "3891", "ref": "CHS5X300", "nombre": "Correa plástica blanca 30 cm x 4,6 mm", "empaque": "100"},
+        {"id": "3892-chs8x350", "codigo": "3892", "ref": "CHS8X350", "nombre": "Correa plástica blanca 35 cm x 7,6 mm", "empaque": "100"},
+        {"id": "3893-chs8x400", "codigo": "3893", "ref": "CHS8X400", "nombre": "Correa plástica blanca 40 cm x 7,6 mm", "empaque": "100"}
+      ] }
+    ]
+  },
+  {
+    "id": "terminales",
+    "categoria": "cables",
+    "nombre": "Terminales",
+    "foto": "terminal-ojo",
+    "entrada": "Terminales de pin, horqueta y ojo para cable.",
+    "grupos": [
+      { "nombre": "Pin hueco sencilla", "foto": "pin-hueco", "refs": [
+        {"id": "5110-ve-7508", "codigo": "5110", "ref": "VE 7508", "nombre": "Terminal pin hueco blanco #20", "empaque": "100"},
+        {"id": "5111-ve-1008", "codigo": "5111", "ref": "VE 1008", "nombre": "Terminal pin hueco amarillo #18", "empaque": "100"},
+        {"id": "5112-ve-1510", "codigo": "5112", "ref": "VE 1510", "nombre": "Terminal pin hueco rojo #16", "empaque": "100"},
+        {"id": "5113-ve-2510", "codigo": "5113", "ref": "VE 2510", "nombre": "Terminal pin hueco azul #14", "empaque": "100"},
+        {"id": "5114-ve-4009", "codigo": "5114", "ref": "VE 4009", "nombre": "Terminal pin hueco gris #12", "empaque": "100"},
+        {"id": "5115-ve-6012", "codigo": "5115", "ref": "VE 6012", "nombre": "Terminal pin hueco negro #10", "empaque": "100"},
+        {"id": "5116-ve-1012", "codigo": "5116", "ref": "VE 1012", "nombre": "Terminal pin hueco blanco #8", "empaque": "100"},
+        {"id": "5117-ve-1612", "codigo": "5117", "ref": "VE 1612", "nombre": "Terminal pin hueco verde #6", "empaque": "100"},
+        {"id": "5118-ve-2516", "codigo": "5118", "ref": "VE 2516", "nombre": "Terminal pin hueco café #4", "empaque": "100"}
+      ] },
+      { "nombre": "Pin hueco doble", "foto": "pin-doble", "refs": [
+        {"id": "5120-te7508", "codigo": "5120", "ref": "TE7508", "nombre": "Terminal pin doble blanca #20", "empaque": "100"},
+        {"id": "5121-te1008", "codigo": "5121", "ref": "TE1008", "nombre": "Terminal pin doble amarillo #18", "empaque": "100"},
+        {"id": "5122-te1508", "codigo": "5122", "ref": "TE1508", "nombre": "Terminal pin doble rojo #16", "empaque": "100"},
+        {"id": "5123-te2510", "codigo": "5123", "ref": "TE2510", "nombre": "Terminal pin doble azul #14", "empaque": "100"},
+        {"id": "5124-te4012", "codigo": "5124", "ref": "TE4012", "nombre": "Terminal pin doble gris #12", "empaque": "100"}
+      ] },
+      { "nombre": "Pin sólido", "foto": "pin-solido", "refs": [
+        {"id": "5162-ptv1-25-10", "codigo": "5162", "ref": "PTV1.25-10", "nombre": "Terminal pin sólido rojo 22-16 AWG", "empaque": "100"},
+        {"id": "5160-ptv2-12", "codigo": "5160", "ref": "PTV2-12", "nombre": "Terminal pin sólido azul 16-14 AWG", "empaque": "100"},
+        {"id": "5161-ptv5-5-13", "codigo": "5161", "ref": "PTV5.5-13", "nombre": "Terminal pin sólido amarillo 12-10 AWG", "empaque": "100"}
+      ] },
+      { "nombre": "Horqueta", "foto": "terminal-u", "refs": [
+        {"id": "5152-sv1-25-3", "codigo": "5152", "ref": "SV1.25-3", "nombre": "Terminal de horqueta roja 3 mm, 1/8\"", "empaque": "100"},
+        {"id": "5150-sv1-25-4m", "codigo": "5150", "ref": "SV1.25-4M", "nombre": "Terminal de horqueta roja 4 mm, 5/32\"", "empaque": "100"},
+        {"id": "5151-sv1-25-6s", "codigo": "5151", "ref": "SV1.25-6S", "nombre": "Terminal de horqueta roja 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5153-sv2-4m", "codigo": "5153", "ref": "SV2-4M", "nombre": "Terminal de horqueta azul 4 mm, 5/32\"", "empaque": "100"},
+        {"id": "5154-sv2-6s", "codigo": "5154", "ref": "SV2-6S", "nombre": "Terminal de horqueta azul 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5155-sv5-5-6s", "codigo": "5155", "ref": "SV5.5-6S", "nombre": "Terminal de horqueta amarilla 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5156-sv5-5-6l", "codigo": "5156", "ref": "SV5.5-6L", "nombre": "Terminal de horqueta amarilla 6,4 mm, 1/4\"", "empaque": "100"},
+        {"id": "5157-sv5-5-8", "codigo": "5157", "ref": "SV5.5-8", "nombre": "Terminal de horqueta amarilla 8 mm, 5/16\"", "empaque": "100"}
+      ] },
+      { "nombre": "Ojo", "foto": "terminal-ojo", "refs": [
+        {"id": "5130-rv1-25-5l", "codigo": "5130", "ref": "RV1.25-5L", "nombre": "Terminal de ojo rojo 5 mm, 3/16\"", "empaque": "100"},
+        {"id": "5131-rv1-25-6s", "codigo": "5131", "ref": "RV1.25-6S", "nombre": "Terminal de ojo rojo 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5132-rv1-25-8", "codigo": "5132", "ref": "RV1.25-8", "nombre": "Terminal de ojo rojo 8 mm, 5/16\"", "empaque": "100"},
+        {"id": "5133-rv1-25-10", "codigo": "5133", "ref": "RV1.25-10", "nombre": "Terminal de ojo rojo 10 mm, 3/8\"", "empaque": "100"},
+        {"id": "5134-rv2-5l", "codigo": "5134", "ref": "RV2-5L", "nombre": "Terminal de ojo azul 5 mm, 3/16\"", "empaque": "100"},
+        {"id": "5135-rv2-6s", "codigo": "5135", "ref": "RV2-6S", "nombre": "Terminal de ojo azul 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5136-rv2-8", "codigo": "5136", "ref": "RV2-8", "nombre": "Terminal de ojo azul 8 mm, 5/16\"", "empaque": "100"},
+        {"id": "5137-rv2-10", "codigo": "5137", "ref": "RV2-10", "nombre": "Terminal de ojo azul 10 mm, 3/8\"", "empaque": "100"},
+        {"id": "5138-rv5-5-5", "codigo": "5138", "ref": "RV5.5-5", "nombre": "Terminal de ojo amarillo 5 mm, 3/16\"", "empaque": "100"},
+        {"id": "5139-rv5-5-6", "codigo": "5139", "ref": "RV5.5-6", "nombre": "Terminal de ojo amarillo 6 mm, 1/4\"", "empaque": "100"},
+        {"id": "5140-rv5-5-8", "codigo": "5140", "ref": "RV5.5-8", "nombre": "Terminal de ojo amarillo 8 mm, 5/16\"", "empaque": "100"},
+        {"id": "5141-rv5-5-10", "codigo": "5141", "ref": "RV5.5-10", "nombre": "Terminal de ojo amarillo 10 mm, 3/8\"", "empaque": "100"}
+      ] }
+    ]
+  },
+  {
+    "id": "conectores",
+    "categoria": "cables",
+    "nombre": "Conectores para cable",
+    "foto": "conector",
+    "entrada": "Conectores para cable por calibre AWG.",
+    "grupos": [
+      { "nombre": "Conectores", "foto": "conector", "refs": [
+        {"id": "6532-chs-p71", "codigo": "6532", "ref": "CHS-P71", "nombre": "Conector gris 18 AWG", "empaque": "100"},
+        {"id": "6534-chs-p72", "codigo": "6534", "ref": "CHS-P72", "nombre": "Conector azul 16 AWG", "empaque": "100"},
+        {"id": "6533-chs-p73", "codigo": "6533", "ref": "CHS-P73", "nombre": "Conector naranja 14 AWG", "empaque": "100"},
+        {"id": "6530-chs-p74", "codigo": "6530", "ref": "CHS-P74", "nombre": "Conector amarillo 12 AWG", "empaque": "100"},
+        {"id": "6531-chs-p75", "codigo": "6531", "ref": "CHS-P75", "nombre": "Conector rojo 10 AWG", "empaque": "100"},
+        {"id": "6535-chs-p1", "codigo": "6535", "ref": "CHS-P1", "nombre": "Conector con aletas amarillo 18-12 AWG", "empaque": "100"},
+        {"id": "6536-chs-p2", "codigo": "6536", "ref": "CHS-P2", "nombre": "Conector con aletas rojo 18-8 AWG", "empaque": "100"}
+      ] }
+    ]
+  },
+  {
+    "id": "prensa-cables",
+    "categoria": "cables",
+    "nombre": "Prensa cables",
+    "foto": "prensa-estopa",
+    "entrada": "Prensa estopas plásticas para entrada de cable.",
+    "datos": [["Material", "Poliamida 6,6 94V-2"], ["Temperatura de aplicación", "−50 a 85 °C"], ["Temperatura de instalación", "−40 a 85 °C"]],
+    "grupos": [
+      { "nombre": "Prensa estopas", "foto": "prensa-estopa", "refs": [
+        {"id": "4880-pg-7", "codigo": "4880", "ref": "PG-7", "nombre": "Prensa estopa PG-7", "empaque": "100"},
+        {"id": "4881-pg-9", "codigo": "4881", "ref": "PG-9", "nombre": "Prensa estopa PG-9", "empaque": "100"},
+        {"id": "4882-pg-11", "codigo": "4882", "ref": "PG-11", "nombre": "Prensa estopa PG-11", "empaque": "100"},
+        {"id": "4883-pg-13-5", "codigo": "4883", "ref": "PG-13.5", "nombre": "Prensa estopa PG-13.5", "empaque": "100"},
+        {"id": "4884-pg-16", "codigo": "4884", "ref": "PG-16", "nombre": "Prensa estopa PG-16", "empaque": "100"},
+        {"id": "4885-pg-19", "codigo": "4885", "ref": "PG-19", "nombre": "Prensa estopa PG-19", "empaque": "100"},
+        {"id": "4886-pg-21", "codigo": "4886", "ref": "PG-21", "nombre": "Prensa estopa PG-21", "empaque": "50"}
+      ] }
+    ]
+  },
+  {
+    "id": "espiral",
+    "categoria": "cables",
+    "nombre": "Espiral",
+    "foto": "espiral",
+    "entrada": "Espiral transparente para agrupar y proteger cables.",
+    "datos": [["Material", "Poliamida 6,6 94V-2"], ["Temperatura de aplicación", "−50 a 85 °C"], ["Temperatura de instalación", "−40 a 85 °C"]],
+    "grupos": [
+      { "nombre": "Espiral transparente", "foto": "espiral", "refs": [
+        {"id": "6710-swb-6", "codigo": "6710", "ref": "SWB-6", "nombre": "Espiral transparente 6 mm", "empaque": "12 m"},
+        {"id": "6711-swb-8", "codigo": "6711", "ref": "SWB-8", "nombre": "Espiral transparente 8 mm", "empaque": "12 m"},
+        {"id": "6712-swb-10", "codigo": "6712", "ref": "SWB-10", "nombre": "Espiral transparente 10 mm", "empaque": "12 m"},
+        {"id": "6713-swb-12", "codigo": "6713", "ref": "SWB-12", "nombre": "Espiral transparente 12 mm", "empaque": "12 m"},
+        {"id": "6714-swb-15", "codigo": "6714", "ref": "SWB-15", "nombre": "Espiral transparente 15 mm", "empaque": "12 m"}
+      ] }
+    ]
+  },
+  {
+    "id": "marcacion-cable",
+    "categoria": "cables",
+    "nombre": "Marcación para cable",
+    "foto": "marquilla",
+    "entrada": "Marquillas numeradas para identificar cables.",
+    "grupos": [
+      { "nombre": "Marquillas", "foto": "marquilla", "refs": [
+        {"id": "7005-cmn1-5mm", "codigo": "7005", "ref": "CMN1,5MM", "nombre": "Marquilla de números 1,5 mm, del 0 al 9"},
+        {"id": "7006-cmn4-0mm", "codigo": "7006", "ref": "CMN4,0MM", "nombre": "Marquilla de números 4,0 mm, del 0 al 9"},
+        {"id": "7007-cmn6-0mm", "codigo": "7007", "ref": "CMN6,0MM", "nombre": "Marquilla de números 6,0 mm, del 0 al 9"},
+        {"id": "7008-cmn", "codigo": "7008", "ref": "CMN", "nombre": "Tira de marquilla (0 a 9, U, V, W, R, T, S)"}
+      ] }
+    ]
+  },
+  {
+    "id": "maniobra-ip65",
+    "categoria": "maniobra",
+    "nombre": "Maniobra IP65",
+    "foto": "ip65-pulsador",
+    "entrada": "Selectores, pulsadores, paros y bloques auxiliares plásticos IP65.",
+    "reemplaza": ["Pulsadores", "Selectores"],
+    "datos": [["Protección", "IP65"], ["Corriente máxima", "10 A"], ["Voltaje máximo", "660 VAC"]],
+    "grupos": [
+      { "nombre": "Selectores", "foto": "ip65-selector", "refs": [
+        {"id": "2994-xdl21-cd2c1m", "codigo": "2994", "ref": "XDL21-CD2C1M", "nombre": "Selector plástico 2 posiciones IP65", "empaque": "10"},
+        {"id": "2993-xdl21-cd3c3m", "codigo": "2993", "ref": "XDL21-CD3C3M", "nombre": "Selector plástico 3 posiciones IP65", "empaque": "10"},
+        {"id": "2995-xdl21-ck236c5m", "codigo": "2995", "ref": "XDL21-CK236C5M", "nombre": "Selector plástico luminoso verde 2 posiciones IP65", "empaque": "10"},
+        {"id": "2996-xdl21-ck246c5m", "codigo": "2996", "ref": "XDL21-CK246C5M", "nombre": "Selector plástico luminoso rojo 2 posiciones IP65", "empaque": "10"},
+        {"id": "2997-xdl21-ck336c5m", "codigo": "2997", "ref": "XDL21-CK336C5M", "nombre": "Selector plástico luminoso verde 3 posiciones IP65", "empaque": "10"},
+        {"id": "2998-xdl21-ck346c5m", "codigo": "2998", "ref": "XDL21-CK346C5M", "nombre": "Selector plástico luminoso rojo 3 posiciones IP65", "empaque": "10"}
+      ] },
+      { "nombre": "Pulsadores", "foto": "ip65-pulsador", "refs": [
+        {"id": "2772-xdl21-ca2c1m", "codigo": "2772", "ref": "XDL21-CA2C1M", "nombre": "Pulsador plástico negro IP65", "empaque": "10"},
+        {"id": "2773-xdl21-ca3c1m", "codigo": "2773", "ref": "XDL21-CA3C1M", "nombre": "Pulsador plástico verde IP65", "empaque": "10"},
+        {"id": "2774-xdl21-cda4c2m", "codigo": "2774", "ref": "XDL21-CDA4C2M", "nombre": "Pulsador plástico rojo IP65", "empaque": "10"}
+      ] },
+      { "nombre": "Pulsadores dobles", "foto": "ip65-doble", "refs": [
+        {"id": "2775-xdl21-cl94c5m", "codigo": "2775", "ref": "XDL21-CL94C5M", "nombre": "Pulsador plástico doble sin piloto IP65", "empaque": "10"},
+        {"id": "2776-xdl21-cw946ck5", "codigo": "2776", "ref": "XDL21-CW946CK5", "nombre": "Pulsador plástico doble con piloto 220 VAC IP65", "empaque": "10"}
+      ] },
+      { "nombre": "Bloques auxiliares", "foto": "ip65-bloque", "refs": [
+        {"id": "2882-xdl21-be101", "codigo": "2882", "ref": "XDL21-BE101", "nombre": "Bloque auxiliar NO (abierto) IP65", "empaque": "10"},
+        {"id": "2883-xdl21-be102", "codigo": "2883", "ref": "XDL21-BE102", "nombre": "Bloque auxiliar NC (cerrado) IP65", "empaque": "10"},
+        {"id": "2884-xdl21-bd21", "codigo": "2884", "ref": "XDL21-BD21", "nombre": "Bloque auxiliar LED blanco 220 V IP65", "empaque": "10"}
+      ] },
+      { "nombre": "Paro de emergencia", "foto": "ip65-paro", "refs": [
+        {"id": "2652-xdl21-es54c2m", "codigo": "2652", "ref": "XDL21-ES54C2M", "nombre": "Paro de emergencia plástico con retención IP65", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "maniobra-22mm",
+    "categoria": "maniobra",
+    "nombre": "Maniobra 22 mm",
+    "foto": "m22-selector",
+    "entrada": "Selectores, pulsadores, paros y bloques auxiliares de 22 mm.",
+    "grupos": [
+      { "nombre": "Selectores", "foto": "m22-selector", "refs": [
+        {"id": "2990-xb2-bd21", "codigo": "2990", "ref": "XB2-BD21", "nombre": "Selector 2 posiciones", "empaque": "20"},
+        {"id": "2992-xb2-bd33", "codigo": "2992", "ref": "XB2-BD33", "nombre": "Selector 3 posiciones", "empaque": "20"},
+        {"id": "2991-lay5-bg21", "codigo": "2991", "ref": "LAY5-BG21", "nombre": "Selector 2 posiciones con llave", "empaque": "20"},
+        {"id": "2999-lay5-bg41", "codigo": "2999", "ref": "LAY5-BG41", "nombre": "Selector 3 posiciones con llave", "empaque": "20"}
+      ] },
+      { "nombre": "Selectores luminosos", "foto": "m22-luminoso", "refs": [
+        {"id": "2293-lay5-bk2361", "codigo": "2293", "ref": "LAY5-BK2361", "nombre": "Selector luminoso verde 2 posiciones 220 V", "empaque": "20"},
+        {"id": "2294-lay5-bk2462", "codigo": "2294", "ref": "LAY5-BK2462", "nombre": "Selector luminoso rojo 2 posiciones 220 V", "empaque": "20"},
+        {"id": "2295-lay5-bk3361", "codigo": "2295", "ref": "LAY5-BK3361", "nombre": "Selector luminoso verde 3 posiciones 220 V", "empaque": "20"},
+        {"id": "2296-lay5-bk3462", "codigo": "2296", "ref": "LAY5-BK3462", "nombre": "Selector luminoso rojo 3 posiciones 220 V", "empaque": "20"}
+      ] },
+      { "nombre": "Pulsadores", "foto": "m22-pulsador", "refs": [
+        {"id": "2760-xb2-ba31", "codigo": "2760", "ref": "XB2-BA31", "nombre": "Pulsador verde 22 mm", "empaque": "20"},
+        {"id": "2761-xba-ba42", "codigo": "2761", "ref": "XBA-BA42", "nombre": "Pulsador rojo 22 mm", "empaque": "20"},
+        {"id": "2762-xb2-ba21", "codigo": "2762", "ref": "XB2-BA21", "nombre": "Pulsador negro 22 mm", "empaque": "20"},
+        {"id": "2770-lay5-bl8325", "codigo": "2770", "ref": "LAY5-BL8325", "nombre": "Pulsador doble sin piloto", "empaque": "20"},
+        {"id": "2771-lay5-bw8465", "codigo": "2771", "ref": "LAY5-BW8465", "nombre": "Pulsador doble con piloto", "empaque": "20"}
+      ] },
+      { "nombre": "Paro de emergencia", "foto": "m22-paro", "refs": [
+        {"id": "2650-lay5-bs542", "codigo": "2650", "ref": "LAY5-BS542", "nombre": "Paro de emergencia con retención", "empaque": "15"},
+        {"id": "2651-xb2-bc42", "codigo": "2651", "ref": "XB2-BC42", "nombre": "Paro de emergencia sin retención", "empaque": "15"}
+      ] },
+      { "nombre": "Bloques auxiliares", "foto": "m22-bloque", "refs": [
+        {"id": "2880-lay5-be101", "codigo": "2880", "ref": "LAY5-BE101", "nombre": "Bloque auxiliar NO (abierto)", "empaque": "50"},
+        {"id": "2881-lay5-be102", "codigo": "2881", "ref": "LAY5-BE102", "nombre": "Bloque auxiliar NC (cerrado)", "empaque": "50"}
+      ] }
+    ]
+  },
+  {
+    "id": "pilotos",
+    "categoria": "maniobra",
+    "nombre": "Pilotos",
+    "foto": "piloto",
+    "entrada": "Pilotos de señalización de 10, 16 y 22 mm.",
+    "reemplaza": ["Pilotos"],
+    "grupos": [
+      { "nombre": "Pilotos de 22 mm", "foto": "piloto", "refs": [
+        {"id": "2540-ad22-22ds", "codigo": "2540", "ref": "AD22-22DS", "nombre": "Piloto rojo 22 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2541-ad22-22ds", "codigo": "2541", "ref": "AD22-22DS", "nombre": "Piloto verde 22 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2542-ad22-22ds", "codigo": "2542", "ref": "AD22-22DS", "nombre": "Piloto amarillo 22 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2543-ad22-22ds", "codigo": "2543", "ref": "AD22-22DS", "nombre": "Piloto azul 22 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2544-ad22-22ds", "codigo": "2544", "ref": "AD22-22DS", "nombre": "Piloto rojo 22 mm 24 V DC/AC", "empaque": "10"},
+        {"id": "2545-ad22-22ds", "codigo": "2545", "ref": "AD22-22DS", "nombre": "Piloto verde 22 mm 24 V DC/AC", "empaque": "10"}
+      ] },
+      { "nombre": "Pilotos de 16 mm", "foto": "piloto", "refs": [
+        {"id": "2546-ad16-16ds", "codigo": "2546", "ref": "AD16-16DS", "nombre": "Piloto rojo 16 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2547-ad16-16ds", "codigo": "2547", "ref": "AD16-16DS", "nombre": "Piloto verde 16 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2548-ad16-16ds", "codigo": "2548", "ref": "AD16-16DS", "nombre": "Piloto amarillo 16 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2549-ad16-16ds", "codigo": "2549", "ref": "AD16-16DS", "nombre": "Piloto azul 16 mm 110/220 V AC/DC", "empaque": "10"},
+        {"id": "2550-ad16-16ds", "codigo": "2550", "ref": "AD16-16DS", "nombre": "Piloto rojo 16 mm 24 V DC/AC", "empaque": "10"},
+        {"id": "2551-ad16-16ds", "codigo": "2551", "ref": "AD16-16DS", "nombre": "Piloto verde 16 mm 24 V DC/AC", "empaque": "10"}
+      ] },
+      { "nombre": "Pilotos multicolor", "foto": "piloto-multicolor", "refs": [
+        {"id": "2552-ad22-22drg24", "codigo": "2552", "ref": "AD22-22DRG24", "nombre": "Piloto multicolor rojo/verde 22 mm 24 V", "empaque": "10"},
+        {"id": "2553-ad22-22drg220", "codigo": "2553", "ref": "AD22-22DRG220", "nombre": "Piloto multicolor rojo/verde 22 mm 110/220 V", "empaque": "10"}
+      ] },
+      { "nombre": "Pilotos de 10 mm", "foto": "piloto-10", "refs": [
+        {"id": "2552-ad22-008", "codigo": "2552", "ref": "AD22-008", "nombre": "Piloto rojo 10 mm 220 VAC", "empaque": "10"},
+        {"id": "2553-ad22-008", "codigo": "2553", "ref": "AD22-008", "nombre": "Piloto verde 10 mm 220 VAC", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "botoneras",
+    "categoria": "maniobra",
+    "nombre": "Botoneras y paros",
+    "foto": "paro-caja",
+    "entrada": "Paros de emergencia en caja, botonera colgante y start-stop.",
+    "grupos": [
+      { "nombre": "Botoneras y paros de emergencia", "refs": [
+        {"id": "4660-xal-j174", "codigo": "4660", "ref": "XAL-J174", "nombre": "Botón paro de emergencia en caja", "foto": "paro-caja"},
+        {"id": "4661-xal-d164h29", "codigo": "4661", "ref": "XAL-D164H29", "nombre": "Paro de emergencia en caja gama alta", "foto": "paro-caja"},
+        {"id": "4662-cob-21h", "codigo": "4662", "ref": "COB-21H", "nombre": "Botonera colgante 2 + paro de emergencia", "foto": "botonera-colgante"},
+        {"id": "4663-lay5-bs", "codigo": "4663", "ref": "LAY5-BS", "nombre": "Start-stop en caja metálica 30 A", "foto": "arranque-caja"}
+      ] }
+    ]
+  },
+  {
+    "id": "senalizacion",
+    "categoria": "maniobra",
+    "nombre": "Señalización visual y auditiva",
+    "foto": "lampara-rotativa",
+    "entrada": "Lámparas rotativas, buzzers y sirenas.",
+    "grupos": [
+      { "nombre": "Lámparas rotativas con buzzer", "foto": "lampara-rotativa", "refs": [
+        {"id": "5652-lte-1103wj-b", "codigo": "5652", "ref": "LTE-1103WJ/B", "nombre": "Lámpara rotativa azul con buzzer 12/24/110/220 V"},
+        {"id": "5651-lte-1103wj-g", "codigo": "5651", "ref": "LTE-1103WJ/G", "nombre": "Lámpara rotativa verde con buzzer 12/24/110/220 V"},
+        {"id": "5650-lte-1103wj-r", "codigo": "5650", "ref": "LTE-1103WJ/R", "nombre": "Lámpara rotativa roja con buzzer 12/24/110/220 V"},
+        {"id": "5653-lte-1103wj-y", "codigo": "5653", "ref": "LTE-1103WJ/Y", "nombre": "Lámpara rotativa amarilla con buzzer 12/24/110/220 V"}
+      ] },
+      { "nombre": "Buzzer tipo piloto", "foto": "buzzer-16", "refs": [
+        {"id": "3772-ad16-16sm-r24", "codigo": "3772", "ref": "AD16-16SM/R24", "nombre": "Buzzer tipo piloto 16 mm 24 VDC", "empaque": "10"},
+        {"id": "3773-ad16-16sm-r110", "codigo": "3773", "ref": "AD16-16SM/R110", "nombre": "Buzzer tipo piloto 16 mm 110 V", "empaque": "10"},
+        {"id": "3774-ad16-16sm-r220", "codigo": "3774", "ref": "AD16-16SM/R220", "nombre": "Buzzer tipo piloto 16 mm 220 V", "empaque": "10"},
+        {"id": "3775-ad22-mr-24", "codigo": "3775", "ref": "AD22-MR/24", "nombre": "Buzzer tipo piloto 22 mm 24 VDC", "empaque": "10"},
+        {"id": "3773-ad22-22m-110", "codigo": "3773", "ref": "AD22-22M/110", "nombre": "Buzzer tipo piloto 22 mm 110 V", "empaque": "10"},
+        {"id": "3771-ad22-22m-220", "codigo": "3771", "ref": "AD22-22M/220", "nombre": "Buzzer tipo piloto 22 mm 220 V", "empaque": "10"}
+      ] },
+      { "nombre": "Mini sirena negra plástica", "foto": "sirena-negra", "refs": [
+        {"id": "7402-es-60-24v-dc", "codigo": "7402", "ref": "ES-60-24V DC", "nombre": "Mini sirena negra plástica 24 VDC"},
+        {"id": "7403-es-60-110v-ac", "codigo": "7403", "ref": "ES-60-110V AC", "nombre": "Mini sirena negra plástica 110 VAC"},
+        {"id": "7404-es-60-220v-ac", "codigo": "7404", "ref": "ES-60-220V AC", "nombre": "Mini sirena negra plástica 220 VAC"}
+      ] },
+      { "nombre": "Mini sirena roja metálica", "foto": "sirena-roja", "refs": [
+        {"id": "7405-ms-190-110v-ac", "codigo": "7405", "ref": "MS 190 110V AC", "nombre": "Mini sirena roja metálica 110 VAC"},
+        {"id": "7406-ms-190-220v-ac", "codigo": "7406", "ref": "MS 190 220V AC", "nombre": "Mini sirena roja metálica 220 VAC"}
+      ] }
+    ]
+  },
+  {
+    "id": "finales-de-carrera",
+    "categoria": "maniobra",
+    "nombre": "Finales de carrera",
+    "foto": "me-8104",
+    "entrada": "Interruptores finales de carrera de acción rápida y microswitches.",
+    "grupos": [
+      { "nombre": "Serie XCKM", "refs": [
+        {"id": "3220-xck-m115", "codigo": "3220", "ref": "XCK-M115", "nombre": "Final de carrera roldana bidireccional 10 A", "foto": "xckm-115"},
+        {"id": "3221-xck-m141", "codigo": "3221", "ref": "XCK-M141", "nombre": "Final de carrera roldana ajustable 10 A", "foto": "xckm-141"},
+        {"id": "3229-xck-m102", "codigo": "3229", "ref": "XCK-M102", "nombre": "Final de carrera con pulsador", "foto": "xckm-102"},
+        {"id": "3230-xck-m110", "codigo": "3230", "ref": "XCK-M110", "nombre": "Final de carrera con roldana", "foto": "xckm-110"},
+        {"id": "3222-xck-m121", "codigo": "3222", "ref": "XCK-M121", "nombre": "Final de carrera palanca con roldana 10 A", "foto": "xckm-121"}
+      ] },
+      { "nombre": "Serie XCK", "refs": [
+        {"id": "3231-xkc-p102", "codigo": "3231", "ref": "XKC-P102", "nombre": "Final de carrera mediano de roldana", "foto": "xck-102"},
+        {"id": "3232-xkc-p145", "codigo": "3232", "ref": "XKC-P145", "nombre": "Final de carrera mediano palanca metálica ajustable", "foto": "xck-145"},
+        {"id": "3233-xkc-p118", "codigo": "3233", "ref": "XKC-P118", "nombre": "Final de carrera palanca metálica con roldana", "foto": "xck-118"},
+        {"id": "3234-xkc-p181", "codigo": "3234", "ref": "XKC-P181", "nombre": "Final de carrera mediano de resorte", "foto": "xck-181"},
+        {"id": "3235-xkc-p149", "codigo": "3235", "ref": "XKC-P149", "nombre": "Final de carrera mediano palanca metálica con roldana", "foto": "xck-149"}
+      ] },
+      { "nombre": "Serie ME", "refs": [
+        {"id": "3223-me-8104", "codigo": "3223", "ref": "ME-8104", "nombre": "Final de carrera palanca con roldana abatible 10 A", "empaque": "10", "foto": "me-8104"},
+        {"id": "3224-me-8108", "codigo": "3224", "ref": "ME-8108", "nombre": "Final de carrera palanca graduable con roldana 10 A", "empaque": "10", "foto": "me-8108"},
+        {"id": "3225-me-8111", "codigo": "3225", "ref": "ME-8111", "nombre": "Final de carrera con pulsador 10 A", "empaque": "10", "foto": "me-8111"},
+        {"id": "3226-me-8112", "codigo": "3226", "ref": "ME-8112", "nombre": "Final de carrera con pulsador y roldana metálica 10 A", "empaque": "10", "foto": "me-8112"},
+        {"id": "3227-me-8167", "codigo": "3227", "ref": "ME-8167", "nombre": "Final de carrera palanca de resorte punta plástica 10 A", "empaque": "10", "foto": "me-8167"},
+        {"id": "3228-me-8107", "codigo": "3228", "ref": "ME-8107", "nombre": "Final de carrera varilla ajustable", "empaque": "10", "foto": "me-8107"},
+        {"id": "3236-me-8169", "codigo": "3236", "ref": "ME-8169", "nombre": "Final de carrera con varilla y resorte", "empaque": "10", "foto": "-"}
+      ] },
+      { "nombre": "Microswitch serie XZ", "refs": [
+        {"id": "3110-xz-15gw-b", "codigo": "3110", "ref": "XZ-15GW-B", "nombre": "Microswitch palanca corta, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-palanca"},
+        {"id": "3111-xz-15hw24-b", "codigo": "3111", "ref": "XZ-15HW24-B", "nombre": "Microswitch palanca larga, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-palanca-larga"},
+        {"id": "3112-xz-15gd-b", "codigo": "3112", "ref": "XZ-15GD-B", "nombre": "Microswitch pulsador bajo, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-bajo"},
+        {"id": "3113-xz-15gq-b", "codigo": "3113", "ref": "XZ-15GQ-B", "nombre": "Microswitch pivote largo con rosca, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-rosca"},
+        {"id": "3114-xz-15gq21-b", "codigo": "3114", "ref": "XZ-15GQ21-B", "nombre": "Microswitch pulsador con roldana transversal, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-5"},
+        {"id": "3115-xz-15gq22-b", "codigo": "3115", "ref": "XZ-15GQ22-B", "nombre": "Microswitch pulsador con roldana lineal, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-6"},
+        {"id": "3116-xz-15gw2-b", "codigo": "3116", "ref": "XZ-15GW2-B", "nombre": "Microswitch palanca larga con roldana, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-7"},
+        {"id": "3117-xz-15gw22-b", "codigo": "3117", "ref": "XZ-15GW22-B", "nombre": "Microswitch palanca corta con roldana, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-roldana"},
+        {"id": "3118-pm-01", "codigo": "3118", "ref": "PM-01", "nombre": "Protector vertical para final de carrera serie XZ", "empaque": "10", "foto": "xz-prot-v"},
+        {"id": "3119-pm-02", "codigo": "3119", "ref": "PM-02", "nombre": "Protector horizontal para final de carrera serie XZ", "empaque": "10", "foto": "xz-prot-h"}
+      ] }
+    ]
+  },
+  {
+    "id": "pedales",
+    "categoria": "maniobra",
+    "nombre": "Pedales",
+    "foto": "pedal-con",
+    "entrada": "Interruptores de pedal plásticos y metálicos.",
+    "grupos": [
+      { "nombre": "Interruptores de pedal", "refs": [
+        {"id": "3001-cfs001", "codigo": "3001", "ref": "CFS001", "nombre": "Interruptor de pedal plástico 10 A, 1NO+1NC", "foto": "pedal-plastico"},
+        {"id": "3002-cfs003", "codigo": "3002", "ref": "CFS003", "nombre": "Interruptor de pedal metálico 15 A, 1NO+1NC", "foto": "pedal-metalico"},
+        {"id": "3003-cfs402", "codigo": "3003", "ref": "CFS402", "nombre": "Interruptor de pedal metálico sin protección 15 A, 1NO+1NC", "foto": "pedal-sin"},
+        {"id": "3004-cfs302", "codigo": "3004", "ref": "CFS302", "nombre": "Interruptor de pedal metálico con protección 15 A, 1NO+1NC", "foto": "pedal-con"},
+        {"id": "3005-cfs502", "codigo": "3005", "ref": "CFS502", "nombre": "Pedal industrial metálico con protector 15 A", "foto": "pedal-industrial"}
+      ] }
+    ]
+  },
+  {
+    "id": "interruptores-rotativos",
+    "categoria": "maniobra",
+    "nombre": "Interruptores rotativos",
+    "foto": "rotativo-candado",
+    "entrada": "Transferencias manuales 1-0-2 e interruptores rotativos On-Off.",
+    "grupos": [
+      { "nombre": "Transferencia manual 1-0-2", "foto": "transferencia", "refs": [
+        {"id": "6310-lw26-3-20", "codigo": "6310", "ref": "LW26-3/20", "nombre": "Transferencia manual 3 x 20 A"},
+        {"id": "6311-lw26-3-32", "codigo": "6311", "ref": "LW26-3/32", "nombre": "Transferencia manual 3 x 30 A"},
+        {"id": "6312-lw26-3-63", "codigo": "6312", "ref": "LW26-3/63", "nombre": "Transferencia manual 3 x 63 A"},
+        {"id": "6312-lw26-3-80", "codigo": "6312", "ref": "LW26-3/80", "nombre": "Transferencia manual 3 x 80 A"},
+        {"id": "6314-lw26-3-100", "codigo": "6314", "ref": "LW26-3/100", "nombre": "Transferencia manual 3 x 100 A"},
+        {"id": "6315-lw26-3-125", "codigo": "6315", "ref": "LW26-3/125", "nombre": "Transferencia manual 3 x 125 A"},
+        {"id": "6316-lw26-3-160", "codigo": "6316", "ref": "LW26-3/160", "nombre": "Transferencia manual 3 x 160 A"}
+      ] },
+      { "nombre": "Rotativo On-Off para candado", "foto": "rotativo-candado", "refs": [
+        {"id": "6317-lw26gs-25", "codigo": "6317", "ref": "LW26GS-25", "nombre": "Interruptor rotativo On-Off para candado 25 A"},
+        {"id": "6318-lw26gs-32", "codigo": "6318", "ref": "LW26GS-32", "nombre": "Interruptor rotativo On-Off para candado 32 A"},
+        {"id": "6319-lw26gs-63", "codigo": "6319", "ref": "LW26GS-63", "nombre": "Interruptor rotativo On-Off para candado 63 A"}
+      ] },
+      { "nombre": "Rotativo On-Off", "foto": "rotativo", "refs": [
+        {"id": "6320-lw26gs-3-20", "codigo": "6320", "ref": "LW26GS-3/20", "nombre": "Interruptor rotativo On-Off 3 x 20 A"},
+        {"id": "6321-lw26gs-3-32", "codigo": "6321", "ref": "LW26GS-3/32", "nombre": "Interruptor rotativo On-Off 3 x 32 A"},
+        {"id": "6322-lw26gs-3-63", "codigo": "6322", "ref": "LW26GS-3/63", "nombre": "Interruptor rotativo On-Off 3 x 63 A"}
+      ] }
+    ]
+  },
+  {
+    "id": "accesorios-22mm",
+    "categoria": "maniobra",
+    "nombre": "Accesorios 22 mm",
+    "foto": "acc-protector-tapa",
+    "entrada": "Protectores, placas, tapas y etiquetas para mando de 22 mm.",
+    "grupos": [
+      { "nombre": "Accesorios", "refs": [
+        {"id": "7002-tb40p", "codigo": "7002", "ref": "TB40P", "nombre": "Protector de paro de emergencia con tapa 55 x 43", "empaque": "10", "foto": "acc-protector-tapa"},
+        {"id": "7003-tb40p", "codigo": "7003", "ref": "TB40P", "nombre": "Protector de paro de emergencia con tapa 55 x 37", "empaque": "10", "foto": "acc-protector-tapa"},
+        {"id": "7020-es40a", "codigo": "7020", "ref": "ES40A", "nombre": "Protector de paro de emergencia sin tapa", "empaque": "10", "foto": "acc-protector"},
+        {"id": "7001-lay5-f-60", "codigo": "7001", "ref": "LAY5-F 60", "nombre": "Etiqueta de paro de emergencia pequeña", "empaque": "10", "foto": "acc-etiqueta"},
+        {"id": "7004-lay5-f-90", "codigo": "7004", "ref": "LAY5-F 90", "nombre": "Etiqueta de paro de emergencia grande", "empaque": "10", "foto": "acc-etiqueta"},
+        {"id": "7025-tb22p", "codigo": "7025", "ref": "TB22P", "nombre": "Protector plástico con tapa 22 mm", "empaque": "10", "foto": "acc-protector-plastico"},
+        {"id": "7022-lay5-94p", "codigo": "7022", "ref": "LAY5-94P", "nombre": "Protector de silicona para pulsador doble sin piloto", "empaque": "10", "foto": "acc-silicona-1"},
+        {"id": "7023-b4p", "codigo": "7023", "ref": "B4P", "nombre": "Protector de silicona para pulsador doble sin piloto, rasante", "empaque": "10", "foto": "acc-silicona-2"},
+        {"id": "7024-lay5-94tp", "codigo": "7024", "ref": "LAY5-94TP", "nombre": "Protector de silicona para pulsador doble con piloto", "empaque": "10", "foto": "acc-silicona-3"},
+        {"id": "7021-lay5-22", "codigo": "7021", "ref": "LAY5-22", "nombre": "Tapa plástica de 22 mm", "empaque": "10", "foto": "acc-tapa"},
+        {"id": "7026-lay5-a", "codigo": "7026", "ref": "LAY5-A", "nombre": "Placa de 22 mm", "empaque": "10", "foto": "acc-placa"},
+        {"id": "7027-lay5-22a", "codigo": "7027", "ref": "LAY5-22A", "nombre": "Capuchón para pulsador 22 mm", "empaque": "10", "foto": "acc-capuchon"}
+      ] }
+    ]
+  },
+  {
+    "id": "temporizadores",
+    "categoria": "automatizacion",
+    "nombre": "Temporizadores",
+    "foto": "temp-at8n",
+    "entrada": "Temporizadores análogos, digitales, cíclicos y estrella-triángulo.",
+    "reemplaza": ["Temporizadores"],
+    "grupos": [
+      { "nombre": "TH3A-YA", "foto": "temp-th3a", "refs": [
+        {"id": "5541-th3a-ya-6", "codigo": "5541", "ref": "TH3A-YA 6", "nombre": "Temporizador TH3A-YA 6 segundos"},
+        {"id": "5542-th3a-ya-12", "codigo": "5542", "ref": "TH3A-YA 12", "nombre": "Temporizador TH3A-YA 12 segundos"},
+        {"id": "5543-th3a-ya-30", "codigo": "5543", "ref": "TH3A-YA 30", "nombre": "Temporizador TH3A-YA 30 segundos"},
+        {"id": "5544-th3a-ya-60", "codigo": "5544", "ref": "TH3A-YA 60", "nombre": "Temporizador TH3A-YA 60 segundos"},
+        {"id": "5545-th3a-ya-6", "codigo": "5545", "ref": "TH3A-YA 6", "nombre": "Temporizador TH3A-YA 6 minutos"},
+        {"id": "5546-th3a-ya-12", "codigo": "5546", "ref": "TH3A-YA 12", "nombre": "Temporizador TH3A-YA 12 minutos"},
+        {"id": "5547-th3a-ya-30", "codigo": "5547", "ref": "TH3A-YA 30", "nombre": "Temporizador TH3A-YA 30 minutos"},
+        {"id": "5548-th3a-ya-60", "codigo": "5548", "ref": "TH3A-YA 60", "nombre": "Temporizador TH3A-YA 60 minutos"}
+      ] },
+      { "nombre": "TBT7 para riel", "foto": "temp-tbt7", "refs": [
+        {"id": "5555-tbt7-dn", "codigo": "5555", "ref": "TBT7-DN", "nombre": "Temporizador multifunción análogo 24-240 V"},
+        {"id": "5556-tbt7-b1", "codigo": "5556", "ref": "TBT7-B1", "nombre": "Temporizador análogo simple función 12-240 V"},
+        {"id": "5557-tbt7-r2", "codigo": "5557", "ref": "TBT7-R2", "nombre": "Temporizador asimétrico 24-240 V"},
+        {"id": "5560-tbt7-e", "codigo": "5560", "ref": "TBT7-E", "nombre": "Temporizador estrella-triángulo 12/240 V AC/DC"}
+      ] },
+      { "nombre": "ASY-3D", "foto": "temp-asy", "refs": [
+        {"id": "5549-asy-3d", "codigo": "5549", "ref": "ASY-3D", "nombre": "Temporizador análogo digital 999 minutos 110/220 V"},
+        {"id": "5550-asy-3d", "codigo": "5550", "ref": "ASY-3D", "nombre": "Temporizador análogo digital 999 segundos 110/220 V"}
+      ] },
+      { "nombre": "DH48S", "foto": "temp-dh48s", "refs": [
+        {"id": "5551-dh48s-1z", "codigo": "5551", "ref": "DH48S-1Z", "nombre": "Temporizador análogo digital 220 VAC"},
+        {"id": "5560-dh48s-s", "codigo": "5560", "ref": "DH48S-S", "nombre": "Temporizador análogo digital 24-240 V AC/DC"}
+      ] },
+      { "nombre": "Cíclicos ATDV", "foto": "temp-ciclico", "refs": [
+        {"id": "5562-atdv-y04", "codigo": "5562", "ref": "ATDV-Y04", "nombre": "Temporizador cíclico 220 V"},
+        {"id": "5563-atdv-y08", "codigo": "5563", "ref": "ATDV-Y08", "nombre": "Temporizador cíclico 110 V"}
+      ] },
+      { "nombre": "AT8N y TBT7-F2", "refs": [
+        {"id": "5540-at8n", "codigo": "5540", "ref": "AT8N", "nombre": "Temporizador AT8N 24-240 V", "foto": "temp-at8n"},
+        {"id": "5554-tbt7-f2", "codigo": "5554", "ref": "TBT7-F2", "nombre": "Temporizador multifunción digital 12-240 V", "foto": "temp-digital"}
+      ] }
+    ]
+  },
+  {
+    "id": "reles-estado-solido",
+    "categoria": "automatizacion",
+    "nombre": "Relés de estado sólido",
+    "foto": "ssr-da",
+    "entrada": "Relés de estado sólido SSR de 15 a 60 A.",
+    "grupos": [
+      { "nombre": "DC / AC", "foto": "ssr-da", "refs": [
+        {"id": "7301-ssr-15-da", "codigo": "7301", "ref": "SSR-15 DA", "nombre": "Relé de estado sólido 15 A DC/AC"},
+        {"id": "7302-ssr-25-da", "codigo": "7302", "ref": "SSR-25 DA", "nombre": "Relé de estado sólido 25 A DC/AC"},
+        {"id": "7303-ssr-40-da", "codigo": "7303", "ref": "SSR-40 DA", "nombre": "Relé de estado sólido 40 A DC/AC"},
+        {"id": "7304-ssr-60-da", "codigo": "7304", "ref": "SSR-60 DA", "nombre": "Relé de estado sólido 60 A DC/AC"}
+      ] },
+      { "nombre": "AC / AC", "foto": "ssr-aa", "refs": [
+        {"id": "7305-ssr-15aa", "codigo": "7305", "ref": "SSR-15AA", "nombre": "Relé de estado sólido 15 A AC/AC"},
+        {"id": "7306-ssr-25aa", "codigo": "7306", "ref": "SSR-25AA", "nombre": "Relé de estado sólido 25 A AC/AC"},
+        {"id": "7307-ssr-40aa", "codigo": "7307", "ref": "SSR-40AA", "nombre": "Relé de estado sólido 40 A AC/AC"},
+        {"id": "7308-ssr-60aa", "codigo": "7308", "ref": "SSR-60AA", "nombre": "Relé de estado sólido 60 A AC/AC"}
+      ] },
+      { "nombre": "Dimerizable", "foto": "ssr-va", "refs": [
+        {"id": "7309-ssr-15va", "codigo": "7309", "ref": "SSR-15VA", "nombre": "Relé de estado sólido 15 A dimerizable"},
+        {"id": "7310-ssr-25va", "codigo": "7310", "ref": "SSR-25VA", "nombre": "Relé de estado sólido 25 A dimerizable"},
+        {"id": "7311-ssr-40va", "codigo": "7311", "ref": "SSR-40VA", "nombre": "Relé de estado sólido 40 A dimerizable"},
+        {"id": "7312-ssr-60va", "codigo": "7312", "ref": "SSR-60VA", "nombre": "Relé de estado sólido 60 A dimerizable"}
+      ] },
+      { "nombre": "DC / DC", "foto": "ssr-dd", "refs": [
+        {"id": "7313-ssr-15dd", "codigo": "7313", "ref": "SSR-15DD", "nombre": "Relé de estado sólido 15 A DC/DC"},
+        {"id": "7314-ssr-25dd", "codigo": "7314", "ref": "SSR-25DD", "nombre": "Relé de estado sólido 25 A DC/DC"},
+        {"id": "7315-ssr-40dd", "codigo": "7315", "ref": "SSR-40DD", "nombre": "Relé de estado sólido 40 A DC/DC"},
+        {"id": "7316-ssr-60dd", "codigo": "7316", "ref": "SSR-60DD", "nombre": "Relé de estado sólido 60 A DC/DC"}
+      ] }
+    ]
+  },
+  {
+    "id": "relevos",
+    "categoria": "automatizacion",
+    "nombre": "Relevos",
+    "foto": "relevo-plano",
+    "entrada": "Mini relevos de pines planos y relevos de pines redondos.",
+    "grupos": [
+      { "nombre": "Mini relevos, pines planos", "foto": "relevo-plano", "refs": [
+        {"id": "2210-my2n024d", "codigo": "2210", "ref": "MY2N024D", "nombre": "Mini relevo 8 pines plano 24 VDC", "empaque": "10"},
+        {"id": "2211-my2n110a", "codigo": "2211", "ref": "MY2N110A", "nombre": "Mini relevo 8 pines plano 110 VAC", "empaque": "10"},
+        {"id": "2212-my2n220a", "codigo": "2212", "ref": "MY2N220A", "nombre": "Mini relevo 8 pines plano 220 VAC", "empaque": "10"},
+        {"id": "2213-my3n024d", "codigo": "2213", "ref": "MY3N024D", "nombre": "Mini relevo 11 pines plano 24 VDC", "empaque": "10"},
+        {"id": "2214-my3n110a", "codigo": "2214", "ref": "MY3N110A", "nombre": "Mini relevo 11 pines plano 110 VAC", "empaque": "10"},
+        {"id": "2215-my3n220a", "codigo": "2215", "ref": "MY3N220A", "nombre": "Mini relevo 11 pines plano 220 VAC", "empaque": "10"},
+        {"id": "2216-my4n024d", "codigo": "2216", "ref": "MY4N024D", "nombre": "Mini relevo 14 pines plano 24 VDC", "empaque": "10"},
+        {"id": "2217-my4n110a", "codigo": "2217", "ref": "MY4N110A", "nombre": "Mini relevo 14 pines plano 110 VAC", "empaque": "10"},
+        {"id": "2218-my4n220a", "codigo": "2218", "ref": "MY4N220A", "nombre": "Mini relevo 14 pines plano 220 VAC", "empaque": "10"}
+      ] },
+      { "nombre": "Relevos, pines redondos", "foto": "relevo-redondo", "refs": [
+        {"id": "2319-mk2p012d", "codigo": "2319", "ref": "MK2P012D", "nombre": "Relevo 8 pines redondo 12 VDC", "empaque": "10"},
+        {"id": "2320-mk2p024d", "codigo": "2320", "ref": "MK2P024D", "nombre": "Relevo 8 pines redondo 24 VDC", "empaque": "10"},
+        {"id": "2321-mk2p110a", "codigo": "2321", "ref": "MK2P110A", "nombre": "Relevo 8 pines redondo 110 VAC", "empaque": "10"},
+        {"id": "2322-mk2p220a", "codigo": "2322", "ref": "MK2P220A", "nombre": "Relevo 8 pines redondo 220 VAC", "empaque": "10"},
+        {"id": "2324-mk3p024d", "codigo": "2324", "ref": "MK3P024D", "nombre": "Relevo 11 pines redondo 24 VDC", "empaque": "10"},
+        {"id": "2325-mk3p110a", "codigo": "2325", "ref": "MK3P110A", "nombre": "Relevo 11 pines redondo 110 VAC", "empaque": "10"},
+        {"id": "2326-mk3p220a", "codigo": "2326", "ref": "MK3P220A", "nombre": "Relevo 11 pines redondo 220 VAC", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "bases-para-relevo",
+    "categoria": "automatizacion",
+    "nombre": "Bases para relevo",
+    "foto": "base-plana",
+    "entrada": "Bases planas y redondas para relevo.",
+    "grupos": [
+      { "nombre": "Bases planas", "foto": "base-plana", "refs": [
+        {"id": "2430-pyf-08a", "codigo": "2430", "ref": "PYF-08A", "nombre": "Base plana 8 pines", "empaque": "20"},
+        {"id": "2431-pyf-11a", "codigo": "2431", "ref": "PYF-11A", "nombre": "Base plana 11 pines", "empaque": "20"},
+        {"id": "2432-pyf-14a", "codigo": "2432", "ref": "PYF-14A", "nombre": "Base plana 14 pines", "empaque": "20"}
+      ] },
+      { "nombre": "Bases redondas", "foto": "base-redonda", "refs": [
+        {"id": "2433-pf08-3a", "codigo": "2433", "ref": "PF08-3A", "nombre": "Base redonda 8 pines", "empaque": "20"},
+        {"id": "2434-pf11-3a", "codigo": "2434", "ref": "PF11-3A", "nombre": "Base redonda 11 pines", "empaque": "20"}
+      ] },
+      { "nombre": "Gama alta", "foto": "base-alta", "refs": [
+        {"id": "2435-rt704", "codigo": "2435", "ref": "RT704", "nombre": "Base plana 14 pines 12 A, gama alta", "empaque": "20"},
+        {"id": "2436-mt750-2z", "codigo": "2436", "ref": "MT750-2Z", "nombre": "Base redonda 8 pines 12 A, gama alta", "empaque": "20"},
+        {"id": "2437-mt750-3z", "codigo": "2437", "ref": "MT750-3Z", "nombre": "Base redonda 11 pines 12 A, gama alta", "empaque": "20"}
+      ] }
+    ]
+  },
+  {
+    "id": "control-temperatura",
+    "categoria": "automatizacion",
+    "nombre": "Control de temperatura",
+    "foto": "control-temperatura",
+    "entrada": "Controles de temperatura digitales para tablero.",
+    "grupos": [
+      { "nombre": "Controles de temperatura TX4", "foto": "control-temperatura", "refs": [
+        {"id": "5760-tx4-s-w2t-r2-2k", "codigo": "5760", "ref": "TX4-S W2T/R2-2K", "nombre": "Control de temperatura 48 x 48"},
+        {"id": "5761-tx4-h-w2t-r2-2k", "codigo": "5761", "ref": "TX4-H W2T/R2-2K", "nombre": "Control de temperatura 48 x 96"},
+        {"id": "5762-tx4-m-w2t-r2-2k", "codigo": "5762", "ref": "TX4-M W2T/R2-2K", "nombre": "Control de temperatura 72 x 72"},
+        {"id": "5763-tx4-l-w2t-r2-2k", "codigo": "5763", "ref": "TX4-L W2T/R2-2K", "nombre": "Control de temperatura 96 x 96"}
+      ] }
+    ]
+  },
+  {
+    "id": "control-nivel",
+    "categoria": "automatizacion",
+    "nombre": "Controles de nivel",
+    "foto": "flotador",
+    "entrada": "Flotadores y relés para control de nivel.",
+    "grupos": [
+      { "nombre": "Controles de nivel", "refs": [
+        {"id": "5201-jk-m15-2a", "codigo": "5201", "ref": "JK-M15-2A", "nombre": "Flotador electromecánico sencillo", "foto": "flotador"},
+        {"id": "5202-jk-m15-3a", "codigo": "5202", "ref": "JK-M15-3A", "nombre": "Flotador electromecánico doble", "foto": "flotador"},
+        {"id": "5564-afr-1", "codigo": "5564", "ref": "AFR-1", "nombre": "Relé control de nivel 24/220 V", "foto": "rele-nivel"},
+        {"id": "5558-tbl7-b1", "codigo": "5558", "ref": "TBL7-B1", "nombre": "Control de nivel electrónico 24-220 V", "foto": "control-nivel"}
+      ] }
+    ]
+  },
+  {
+    "id": "transferencia",
+    "categoria": "automatizacion",
+    "nombre": "Transferencia y alternancia",
+    "foto": "rele-transferencia",
+    "entrada": "Relés para transferencia automática y alternancia de motores.",
+    "grupos": [
+      { "nombre": "Relés", "refs": [
+        {"id": "5003-rm-pc1k", "codigo": "5003", "ref": "RM-PC1K", "nombre": "Relé de transferencia automática", "foto": "rele-transferencia"},
+        {"id": "5004-rm-pcr1", "codigo": "5004", "ref": "RM-PCR1", "nombre": "Relé de alternancia de 2 motores 24-240 V AC/DC", "foto": "rele-alternancia"}
+      ] }
+    ]
+  },
+  {
+    "id": "horometros",
+    "categoria": "automatizacion",
+    "nombre": "Horómetros y programadores",
+    "foto": "programador",
+    "entrada": "Horómetros y programador semanal.",
+    "grupos": [
+      { "nombre": "Horómetros y programadores", "refs": [
+        {"id": "5552-bz142-2", "codigo": "5552", "ref": "BZ142-2", "nombre": "Horómetro 110 VAC", "foto": "horometro"},
+        {"id": "5553-bz142-2", "codigo": "5553", "ref": "BZ142-2", "nombre": "Horómetro 220 VAC", "foto": "horometro"},
+        {"id": "5559-dhc15a", "codigo": "5559", "ref": "DHC15A", "nombre": "Programador semanal 110/220 V", "foto": "programador"}
+      ] }
+    ]
+  },
+  {
+    "id": "analizadores",
+    "categoria": "medicion",
+    "nombre": "Analizadores de energía",
+    "foto": "analizador",
+    "entrada": "Analizadores trifásicos, amperímetros y voltímetros para tablero.",
+    "grupos": [
+      { "nombre": "Analizadores de 3 fases", "foto": "analizador", "datos": [["Función", "Tres fases"], ["Medición", "A, V, Hz, var, cos φ, kWh, kvarh"], ["Comunicación", "RS485 / Modbus"], ["Alimentación", "60-280 V AC/DC"]], "refs": [
+        {"id": "4001-cn310-96y", "codigo": "4001", "ref": "CN310-96Y", "nombre": "Analizador 3 fases 96 x 96 LED"},
+        {"id": "4002-cn310-72y", "codigo": "4002", "ref": "CN310-72Y", "nombre": "Analizador 3 fases 72 x 72 LED"},
+        {"id": "4003-cn310-96s", "codigo": "4003", "ref": "CN310-96S", "nombre": "Analizador 3 fases 96 x 96 LCD"}
+      ] },
+      { "nombre": "Amperímetros", "foto": "medidor", "refs": [
+        {"id": "4110-cn311-96ay", "codigo": "4110", "ref": "CN311-96AY", "nombre": "Amperímetro 3 en 1, 96 x 96 LED"},
+        {"id": "4111-cn311-72ay", "codigo": "4111", "ref": "CN311-72AY", "nombre": "Amperímetro 3 en 1, 72 x 72 LED"},
+        {"id": "4330-cn312-96ay", "codigo": "4330", "ref": "CN312-96AY", "nombre": "Amperímetro única fase 96 x 96 LED"},
+        {"id": "4331-cn312-72ay", "codigo": "4331", "ref": "CN312-72AY", "nombre": "Amperímetro única fase 72 x 72 LED"}
+      ] },
+      { "nombre": "Voltímetros", "foto": "medidor", "refs": [
+        {"id": "4220-cn311-96vy", "codigo": "4220", "ref": "CN311-96VY", "nombre": "Voltímetro 3 en 1, 96 x 96 LED"},
+        {"id": "4221-cn311-72vy", "codigo": "4221", "ref": "CN311-72VY", "nombre": "Voltímetro 3 en 1, 72 x 72 LED"},
+        {"id": "4440-cn312-96vy", "codigo": "4440", "ref": "CN312-96VY", "nombre": "Voltímetro única fase 96 x 96 LED"},
+        {"id": "4441-cn312-72vy", "codigo": "4441", "ref": "CN312-72VY", "nombre": "Voltímetro única fase 72 x 72 LED"}
+      ] }
+    ]
+  },
+  {
+    "id": "medicion-22mm",
+    "categoria": "medicion",
+    "nombre": "Medición 22 mm",
+    "foto": "voltimetro-22",
+    "entrada": "Voltímetros, amperímetros y potenciómetros de 22 mm.",
+    "grupos": [
+      { "nombre": "Voltímetros", "foto": "voltimetro-22", "refs": [
+        {"id": "3440-ad22-22vm", "codigo": "3440", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm verde", "empaque": "10"},
+        {"id": "3441-ad22-22vm", "codigo": "3441", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm rojo", "empaque": "10"},
+        {"id": "3442-ad22-22vm", "codigo": "3442", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm azul", "empaque": "10"},
+        {"id": "3443-ad22-22vm", "codigo": "3443", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm amarillo", "empaque": "10"},
+        {"id": "3444-ad16-22fsv", "codigo": "3444", "ref": "AD16-22FSV", "nombre": "Voltímetro cuadrado 22 mm verde", "empaque": "10"}
+      ] },
+      { "nombre": "Amperímetros", "foto": "amperimetro-22", "refs": [
+        {"id": "3550-ad22-22am", "codigo": "3550", "ref": "AD22-22AM", "nombre": "Amperímetro 22 mm verde", "empaque": "10"},
+        {"id": "3551-ad22-22am", "codigo": "3551", "ref": "AD22-22AM", "nombre": "Amperímetro 22 mm rojo", "empaque": "10"}
+      ] },
+      { "nombre": "Voltiamperímetros", "foto": "voltiamperimetro-22", "refs": [
+        {"id": "3660-ad22-22vam", "codigo": "3660", "ref": "AD22-22VAM", "nombre": "Voltiamperímetro 22 mm verde", "empaque": "10"},
+        {"id": "3661-ad22-22vam", "codigo": "3661", "ref": "AD22-22VAM", "nombre": "Voltiamperímetro 22 mm rojo", "empaque": "10"}
+      ] },
+      { "nombre": "Potenciómetros", "foto": "potenciometro", "refs": [
+        {"id": "3330-la2dwq-22", "codigo": "3330", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 2K", "empaque": "10"},
+        {"id": "3331-la2dwq-22", "codigo": "3331", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 5K", "empaque": "10"},
+        {"id": "3332-la2dwq-22", "codigo": "3332", "ref": "LA2DWQ-22", "nombre": "Potenciómetro lineal 22 mm, 1 vuelta, 10K", "empaque": "10"}
+      ] },
+      { "nombre": "Indicador 3 en 1", "foto": "indicador-3en1", "refs": [
+        {"id": "3990-ad22-22vahs", "codigo": "3990", "ref": "AD22-22VAHS", "nombre": "Indicador 3 en 1 cuadrado 22 mm verde", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "transformadores-corriente",
+    "categoria": "medicion",
+    "nombre": "Transformadores de corriente",
+    "foto": "tc-cp",
+    "entrada": "Transformadores de corriente, de núcleo partido y trifásicos.",
+    "grupos": [
+      { "nombre": "Transformadores CP", "foto": "tc-cp", "refs": [
+        {"id": "7201-cp-62-30-100-5a", "codigo": "7201", "ref": "CP-62/30-100/5A", "nombre": "Transformador de corriente 100/5A, clase 1.0"},
+        {"id": "7202-cp-62-30-200-5a", "codigo": "7202", "ref": "CP-62/30-200/5A", "nombre": "Transformador de corriente 200/5A, clase 0.5"},
+        {"id": "7203-cp-62-40-300-5a", "codigo": "7203", "ref": "CP-62/40-300/5A", "nombre": "Transformador de corriente 300/5A, clase 0.5"},
+        {"id": "7204-cp-62-40-400-5a", "codigo": "7204", "ref": "CP-62/40-400/5A", "nombre": "Transformador de corriente 400/5A, clase 0.5"},
+        {"id": "7205-cp-80-40-500-5a", "codigo": "7205", "ref": "CP-80/40-500/5A", "nombre": "Transformador de corriente 500/5A, clase 0.5"},
+        {"id": "7206-cp-86-60-600-5a", "codigo": "7206", "ref": "CP-86/60-600/5A", "nombre": "Transformador de corriente 600/5A, clase 0.5"},
+        {"id": "7207-cp-86-60-800-5a", "codigo": "7207", "ref": "CP-86/60-800/5A", "nombre": "Transformador de corriente 800/5A, clase 0.5"},
+        {"id": "7208-cp-104-80-1200-5a", "codigo": "7208", "ref": "CP-104/80-1200/5A", "nombre": "Transformador de corriente 1200/5A, clase 0.5"},
+        {"id": "7209-cp-104-80-1500-5a", "codigo": "7209", "ref": "CP-104/80-1500/5A", "nombre": "Transformador de corriente 1500/5A, clase 0.5"},
+        {"id": "7210-cp-104-100-2000-5a", "codigo": "7210", "ref": "CP-104/100-2000/5A", "nombre": "Transformador de corriente 2000/5A, clase 0.5"}
+      ] },
+      { "nombre": "Núcleo partido", "foto": "tc-partido", "refs": [
+        {"id": "7211-hk-58-300-5a", "codigo": "7211", "ref": "HK-58 300/5A", "nombre": "Transformador núcleo partido 300/5A, clase 0.5"},
+        {"id": "7212-hk-58-400-5a", "codigo": "7212", "ref": "HK-58 400/5A", "nombre": "Transformador núcleo partido 400/5A, clase 0.5"},
+        {"id": "7213-hk-58-500-5a", "codigo": "7213", "ref": "HK-58 500/5A", "nombre": "Transformador núcleo partido 500/5A, clase 0.5"},
+        {"id": "7214-hk-812-800-5a", "codigo": "7214", "ref": "HK-812 800/5A", "nombre": "Transformador núcleo partido 800/5A, clase 0.5"},
+        {"id": "7215-hk-812-1000-5a", "codigo": "7215", "ref": "HK-812 1000/5A", "nombre": "Transformador núcleo partido 1000/5A, clase 0.5"},
+        {"id": "7216-hk-816-1500-5a", "codigo": "7216", "ref": "HK-816 1500/5A", "nombre": "Transformador núcleo partido 1500/5A, clase 0.5"},
+        {"id": "7217-hk-816-2000-5a", "codigo": "7217", "ref": "HK-816 2000/5A", "nombre": "Transformador núcleo partido 2000/5A, clase 0.5"}
+      ] },
+      { "nombre": "Trifásicos", "foto": "tc-tri", "refs": [
+        {"id": "7218-dasn242-125-5", "codigo": "7218", "ref": "DASN242-125/5", "nombre": "Transformador de corriente trifásico 125/5A, clase 1"},
+        {"id": "7219-dasn242-250-5", "codigo": "7219", "ref": "DASN242-250/5", "nombre": "Transformador de corriente trifásico 250/5A, clase 1"},
+        {"id": "7220-dasn248-400-5", "codigo": "7220", "ref": "DASN248-400/5", "nombre": "Transformador de corriente trifásico 400/5A, clase 1"},
+        {"id": "7221-dasn248-630-5", "codigo": "7221", "ref": "DASN248-630/5", "nombre": "Transformador de corriente trifásico 630/5A, clase 1"}
+      ] }
+    ]
+  },
+  {
+    "id": "tomas-ip44-gris",
+    "categoria": "potencia",
+    "nombre": "Tomas IP44 línea gris",
+    "foto": "g44-ta4",
+    "entrada": "Clavijas y tomas industriales IP44, cuerpo gris.",
+    "datos": [["Protección", "IP44"]],
+    "grupos": [
+      { "nombre": "Clavija aérea", "foto": "g44-cl4", "refs": [
+        {"id": "6901-014k", "codigo": "6901", "ref": "014K", "nombre": "Clavija aérea gris IP44 4x16", "empaque": "10"},
+        {"id": "6902-024k", "codigo": "6902", "ref": "024K", "nombre": "Clavija aérea gris IP44 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma aérea", "foto": "g44-ta4", "refs": [
+        {"id": "6903-214k", "codigo": "6903", "ref": "214K", "nombre": "Toma aérea gris IP44 4x16", "empaque": "10"},
+        {"id": "6904-224k", "codigo": "6904", "ref": "224K", "nombre": "Toma aérea gris IP44 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de sobreponer", "foto": "g44-ts4", "refs": [
+        {"id": "6905-114k", "codigo": "6905", "ref": "114K", "nombre": "Toma de sobreponer gris IP44 4x16", "empaque": "10"},
+        {"id": "6906-124k", "codigo": "6906", "ref": "124K", "nombre": "Toma de sobreponer gris IP44 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de incrustar", "foto": "g44-ti4", "refs": [
+        {"id": "6913-414k", "codigo": "6913", "ref": "414K", "nombre": "Toma de incrustar gris IP44 4x16", "empaque": "10"},
+        {"id": "6914-424k", "codigo": "6914", "ref": "424K", "nombre": "Toma de incrustar gris IP44 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Clavija aérea azul", "foto": "g44-cl3", "refs": [
+        {"id": "6915-13k", "codigo": "6915", "ref": "13K", "nombre": "Clavija aérea azul IP44 3x16, gama media", "empaque": "10"},
+        {"id": "6916-23k", "codigo": "6916", "ref": "23K", "nombre": "Clavija aérea azul IP44 3x32, gama media", "empaque": "10"}
+      ] },
+      { "nombre": "Toma aérea azul", "foto": "g44-ta3", "refs": [
+        {"id": "6917-213k", "codigo": "6917", "ref": "213K", "nombre": "Toma aérea azul IP44 3x16, gama media", "empaque": "10"},
+        {"id": "6918-223k", "codigo": "6918", "ref": "223K", "nombre": "Toma aérea azul IP44 3x32, gama media", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de sobreponer azul", "foto": "g44-ts3", "refs": [
+        {"id": "6919-115k", "codigo": "6919", "ref": "115K", "nombre": "Toma de sobreponer azul IP44 3x16, gama media", "empaque": "10"},
+        {"id": "6928-125k", "codigo": "6928", "ref": "125K", "nombre": "Toma de sobreponer azul IP44 3x32, gama media", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de incrustar azul", "foto": "g44-ti3", "refs": [
+        {"id": "6929-413k", "codigo": "6929", "ref": "413K", "nombre": "Toma de incrustar azul IP44 3x16, gama media", "empaque": "10"},
+        {"id": "6930-423k", "codigo": "6930", "ref": "423K", "nombre": "Toma de incrustar azul IP44 3x32, gama media", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "tomas-ip44-blanca",
+    "categoria": "potencia",
+    "nombre": "Tomas IP44 línea blanca",
+    "foto": "b44-ta4",
+    "entrada": "Clavijas y tomas industriales IP44, cuerpo blanco, hasta 125 A.",
+    "datos": [["Protección", "IP44"]],
+    "grupos": [
+      { "nombre": "Clavija aérea", "foto": "b44-cl4", "refs": [
+        {"id": "6920-14", "codigo": "6920", "ref": "14", "nombre": "Clavija aérea blanca IP44 4x16", "empaque": "10"},
+        {"id": "6923-24", "codigo": "6923", "ref": "24", "nombre": "Clavija aérea blanca IP44 4x32", "empaque": "10"},
+        {"id": "6926-34", "codigo": "6926", "ref": "34", "nombre": "Clavija aérea blanca IP44 4x63", "empaque": "2"},
+        {"id": "6931-44", "codigo": "6931", "ref": "44", "nombre": "Clavija aérea blanca IP44 4x125", "empaque": "2"}
+      ] },
+      { "nombre": "Toma aérea", "foto": "b44-ta4", "refs": [
+        {"id": "6924-214", "codigo": "6924", "ref": "214", "nombre": "Toma aérea blanca IP44 4x16", "empaque": "10"},
+        {"id": "6925-224", "codigo": "6925", "ref": "224", "nombre": "Toma aérea blanca IP44 4x32", "empaque": "10"},
+        {"id": "6927-234", "codigo": "6927", "ref": "234", "nombre": "Toma aérea blanca IP44 4x63", "empaque": "2"},
+        {"id": "6932-244", "codigo": "6932", "ref": "244", "nombre": "Toma aérea blanca IP44 4x125", "empaque": "2"}
+      ] },
+      { "nombre": "Toma de sobreponer", "foto": "b44-ts4", "refs": [
+        {"id": "6933-114", "codigo": "6933", "ref": "114", "nombre": "Toma de sobreponer blanca IP44 4x16", "empaque": "10"},
+        {"id": "6934-124", "codigo": "6934", "ref": "124", "nombre": "Toma de sobreponer blanca IP44 4x32", "empaque": "10"},
+        {"id": "6935-134", "codigo": "6935", "ref": "134", "nombre": "Toma de sobreponer blanca IP44 4x63", "empaque": "2"},
+        {"id": "6936-144", "codigo": "6936", "ref": "144", "nombre": "Toma de sobreponer blanca IP44 4x125", "empaque": "2"}
+      ] },
+      { "nombre": "Toma de incrustar", "foto": "b44-ti4", "refs": [
+        {"id": "6937-314", "codigo": "6937", "ref": "314", "nombre": "Toma de incrustar blanca IP44 4x16", "empaque": "10"},
+        {"id": "6938-324", "codigo": "6938", "ref": "324", "nombre": "Toma de incrustar blanca IP44 4x32", "empaque": "10"},
+        {"id": "6939-334", "codigo": "6939", "ref": "334", "nombre": "Toma de incrustar blanca IP44 4x63", "empaque": "2"},
+        {"id": "6940-344", "codigo": "6940", "ref": "344", "nombre": "Toma de incrustar blanca IP44 4x125", "empaque": "2"}
+      ] },
+      { "nombre": "Clavija aérea azul", "foto": "b44-cl3", "refs": [
+        {"id": "6941-13", "codigo": "6941", "ref": "13", "nombre": "Clavija aérea azul IP44 3x16", "empaque": "10"},
+        {"id": "6942-23", "codigo": "6942", "ref": "23", "nombre": "Clavija aérea azul IP44 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma aérea azul", "foto": "b44-ta3", "refs": [
+        {"id": "6943-213", "codigo": "6943", "ref": "213", "nombre": "Toma aérea azul IP44 3x16", "empaque": "10"},
+        {"id": "6944-223", "codigo": "6944", "ref": "223", "nombre": "Toma aérea azul IP44 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de sobreponer azul", "foto": "b44-ts3", "refs": [
+        {"id": "6945-113", "codigo": "6945", "ref": "113", "nombre": "Toma de sobreponer azul IP44 3x16", "empaque": "10"},
+        {"id": "6946-123", "codigo": "6946", "ref": "123", "nombre": "Toma de sobreponer azul IP44 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de incrustar azul", "foto": "b44-ti3", "refs": [
+        {"id": "6947-313", "codigo": "6947", "ref": "313", "nombre": "Toma de incrustar azul IP44 3x16", "empaque": "10"},
+        {"id": "6948-323", "codigo": "6948", "ref": "323", "nombre": "Toma de incrustar azul IP44 3x32", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "tomas-ip67",
+    "categoria": "potencia",
+    "nombre": "Tomas IP67",
+    "foto": "g67-ta4",
+    "entrada": "Clavijas y tomas industriales IP67.",
+    "datos": [["Protección", "IP67"]],
+    "grupos": [
+      { "nombre": "Clavija aérea 4 polos", "foto": "g67-cl4", "refs": [
+        {"id": "6907-0142", "codigo": "6907", "ref": "0142", "nombre": "Clavija aérea gris IP67 4x16", "empaque": "10"},
+        {"id": "6908-0242", "codigo": "6908", "ref": "0242", "nombre": "Clavija aérea gris IP67 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma aérea 4 polos", "foto": "g67-ta4", "refs": [
+        {"id": "6909-2142", "codigo": "6909", "ref": "2142", "nombre": "Toma aérea gris IP67 4x16", "empaque": "10"},
+        {"id": "6910-2242", "codigo": "6910", "ref": "2242", "nombre": "Toma aérea gris IP67 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de sobreponer 4 polos", "foto": "g67-ts4", "refs": [
+        {"id": "6911-1142", "codigo": "6911", "ref": "1142", "nombre": "Toma de sobreponer gris IP67 4x16", "empaque": "10"},
+        {"id": "6912-1242", "codigo": "6912", "ref": "1242", "nombre": "Toma de sobreponer gris IP67 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de incrustar 4 polos", "foto": "g67-ti4", "refs": [
+        {"id": "6949-4142", "codigo": "6949", "ref": "4142", "nombre": "Toma de incrustar gris IP67 4x16", "empaque": "10"},
+        {"id": "6950-4242", "codigo": "6950", "ref": "4242", "nombre": "Toma de incrustar gris IP67 4x32", "empaque": "10"}
+      ] },
+      { "nombre": "Clavija aérea 3 polos", "foto": "g67-cl3", "refs": [
+        {"id": "6951-132", "codigo": "6951", "ref": "132", "nombre": "Clavija aérea gris IP67 3x16", "empaque": "10"},
+        {"id": "6952-232", "codigo": "6952", "ref": "232", "nombre": "Clavija aérea gris IP67 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma aérea 3 polos", "foto": "g67-ta3", "refs": [
+        {"id": "6953-2132", "codigo": "6953", "ref": "2132", "nombre": "Toma aérea gris IP67 3x16", "empaque": "10"},
+        {"id": "6954-2232", "codigo": "6954", "ref": "2232", "nombre": "Toma aérea gris IP67 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de sobreponer 3 polos", "foto": "g67-ts3", "refs": [
+        {"id": "6955-1132", "codigo": "6955", "ref": "1132", "nombre": "Toma de sobreponer gris IP67 3x16", "empaque": "10"},
+        {"id": "6956-1232", "codigo": "6956", "ref": "1232", "nombre": "Toma de sobreponer gris IP67 3x32", "empaque": "10"}
+      ] },
+      { "nombre": "Toma de incrustar 3 polos", "foto": "g67-ti3", "refs": [
+        {"id": "6957-4132", "codigo": "6957", "ref": "4132", "nombre": "Toma de incrustar gris IP67 3x16", "empaque": "10"},
+        {"id": "6958-4232", "codigo": "6958", "ref": "4232", "nombre": "Toma de incrustar gris IP67 3x32", "empaque": "10"}
+      ] }
+    ]
+  },
+  {
+    "id": "vigilantes-de-tension",
+    "categoria": "potencia",
+    "nombre": "Vigilantes de tensión",
+    "foto": "protector-mono",
+    "entrada": "Protectores de voltaje, corriente y fase.",
+    "grupos": [
+      { "nombre": "Protectores", "refs": [
+        {"id": "5001-rpva1-63a", "codigo": "5001", "ref": "RPVA1-63A", "nombre": "Protector de voltaje y corriente monofásico digital 63 A, 50-450 VAC", "foto": "protector-mono"},
+        {"id": "5002-rpva3-63a", "codigo": "5002", "ref": "RPVA3-63A", "nombre": "Protector de voltaje y corriente trifásico digital 63 A", "foto": "protector-tri"},
+        {"id": "5005-tbt8-b04", "codigo": "5005", "ref": "TBT8-B04", "nombre": "Protector de fase trifásico 220/440 V", "foto": "protector-fase"}
+      ] }
+    ]
+  },
+  {
+    "id": "fusibles",
+    "categoria": "potencia",
+    "nombre": "Fusibles",
+    "foto": "fusible",
+    "entrada": "Fusibles cerámicos 10 x 38 mm y base portafusible para riel.",
+    "grupos": [
+      { "nombre": "Fusibles cerámicos 10 x 38 mm", "foto": "fusible", "refs": [
+        {"id": "5980-10x38", "codigo": "5980", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 2 A", "empaque": "10"},
+        {"id": "5981-10x38", "codigo": "5981", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 4 A", "empaque": "10"},
+        {"id": "5982-10x38", "codigo": "5982", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 6 A", "empaque": "10"},
+        {"id": "5983-10x38", "codigo": "5983", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 10 A", "empaque": "10"},
+        {"id": "5984-10x38", "codigo": "5984", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 16 A", "empaque": "10"},
+        {"id": "5985-10x38", "codigo": "5985", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 20 A", "empaque": "10"},
+        {"id": "5986-10x38", "codigo": "5986", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 25 A", "empaque": "10"},
+        {"id": "5987-10x38", "codigo": "5987", "ref": "10X38", "nombre": "Fusible cerámico 10 x 38 mm 32 A", "empaque": "10"}
+      ] },
+      { "nombre": "Portafusible", "refs": [
+        {"id": "5870-rt18-32", "codigo": "5870", "ref": "RT18-32", "nombre": "Base portafusible para riel 32 A, 10 x 38 mm", "empaque": "10", "foto": "-"}
+      ] }
+    ]
+  }
+]

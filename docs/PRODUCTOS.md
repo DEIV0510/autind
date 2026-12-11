@@ -12,6 +12,22 @@
   con su ficha en `/productos/<categoría>/<slug>/`, y los marcados `destacado` en la portada y en
   `/productos/` (máximo 4). Sin precio: «Precio a consultar» y WhatsApp con nombre, referencia y cantidad.
 
+- **Catálogo por familias** (`src/data/catalogo.json`, pedido del cliente el 2026-12-11): 39 familias y
+  468 referencias del catálogo STROM 2026 que envió. Cada familia es un botón (Canaletas, Cajas
+  plásticas, Maniobra IP65…) que abre `/productos/<categoría>/<familia>/` con solo sus referencias:
+  foto, código, referencia, empaque, cantidad y «Agregar». Con 3 grupos o más hay botones para ver
+  uno solo; desde 15 referencias la página abre en el primero.
+- **Lista de cotización** (`src/scripts/cotizacion.ts`, `/cotizacion/`): la persona agrega varias
+  referencias con cantidades y al final se abre WhatsApp con todo escrito. La lista vive en su
+  navegador (`localStorage`), no pasa por ningún servidor. Máximo 120 productos.
+
+## Catálogo por familias: cómo se edita
+- Una referencia por línea en `src/data/catalogo.json`: `{"id","codigo","ref","nombre","empaque"}`.
+  El `id` es `codigo-referencia` en minúsculas y no se puede repetir. `"foto": "-"` = sin foto (logo).
+- Fotos: recortes cuadrados en `_material-cliente/catalogo-strom/fotos/<id>.webp` y luego `npm run catalogo`.
+- `reemplaza`: artículos de `categorias.ts` que esa familia ya cubre (dejan de salir como tarjeta suelta).
+- Sin precios: los del PDF son del proveedor y no se publican.
+
 ## 1. Fotos (propias del local)
 Guardar las fotos en `_material-cliente/productos/`, sin espacios ni tildes en el nombre:
 `nb1-63-1.jpg`, `nb1-63-2.jpg`, `lc1d32-1.jpg`… Luego:

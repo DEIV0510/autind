@@ -57,6 +57,11 @@ const actual = (href: string) => (ruta === href || ruta.startsWith(href) ? 'page
         <Icono nombre="whatsapp" />
         <span>Cotizar</span>
       </a>
+      <a class="cabecera__lista" href="/cotizacion/" aria-current={actual('/cotizacion/')}>
+        <Icono nombre="lista" />
+        <span class="sr" data-cotizacion-etiqueta>Mi cotización</span>
+        <span class="cabecera__conteo" aria-hidden="true" data-cotizacion-conteo hidden></span>
+      </a>
       <button class="cabecera__abrir" type="button" aria-expanded="false" aria-controls="menu" data-menu-abrir>
         <Icono nombre="menu" />
         <span class="sr">Abrir menú</span>
@@ -185,11 +190,14 @@ const actual = (href: string) => (ruta === href || ruta.startsWith(href) ? 'page
   .cabecera__cta { min-height: 2.75rem; padding: 0.6rem 1.1rem; }
   @media (max-width: 380px) { .cabecera__cta span { display: none; } }
 
-  .cabecera__abrir, .menu__cerrar {
+  .cabecera__lista { position: relative; }
+  .cabecera__lista:hover, .cabecera__lista[aria-current] { color: var(--amarillo); border-color: var(--amarillo); }
+  .cabecera__conteo { position: absolute; top: -0.45rem; right: -0.45rem; min-width: 1.35rem; height: 1.35rem; padding-inline: 0.3rem; background: var(--amarillo); color: var(--negro); font-family: var(--f-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.35rem; text-align: center; }
+  .cabecera__lista, .cabecera__abrir, .menu__cerrar {
     display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
     border: 1px solid var(--linea-2); color: var(--blanco);
   }
-  .cabecera__abrir :global(.icono), .menu__cerrar :global(.icono) { width: 1.4rem; height: 1.4rem; }
+  .cabecera__lista :global(.icono), .cabecera__abrir :global(.icono), .menu__cerrar :global(.icono) { width: 1.4rem; height: 1.4rem; }
   @media (min-width: 1024px) { .cabecera__abrir { display: none; } }
 
   .menu {

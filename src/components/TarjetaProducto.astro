@@ -8,6 +8,7 @@ import SinFoto from './SinFoto.astro';
 import Icono from './Icono.astro';
 import { MENSAJES_PRODUCTO, fotosDe, urlProducto, type Producto } from '../lib/productos';
 import { whatsapp } from '../lib/empresa';
+import { idLista } from '../lib/productos';
 
 type Props =
   | { producto: Producto; item?: undefined; sizes?: string }
@@ -17,8 +18,9 @@ const portada = p ? fotosDe(p)[0] : undefined;
 const url = p ? urlProducto(p) : undefined;
 const absoluta = url && Astro.site ? new URL(url, Astro.site).toString() : undefined;
 const mensaje = p ? MENSAJES_PRODUCTO.cotizar(p, 1, absoluta) : item!.mensaje;
+const nombre = p ? p.nombre : item!.nombre;
 ---
-<article class="tp" data-categoria={p?.categoria}>
+<article class="tp" data-categoria={p?.categoria} data-item data-id={idLista(p ? p.slug : `${item!.etiqueta} ${item!.nombre}`)} data-nombre={nombre} data-detalle={p ? `Ref. ${p.referencia}` : item!.etiqueta} data-foto={portada ? `${portada.base}-${portada.anchos[0]}.webp` : ''}>
   {url ? (
     <a class="tp__foto" href={url} tabindex="-1" aria-hidden="true">
       {portada ? <FotoProducto foto={portada} alt="" sizes={sizes} /> : <SinFoto sizes={sizes} />}
@@ -31,9 +33,15 @@ const mensaje = p ? MENSAJES_PRODUCTO.cotizar(p, 1, absoluta) : item!.mensaje;
     <h3 class="tp__nombre">{url ? <a href={url}>{p!.nombre}</a> : item!.nombre}</h3>
     {p && <p class="tp__resumen">{p.resumen}</p>}
     <p class="tp__precio">Precio a consultar</p>
+    <p class="tp__lista" data-en-lista hidden></p>
+    <div class="tp__acciones">
     <a class="boton boton--ancho tp__boton" href={whatsapp(mensaje)} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={p ? `producto-${p.slug}` : 'articulo'}>
       <Icono nombre="whatsapp" /><span>Cotizar</span>
     </a>
+    <button type="button" class="tp__agregar" data-agregar title="Agregar a mi cotización">
+      <Icono nombre="mas" class="tp__mas" /><Icono nombre="check" class="tp__listo" /><span class="sr">Agregar {nombre} a la cotización</span>
+    </button>
+    </div>
   </div>
 </article>
 
@@ -52,7 +60,15 @@ const mensaje = p ? MENSAJES_PRODUCTO.cotizar(p, 1, absoluta) : item!.mensaje;
   .tp__nombre a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.4s var(--curva); }
   .tp__resumen { color: var(--gris); font-size: var(--t-sm); line-height: 1.45; }
   .tp__precio { margin-top: auto; padding-top: 0.6rem; font-family: var(--f-titular); font-size: var(--t-md); text-transform: uppercase; }
-  .tp__boton { margin-top: 0.6rem; min-height: 2.9rem; }
+  .tp__lista { color: var(--amarillo); font-size: 0.8125rem; font-weight: 600; }
+  .tp__acciones { display: grid; grid-template-columns: minmax(0, 1fr) 2.9rem; gap: 0.4rem; margin-top: 0.6rem; }
+  .tp__boton { min-height: 2.9rem; }
+  .tp__agregar { display: grid; place-items: center; border: 1px solid var(--linea-2); color: var(--blanco); transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
+  .tp__agregar:hover { color: var(--amarillo); border-color: var(--amarillo); }
+  .tp__agregar :global(.icono) { width: 1.3rem; height: 1.3rem; }
+  .tp__agregar :global(.tp__listo), .tp__agregar.agregado :global(.tp__mas) { display: none; }
+  .tp__agregar.agregado :global(.tp__listo) { display: block; }
+  .tp__agregar.agregado { background: var(--amarillo); border-color: var(--amarillo); color: var(--negro); }
   @media (hover: hover) {
     .tp:hover { border-color: var(--linea-2); }
     .tp:hover::after { opacity: 1; }

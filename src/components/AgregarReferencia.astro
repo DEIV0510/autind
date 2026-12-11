@@ -1,0 +1,19 @@
+---
+// Cantidad + «Agregar» de una referencia. El JS (src/scripts/cotizacion.ts) lo atiende por sus
+// atributos data-*; el elemento que lo envuelve lleva data-item con los datos de la referencia.
+interface Props {
+  nombre: string;
+  ancho?: boolean;
+}
+const { nombre, ancho = false } = Astro.props;
+---
+<div class:list={['agregar', { 'agregar--ancho': ancho }]}>
+  <div class="paso">
+    <button type="button" data-paso="-1" aria-label={`Menos ${nombre}`}>−</button>
+    <input type="number" inputmode="numeric" min="1" max="9999" value="1" aria-label={`Cantidad de ${nombre}`} data-paso-cantidad />
+    <button type="button" data-paso="1" aria-label={`Más ${nombre}`}>+</button>
+  </div>
+  <button type="button" class="agregar__boton" data-agregar>
+    <span class="agregar__antes">Agregar</span><span class="agregar__despues" aria-hidden="true">Agregado</span><span class="sr"> {nombre} a la cotización</span>
+  </button>
+</div>

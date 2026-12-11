@@ -1,5 +1,6 @@
 // JS del sitio. Sin dependencias y sin innerHTML (la CSP exige Trusted Types).
 import { ErrorValidacion, textoSolicitud, validarSolicitud } from '../lib/validacion.js';
+import './cotizacion';
 
 declare global {
   interface Window { __autindRed?: number }

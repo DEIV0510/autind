@@ -39,7 +39,7 @@ export const CATEGORIAS: Categoria[] = [
     id: 'cables',
     nombre: 'Cables',
     cotizar: 'cables',
-    descripcion: 'Cable encauchetado y cable de control para instalaciones y tableros.',
+    descripcion: 'Cable, terminales, correas y accesorios para instalaciones y tableros.',
     items: ['Cable encauchetado', 'Cable de control'],
   },
   {

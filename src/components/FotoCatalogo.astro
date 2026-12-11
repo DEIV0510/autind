@@ -1,0 +1,42 @@
+---
+// Foto de una familia o referencia del catálogo (recorte sobre fondo claro). Si el catálogo no trae
+// una que le corresponda, va el logo de AUTIND.
+import SinFoto from './SinFoto.astro';
+import { anchosFoto } from '../lib/catalogo';
+
+interface Props {
+  id?: string;
+  alt: string;
+  sizes: string;
+  class?: string;
+  prioridad?: boolean;
+}
+const { id, alt, sizes, class: clase, prioridad = false } = Astro.props;
+// En el catálogo estas salen cortadas por el borde de la hoja: van pegadas al borde del recuadro.
+const AL_BORDE = ['canaleta'];
+const anchos = anchosFoto(id);
+const juego = (formato: string) => anchos!.map((w) => `/img-catalogo/${id}-${w}.${formato} ${w}w`).join(', ');
+---
+{anchos ? (
+  <picture class:list={['foto-cat', { 'foto-cat--borde': AL_BORDE.includes(id!) }, clase]}>
+    <source type="image/avif" srcset={juego('avif')} sizes={sizes} />
+    <img
+      src={`/img-catalogo/${id}-${anchos[Math.min(1, anchos.length - 1)]}.webp`}
+      srcset={juego('webp')}
+      sizes={sizes}
+      width={anchos.at(-1)}
+      height={anchos.at(-1)}
+      alt={alt}
+      loading={prioridad ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </picture>
+) : (
+  <SinFoto sizes={sizes} class={clase} />
+)}
+
+<style>
+  .foto-cat { display: block; background: #efefef; overflow: hidden; }
+  .foto-cat img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+  .foto-cat--borde img { object-position: right; }
+</style>

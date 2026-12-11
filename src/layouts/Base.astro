@@ -5,6 +5,7 @@ import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import Cargador from '../components/Cargador.astro';
 import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import BarraCotizacion from '../components/BarraCotizacion.astro';
 import { EMPRESA, SERVICIOS } from '../lib/empresa';
 
 interface Props {
@@ -12,8 +13,10 @@ interface Props {
   descripcion: string;
   conCargador?: boolean;
   noIndexar?: boolean;
+  /** Sin botón flotante ni barra de cotización (la página ya tiene el suyo). */
+  sinFlotante?: boolean;
 }
-const { titulo, descripcion, conCargador = false, noIndexar = false } = Astro.props;
+const { titulo, descripcion, conCargador = false, noIndexar = false, sinFlotante = false } = Astro.props;
 
 const absoluta = (ruta: string) => (Astro.site ? new URL(ruta, Astro.site).toString() : undefined);
 const canonica = absoluta(Astro.url.pathname);
@@ -105,7 +108,9 @@ const scriptCabeza = `(function(){var h=document.documentElement;h.classList.add
       <slot />
     </main>
     <Pie />
-    <WhatsAppFlotante />
+    {!sinFlotante && <WhatsAppFlotante />}
+    {!sinFlotante && <BarraCotizacion />}
+    <p class="sr" role="status" data-cotizacion-aviso></p>
     <script>
       import '../scripts/main';
     </script>

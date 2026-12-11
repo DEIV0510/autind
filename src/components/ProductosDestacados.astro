@@ -4,7 +4,6 @@
 // Solo se publica cuando hay productos destacados en src/data/productos.json.
 import FotoProducto from './FotoProducto.astro';
 import SinFoto from './SinFoto.astro';
-import Icono from './Icono.astro';
 import { DESTACADOS, fotosDe, urlProducto } from '../lib/productos';
 
 interface Props {
@@ -22,7 +21,6 @@ const { embebido = false } = Astro.props;
             <p class="rotulo revelar">Productos</p>
             <h2 id="destacados-titulo" class="titular titular--2xl revelar" style="--retardo:0.05s">Productos destacados<span class="punto">.</span></h2>
           </div>
-          <a class="enlace-flecha revelar" href="/productos/"><span>Ver todos los productos</span><Icono nombre="flecha" class="icono--flecha" /></a>
         </header>
       )}
 

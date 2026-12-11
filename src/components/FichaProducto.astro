@@ -7,7 +7,7 @@ import SinFoto from './SinFoto.astro';
 import Icono from './Icono.astro';
 import TarjetaProducto from './TarjetaProducto.astro';
 import { EMPRESA, whatsapp } from '../lib/empresa';
-import { MENSAJES_PRODUCTO, fotosDe, juego, relacionados, srcFoto, type Producto } from '../lib/productos';
+import { MENSAJES_PRODUCTO, fotosDe, idLista, juego, relacionados, srcFoto, type Producto } from '../lib/productos';
 import { categoria, urlCategoria } from '../lib/categorias';
 
 interface Props {
@@ -81,7 +81,7 @@ const datosZoom = JSON.stringify(fotos.map((f) => ({ avif: juego(f, 'avif'), web
         )}
       </div>
 
-      <div class="ficha__compra">
+      <div class="ficha__compra" data-item data-id={idLista(p.slug)} data-nombre={p.nombre} data-detalle={`Ref. ${p.referencia}`} data-foto={fotos[0] ? `${fotos[0].base}-${fotos[0].anchos[0]}.webp` : ''}>
         <div class="cantidad">
           <label class="mono" for="cantidad">Cantidad</label>
           <div class="cantidad__control">
@@ -94,6 +94,10 @@ const datosZoom = JSON.stringify(fotos.map((f) => ({ avif: juego(f, 'avif'), web
           data-cotizar data-plantilla={plantilla} data-whatsapp={EMPRESA.whatsapp} data-evento="whatsapp" data-origen={`ficha-${p.slug}`}>
           <Icono nombre="whatsapp" /><span>Cotizar por WhatsApp</span>
         </a>
+        <button type="button" class="boton boton--linea boton--ancho" data-agregar>
+          <Icono nombre="lista" /><span class="agregar__antes">Agregar a mi cotización</span><span class="agregar__despues" aria-hidden="true">Agregado</span>
+        </button>
+        <p class="ficha__lista" data-en-lista hidden></p>
         <a class="boton boton--linea boton--ancho" href={whatsapp(MENSAJES_PRODUCTO.disponibilidad(p, absoluta))} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`disponibilidad-${p.slug}`}>
           <span>Consultar disponibilidad</span>
         </a>
@@ -196,6 +200,7 @@ const datosZoom = JSON.stringify(fotos.map((f) => ({ avif: juego(f, 'avif'), web
   }
   .cantidad__control input::-webkit-outer-spin-button, .cantidad__control input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
+  .ficha__lista { color: var(--amarillo); font-size: var(--t-sm); font-weight: 600; }
   .garantias { display: grid; margin-top: 0.75rem; border-top: 1px solid var(--linea); }
   .garantias li { display: flex; gap: 0.85rem; padding: 0.9rem 0; border-bottom: 1px solid var(--linea); }
   .garantias :global(.icono) { width: 1.25rem; height: 1.25rem; color: var(--amarillo); flex: none; margin-top: 0.15rem; }

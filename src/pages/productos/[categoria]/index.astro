@@ -1,22 +1,26 @@
 ---
-// /productos/<categoría>/ — qué incluye la categoría, con un «Cotizar» por WhatsApp para cada
-// artículo, los productos con foto que tenga (cuando los haya) y el paso a las demás categorías.
+// /productos/<categoría>/ — un botón por familia del catálogo (abre solo sus referencias), los
+// productos con ficha, los demás artículos de la categoría y el paso a las otras categorías.
 import Base from '../../../layouts/Base.astro';
 import EncabezadoPagina from '../../../components/EncabezadoPagina.astro';
 import SimboloCategoria from '../../../components/SimboloCategoria.astro';
 import TarjetaProducto from '../../../components/TarjetaProducto.astro';
+import BotonesFamilia from '../../../components/BotonesFamilia.astro';
 import Llamado from '../../../components/Llamado.astro';
 import Icono from '../../../components/Icono.astro';
 import { EMPRESA, whatsapp } from '../../../lib/empresa';
 import { CATEGORIAS, mensajeCategoria, mensajeItem, urlCategoria, type Categoria } from '../../../lib/categorias';
 import { productosDe } from '../../../lib/productos';
+import { familiasDe, itemsSueltos } from '../../../lib/catalogo';
 
 export function getStaticPaths() {
   return CATEGORIAS.map((c) => ({ params: { categoria: c.id }, props: { cat: c } }));
 }
 
 const { cat } = Astro.props as { cat: Categoria };
+const familias = familiasDe(cat.id);
 const productos = productosDe(cat.id);
+const items = itemsSueltos(cat);
 const otras = CATEGORIAS.filter((c) => c.id !== cat.id);
 // «PLC» se queda en mayúsculas; lo demás va en minúscula dentro del título.
 const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1))).join(', ');
@@ -34,12 +38,18 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
 
   <section class="cat" aria-labelledby="cat-items-titulo">
     <div class="contenedor">
-      <h2 id="cat-items-titulo" class="mono cat__titulo">Productos de {cat.nombre.toLowerCase()}</h2>
+      {familias.length > 0 && (
+        <div class="cat__familias">
+          <h2 id="cat-familias-titulo" class="mono cat__titulo">Elige un producto</h2>
+          <BotonesFamilia familias={familias} />
+        </div>
+      )}
+      <h2 id="cat-items-titulo" class="mono cat__titulo">{familias.length > 0 ? 'También cotizamos' : `Productos de ${cat.nombre.toLowerCase()}`}</h2>
       <!-- Tarjetas tipo catálogo: primero los productos con ficha, luego los artículos de la categoría.
            Sin foto propia, cada tarjeta lleva el logo de AUTIND. -->
       <div class="rejilla-productos">
         {productos.map((p) => <TarjetaProducto producto={p} />)}
-        {cat.items.map((item) => <TarjetaProducto item={{ nombre: item, etiqueta: cat.nombre, mensaje: mensajeItem(item) }} />)}
+        {items.map((item) => <TarjetaProducto item={{ nombre: item, etiqueta: cat.nombre, mensaje: mensajeItem(item) }} />)}
       </div>
       <p class="cat__nota">Precio, marca y disponibilidad se confirman por WhatsApp. Si buscas una referencia exacta, envíanos el código o una foto de la placa.</p>
 
@@ -68,6 +78,7 @@ const enTitulo = cat.items.slice(0, 3).map((t) => (/^[A-Z]{2,}/.test(t) ? t : t.
 
   .cat { padding-block: clamp(2.5rem, 5vw, 4rem) var(--seccion); }
   .cat__titulo { color: var(--amarillo); margin-bottom: 1.25rem; }
+  .cat__familias { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .cat__nota { margin-top: 1.5rem; color: var(--gris); font-size: var(--t-sm); max-width: 44rem; }
 
 

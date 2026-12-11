@@ -2,7 +2,15 @@
 
 ## Por confirmar con AUTIND
 - **Fotos de los 4 productos destacados** (ComPacT NSX, NB1-63, NR2, LC1D32): hoy muestran el logo. Ojo: en la imagen de ejemplo del cliente, las fotos del 03 y del 04 no correspondían al producto.
-- **Lista de productos**: para cargar muchos, una hoja de cálculo con nombre, marca, referencia, categoría, resumen y datos técnicos, más las fotos nombradas con la referencia.
+- **Permiso de las fotos**: las 158 del catálogo por familias salen del PDF «CATALOGO STROM 2026». Confirmar que AUTIND puede usarlas. Si entrega fotos propias, se reemplazan.
+- **Dudas del catálogo STROM** (se publicó lo impreso, salvo donde se indica):
+  - 2760/2761/2762: el NO/NC impreso parece invertido; se publicaron sin NO/NC.
+  - DH48S-1Z está descrito como DH48S-2Z.
+  - XBA-BA42 quizá es XB2-BA42; las XKC-P quizá son XCK-P.
+  - 6311 (LW26-3/32) dice 30 A.
+  - Tomas IP67: impresas «0,142» y «0,242»; se escribieron 0142 y 0242.
+  - Códigos repetidos en dos productos: 2552, 2553, 3773, 5560 y 6312.
+  - RT18-32 (la foto del catálogo es de un medidor) y ME-8169 (sin foto) muestran el logo.
 - **Correo `autindnc@gmail.com`**: se tomó del letrero del local (foto del 2026-11-03). Confirmar que siga activo.
 - **Segundo teléfono (320 355 9893)**: aparece en el letrero, pero el encargo solo dio el 324 266 7140. No se publicó.
 - **Horario de atención**: no se suministró; no se muestra.

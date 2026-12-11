@@ -77,6 +77,9 @@ export const relacionados = (p: Producto, n = 4) => [
   ...PRODUCTOS.filter((o) => o.slug !== p.slug && o.categoria !== p.categoria),
 ].slice(0, n);
 
+/** Identificador de un producto suelto en la lista de cotización (src/scripts/cotizacion.ts). */
+export const idLista = (s: string) => `p-${s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
 export const MENSAJES_PRODUCTO = {
   cotizar: (p: Producto, cantidad = 1, url?: string) =>
     [`Hola, ${EMPRESA.nombreCorto}. Quiero cotizar: ${p.nombre} (Ref. ${p.referencia}).`, `Cantidad: ${cantidad}.`, url].filter(Boolean).join('\n'),
