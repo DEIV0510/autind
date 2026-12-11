@@ -12,10 +12,10 @@
 - **Faltan 6 fotos** (el catálogo trae otra cosa o nada; muestran el logo): 5559 programador semanal, 5870 portafusible, 3236 ME-8169, 3114 y 3115 microswitch con roldana, 3444 voltímetro cuadrado.
 - **Tomas IP44 e IP67**: en varias fotos del catálogo el número de polos no es el de la referencia (muestra 5 en las de 3 y 4). La página avisa «Fotos de referencia».
 
-## Corregido frente al catálogo impreso (verificado con el fabricante original)
+## Corregido frente al catálogo impreso (contrastado con fichas de fabricantes y distribuidores; que AUTIND lo confirme)
 - 3229 XCK-M102 es el de roldana y 3230 XCK-M110 el de pulsador (venían cruzados).
 - 3231 a 3235: XCK-P (decía XKC-P). 2761: XB2-BA42 (decía XBA-BA42). 5430: CJ1207 (decía CJ207).
-- 6311 LW26-3/32: 32 A (decía 30 A). Tomas IP67: 0142 y 0242 (decía «0,142» y «0,242»).
+- 6311 LW26-3/32: 32 A (decía 30 A; deducido de la referencia). Tomas IP67: 0142 y 0242 (decía «0,142» y «0,242»).
 
 ## Confirmado
 - **Fotos del catálogo STROM**: AUTIND tiene permiso para usarlas (2026-12-11).
