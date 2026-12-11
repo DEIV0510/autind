@@ -374,7 +374,7 @@ if (form) {
 
     // Copia del lado del servidor (valida de nuevo, frena spam y avisa por correo si está
     // configurado). No bloquea: la solicitud sale por WhatsApp aunque el servidor no responda.
-    fetch('/api/cotizacion', {
+    fetch('/api/cotizacion/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Solicitud': 'cotizacion' },
       body: JSON.stringify({ ...campos, sitio_web: String(f.get('sitio_web') ?? ''), ms: Math.round(performance.now() - inicio) }),
