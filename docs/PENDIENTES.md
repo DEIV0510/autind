@@ -28,9 +28,10 @@
 - **Textos legales**: aviso de privacidad y política de datos redactados con base en la Ley 1581 de 2012 y el Decreto 1377 de 2013. Conviene que el abogado o contador de la empresa los revise.
 - **Fotos de las tarjetas «Material eléctrico»**: hoy usa el detalle de barrajes. Si hay fotos del inventario de componentes (breakers, contactores, cable), se ven mejor ahí.
 
-## Al publicar
-- Conectar el repositorio a Vercel (pide OK explícito).
-- Dominio: poner `SITE_URL` (o dejar el de Vercel) para canonical, Open Graph y sitemap.
+## Publicación
+- **En vivo: https://autind.vercel.app** (proyecto `autind` en Vercel, conectado a `main`: cada push a main se publica solo).
+- Dominio propio: cuando AUTIND tenga uno, agregarlo en Vercel y poner `SITE_URL` para canonical, Open Graph y sitemap.
+- Correo de cada solicitud (opcional): `RESEND_API_KEY`, `COTIZACION_EMAIL` y `COTIZACION_REMITENTE` en Vercel. Hoy no hay ninguna: las solicitudes salen solo por WhatsApp.
 - Opcional: `RESEND_API_KEY` + `COTIZACION_EMAIL` para recibir copia por correo de cada solicitud.
 - Configuración de seguridad del hosting: ver `docs/SEGURIDAD.md` → «Lo que depende del hosting».
 - Registrar el sitio en Google Search Console y enviar `/sitemap.xml`.

@@ -10,5 +10,3 @@ dist/
 # Copias tal como llegaron por WhatsApp (con espacios y duplicadas). Las fotos únicas, ya
 # renombradas, están en _material-cliente/fotos/ (ver ORIGEN.md).
 _material-cliente/originales-whatsapp/
-
-.vercel
