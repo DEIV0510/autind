@@ -161,7 +161,7 @@
     "entrada": "Bloques de distribución de 125 A para montaje en riel.",
     "grupos": [
       { "nombre": "Bloques de distribución 125 A", "foto": "bloque-dist", "refs": [
-        {"id": "5430-cj207", "codigo": "5430", "ref": "CJ207", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 7"},
+        {"id": "5430-cj1207", "codigo": "5430", "ref": "CJ1207", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 7"},
         {"id": "5431-cj1211", "codigo": "5431", "ref": "CJ1211", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 11"},
         {"id": "5432-cj1215", "codigo": "5432", "ref": "CJ1215", "nombre": "Bloque de distribución 125 A, montaje en riel, 2 x 15"},
         {"id": "5433-cj1407", "codigo": "5433", "ref": "CJ1407", "nombre": "Bloque de distribución 125 A, montaje en riel, 4 x 7"},
@@ -409,7 +409,7 @@
       ] },
       { "nombre": "Pulsadores", "foto": "m22-pulsador", "refs": [
         {"id": "2760-xb2-ba31", "codigo": "2760", "ref": "XB2-BA31", "nombre": "Pulsador verde 22 mm", "empaque": "20"},
-        {"id": "2761-xba-ba42", "codigo": "2761", "ref": "XBA-BA42", "nombre": "Pulsador rojo 22 mm", "empaque": "20"},
+        {"id": "2761-xb2-ba42", "codigo": "2761", "ref": "XB2-BA42", "nombre": "Pulsador rojo 22 mm", "empaque": "20"},
         {"id": "2762-xb2-ba21", "codigo": "2762", "ref": "XB2-BA21", "nombre": "Pulsador negro 22 mm", "empaque": "20"},
         {"id": "2770-lay5-bl8325", "codigo": "2770", "ref": "LAY5-BL8325", "nombre": "Pulsador doble sin piloto", "empaque": "20"},
         {"id": "2771-lay5-bw8465", "codigo": "2771", "ref": "LAY5-BW8465", "nombre": "Pulsador doble con piloto", "empaque": "20"}
@@ -467,7 +467,7 @@
     "grupos": [
       { "nombre": "Botoneras y paros de emergencia", "refs": [
         {"id": "4660-xal-j174", "codigo": "4660", "ref": "XAL-J174", "nombre": "Botón paro de emergencia en caja", "foto": "paro-caja"},
-        {"id": "4661-xal-d164h29", "codigo": "4661", "ref": "XAL-D164H29", "nombre": "Paro de emergencia en caja gama alta", "foto": "paro-caja"},
+        {"id": "4661-xal-d164h29", "codigo": "4661", "ref": "XAL-D164H29", "nombre": "Paro de emergencia en caja gama alta", "foto": "paro-caja-alta"},
         {"id": "4662-cob-21h", "codigo": "4662", "ref": "COB-21H", "nombre": "Botonera colgante 2 + paro de emergencia", "foto": "botonera-colgante"},
         {"id": "4663-lay5-bs", "codigo": "4663", "ref": "LAY5-BS", "nombre": "Start-stop en caja metálica 30 A", "foto": "arranque-caja"}
       ] }
@@ -515,16 +515,16 @@
       { "nombre": "Serie XCKM", "refs": [
         {"id": "3220-xck-m115", "codigo": "3220", "ref": "XCK-M115", "nombre": "Final de carrera roldana bidireccional 10 A", "foto": "xckm-115"},
         {"id": "3221-xck-m141", "codigo": "3221", "ref": "XCK-M141", "nombre": "Final de carrera roldana ajustable 10 A", "foto": "xckm-141"},
-        {"id": "3229-xck-m102", "codigo": "3229", "ref": "XCK-M102", "nombre": "Final de carrera con pulsador", "foto": "xckm-102"},
-        {"id": "3230-xck-m110", "codigo": "3230", "ref": "XCK-M110", "nombre": "Final de carrera con roldana", "foto": "xckm-110"},
+        {"id": "3229-xck-m102", "codigo": "3229", "ref": "XCK-M102", "nombre": "Final de carrera con roldana", "foto": "xckm-102"},
+        {"id": "3230-xck-m110", "codigo": "3230", "ref": "XCK-M110", "nombre": "Final de carrera con pulsador", "foto": "xckm-110"},
         {"id": "3222-xck-m121", "codigo": "3222", "ref": "XCK-M121", "nombre": "Final de carrera palanca con roldana 10 A", "foto": "xckm-121"}
       ] },
       { "nombre": "Serie XCK", "refs": [
-        {"id": "3231-xkc-p102", "codigo": "3231", "ref": "XKC-P102", "nombre": "Final de carrera mediano de roldana", "foto": "xck-102"},
-        {"id": "3232-xkc-p145", "codigo": "3232", "ref": "XKC-P145", "nombre": "Final de carrera mediano palanca metálica ajustable", "foto": "xck-145"},
-        {"id": "3233-xkc-p118", "codigo": "3233", "ref": "XKC-P118", "nombre": "Final de carrera palanca metálica con roldana", "foto": "xck-118"},
-        {"id": "3234-xkc-p181", "codigo": "3234", "ref": "XKC-P181", "nombre": "Final de carrera mediano de resorte", "foto": "xck-181"},
-        {"id": "3235-xkc-p149", "codigo": "3235", "ref": "XKC-P149", "nombre": "Final de carrera mediano palanca metálica con roldana", "foto": "xck-149"}
+        {"id": "3231-xck-p102", "codigo": "3231", "ref": "XCK-P102", "nombre": "Final de carrera mediano de roldana", "foto": "xck-102"},
+        {"id": "3232-xck-p145", "codigo": "3232", "ref": "XCK-P145", "nombre": "Final de carrera mediano palanca metálica ajustable", "foto": "xck-145"},
+        {"id": "3233-xck-p118", "codigo": "3233", "ref": "XCK-P118", "nombre": "Final de carrera palanca metálica con roldana", "foto": "xck-118"},
+        {"id": "3234-xck-p181", "codigo": "3234", "ref": "XCK-P181", "nombre": "Final de carrera mediano de resorte", "foto": "xck-181"},
+        {"id": "3235-xck-p149", "codigo": "3235", "ref": "XCK-P149", "nombre": "Final de carrera mediano palanca metálica con roldana", "foto": "xck-149"}
       ] },
       { "nombre": "Serie ME", "refs": [
         {"id": "3223-me-8104", "codigo": "3223", "ref": "ME-8104", "nombre": "Final de carrera palanca con roldana abatible 10 A", "empaque": "10", "foto": "me-8104"},
@@ -540,8 +540,8 @@
         {"id": "3111-xz-15hw24-b", "codigo": "3111", "ref": "XZ-15HW24-B", "nombre": "Microswitch palanca larga, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-palanca-larga"},
         {"id": "3112-xz-15gd-b", "codigo": "3112", "ref": "XZ-15GD-B", "nombre": "Microswitch pulsador bajo, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-bajo"},
         {"id": "3113-xz-15gq-b", "codigo": "3113", "ref": "XZ-15GQ-B", "nombre": "Microswitch pivote largo con rosca, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-rosca"},
-        {"id": "3114-xz-15gq21-b", "codigo": "3114", "ref": "XZ-15GQ21-B", "nombre": "Microswitch pulsador con roldana transversal, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-5"},
-        {"id": "3115-xz-15gq22-b", "codigo": "3115", "ref": "XZ-15GQ22-B", "nombre": "Microswitch pulsador con roldana lineal, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-6"},
+        {"id": "3114-xz-15gq21-b", "codigo": "3114", "ref": "XZ-15GQ21-B", "nombre": "Microswitch pulsador con roldana transversal, 1NO+1NC, 15 A", "empaque": "10", "foto": "-"},
+        {"id": "3115-xz-15gq22-b", "codigo": "3115", "ref": "XZ-15GQ22-B", "nombre": "Microswitch pulsador con roldana lineal, 1NO+1NC, 15 A", "empaque": "10", "foto": "-"},
         {"id": "3116-xz-15gw2-b", "codigo": "3116", "ref": "XZ-15GW2-B", "nombre": "Microswitch palanca larga con roldana, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-7"},
         {"id": "3117-xz-15gw22-b", "codigo": "3117", "ref": "XZ-15GW22-B", "nombre": "Microswitch palanca corta con roldana, 1NO+1NC, 15 A", "empaque": "10", "foto": "xz-roldana"},
         {"id": "3118-pm-01", "codigo": "3118", "ref": "PM-01", "nombre": "Protector vertical para final de carrera serie XZ", "empaque": "10", "foto": "xz-prot-v"},
@@ -574,7 +574,7 @@
     "grupos": [
       { "nombre": "Transferencia manual 1-0-2", "foto": "transferencia", "refs": [
         {"id": "6310-lw26-3-20", "codigo": "6310", "ref": "LW26-3/20", "nombre": "Transferencia manual 3 x 20 A"},
-        {"id": "6311-lw26-3-32", "codigo": "6311", "ref": "LW26-3/32", "nombre": "Transferencia manual 3 x 30 A"},
+        {"id": "6311-lw26-3-32", "codigo": "6311", "ref": "LW26-3/32", "nombre": "Transferencia manual 3 x 32 A"},
         {"id": "6312-lw26-3-63", "codigo": "6312", "ref": "LW26-3/63", "nombre": "Transferencia manual 3 x 63 A"},
         {"id": "6312-lw26-3-80", "codigo": "6312", "ref": "LW26-3/80", "nombre": "Transferencia manual 3 x 80 A"},
         {"id": "6314-lw26-3-100", "codigo": "6314", "ref": "LW26-3/100", "nombre": "Transferencia manual 3 x 100 A"},
@@ -790,13 +790,13 @@
     "id": "horometros",
     "categoria": "automatizacion",
     "nombre": "Horómetros y programadores",
-    "foto": "programador",
+    "foto": "horometro",
     "entrada": "Horómetros y programador semanal.",
     "grupos": [
       { "nombre": "Horómetros y programadores", "refs": [
         {"id": "5552-bz142-2", "codigo": "5552", "ref": "BZ142-2", "nombre": "Horómetro 110 VAC", "foto": "horometro"},
         {"id": "5553-bz142-2", "codigo": "5553", "ref": "BZ142-2", "nombre": "Horómetro 220 VAC", "foto": "horometro"},
-        {"id": "5559-dhc15a", "codigo": "5559", "ref": "DHC15A", "nombre": "Programador semanal 110/220 V", "foto": "programador"}
+        {"id": "5559-dhc15a", "codigo": "5559", "ref": "DHC15A", "nombre": "Programador semanal 110/220 V", "foto": "-"}
       ] }
     ]
   },
@@ -808,21 +808,21 @@
     "entrada": "Analizadores trifásicos, amperímetros y voltímetros para tablero.",
     "grupos": [
       { "nombre": "Analizadores de 3 fases", "foto": "analizador", "datos": [["Función", "Tres fases"], ["Medición", "A, V, Hz, var, cos φ, kWh, kvarh"], ["Comunicación", "RS485 / Modbus"], ["Alimentación", "60-280 V AC/DC"]], "refs": [
-        {"id": "4001-cn310-96y", "codigo": "4001", "ref": "CN310-96Y", "nombre": "Analizador 3 fases 96 x 96 LED"},
-        {"id": "4002-cn310-72y", "codigo": "4002", "ref": "CN310-72Y", "nombre": "Analizador 3 fases 72 x 72 LED"},
-        {"id": "4003-cn310-96s", "codigo": "4003", "ref": "CN310-96S", "nombre": "Analizador 3 fases 96 x 96 LCD"}
+        {"id": "4001-cn310-96y", "codigo": "4001", "ref": "CN310-96Y", "nombre": "Analizador 3 fases 96 x 96"},
+        {"id": "4002-cn310-72y", "codigo": "4002", "ref": "CN310-72Y", "nombre": "Analizador 3 fases 72 x 72"},
+        {"id": "4003-cn310-96s", "codigo": "4003", "ref": "CN310-96S", "nombre": "Analizador 3 fases 96 x 96"}
       ] },
       { "nombre": "Amperímetros", "foto": "medidor", "refs": [
-        {"id": "4110-cn311-96ay", "codigo": "4110", "ref": "CN311-96AY", "nombre": "Amperímetro 3 en 1, 96 x 96 LED"},
-        {"id": "4111-cn311-72ay", "codigo": "4111", "ref": "CN311-72AY", "nombre": "Amperímetro 3 en 1, 72 x 72 LED"},
-        {"id": "4330-cn312-96ay", "codigo": "4330", "ref": "CN312-96AY", "nombre": "Amperímetro única fase 96 x 96 LED"},
-        {"id": "4331-cn312-72ay", "codigo": "4331", "ref": "CN312-72AY", "nombre": "Amperímetro única fase 72 x 72 LED"}
+        {"id": "4110-cn311-96ay", "codigo": "4110", "ref": "CN311-96AY", "nombre": "Amperímetro 3 en 1, 96 x 96"},
+        {"id": "4111-cn311-72ay", "codigo": "4111", "ref": "CN311-72AY", "nombre": "Amperímetro 3 en 1, 72 x 72"},
+        {"id": "4330-cn312-96ay", "codigo": "4330", "ref": "CN312-96AY", "nombre": "Amperímetro única fase 96 x 96"},
+        {"id": "4331-cn312-72ay", "codigo": "4331", "ref": "CN312-72AY", "nombre": "Amperímetro única fase 72 x 72"}
       ] },
       { "nombre": "Voltímetros", "foto": "medidor", "refs": [
-        {"id": "4220-cn311-96vy", "codigo": "4220", "ref": "CN311-96VY", "nombre": "Voltímetro 3 en 1, 96 x 96 LED"},
-        {"id": "4221-cn311-72vy", "codigo": "4221", "ref": "CN311-72VY", "nombre": "Voltímetro 3 en 1, 72 x 72 LED"},
-        {"id": "4440-cn312-96vy", "codigo": "4440", "ref": "CN312-96VY", "nombre": "Voltímetro única fase 96 x 96 LED"},
-        {"id": "4441-cn312-72vy", "codigo": "4441", "ref": "CN312-72VY", "nombre": "Voltímetro única fase 72 x 72 LED"}
+        {"id": "4220-cn311-96vy", "codigo": "4220", "ref": "CN311-96VY", "nombre": "Voltímetro 3 en 1, 96 x 96"},
+        {"id": "4221-cn311-72vy", "codigo": "4221", "ref": "CN311-72VY", "nombre": "Voltímetro 3 en 1, 72 x 72"},
+        {"id": "4440-cn312-96vy", "codigo": "4440", "ref": "CN312-96VY", "nombre": "Voltímetro única fase 96 x 96"},
+        {"id": "4441-cn312-72vy", "codigo": "4441", "ref": "CN312-72VY", "nombre": "Voltímetro única fase 72 x 72"}
       ] }
     ]
   },
@@ -837,8 +837,10 @@
         {"id": "3440-ad22-22vm", "codigo": "3440", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm verde", "empaque": "10"},
         {"id": "3441-ad22-22vm", "codigo": "3441", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm rojo", "empaque": "10"},
         {"id": "3442-ad22-22vm", "codigo": "3442", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm azul", "empaque": "10"},
-        {"id": "3443-ad22-22vm", "codigo": "3443", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm amarillo", "empaque": "10"},
-        {"id": "3444-ad16-22fsv", "codigo": "3444", "ref": "AD16-22FSV", "nombre": "Voltímetro cuadrado 22 mm verde", "empaque": "10"}
+        {"id": "3443-ad22-22vm", "codigo": "3443", "ref": "AD22-22VM", "nombre": "Voltímetro tipo piloto 22 mm amarillo", "empaque": "10"}
+      ] },
+      { "nombre": "Voltímetro cuadrado", "refs": [
+        {"id": "3444-ad16-22fsv", "codigo": "3444", "ref": "AD16-22FSV", "nombre": "Voltímetro cuadrado 22 mm verde", "empaque": "10", "foto": "-"}
       ] },
       { "nombre": "Amperímetros", "foto": "amperimetro-22", "refs": [
         {"id": "3550-ad22-22am", "codigo": "3550", "ref": "AD22-22AM", "nombre": "Amperímetro 22 mm verde", "empaque": "10"},
